@@ -1,2114 +1,1694 @@
 
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Casa 48</title>
-
-    <link rel="stylesheet" href="./css/style.css">
-
-    <style>
-        /* =========================================
-           CASA 48 — CURSOR ESTRELLA VERDE
-           84 PX / SIN CONTORNO
-        ========================================= */
-
-        @media (hover: hover) and (pointer: fine) {
-            html,
-            body,
-            body * {
-                cursor: none !important;
-            }
-        }
-
-        /* Ocultar cursores anteriores */
-
-        .custom-cursor-oval,
-        .c48-cursor-outline,
-        #c48-pointer-green,
-        #c48-pointer-outline,
-        #c48-color-portal,
-        #c48-intersection {
-            display: none !important;
-        }
-
-        /* Tres capas del cursor actual */
-
-        #c48-cursor-core,
-        #c48-cursor-portal,
-        #c48-cursor-edge {
-            position: fixed !important;
-            top: 0;
-            left: 0;
-            width: 84px !important;
-            height: 84px !important;
-            box-sizing: border-box;
-            pointer-events: none !important;
-            visibility: hidden;
-        }
-
-        #c48-cursor-core,
-        #c48-cursor-edge {
-            transform: translate(-50%, -50%) !important;
-        }
-
-        #c48-cursor-core {
-            z-index: 2147483000 !important;
-        }
-
-        #c48-cursor-portal {
-            z-index: 2147483001 !important;
-            overflow: hidden !important;
-            background: transparent !important;
-
-            clip-path: polygon(
-                32.3718% 1.9231%,
-                49.0385% 30.4487%,
-                66.0256% 1.9231%,
-                59.9359% 35.2564%,
-                92.9487% 23.7179%,
-                66.3462% 45.5128%,
-                98.0769% 57.3718%,
-                64.7436% 57.6923%,
-                80.7692% 86.5385%,
-                55.1282% 65.0641%,
-                49.0385% 98.0769%,
-                43.2692% 65.0641%,
-                17.6282% 86.5385%,
-                33.3333% 57.6923%,
-                1.9231% 57.0513%,
-                32.3718% 45.8333%,
-                8.0128% 23.7179%,
-                38.4615% 35.2564%
-            );
-        }
-
-        /* Mantener el elemento de soporte que usa el JS,
-           pero sin mostrar ningún contorno. */
-
-        #c48-cursor-edge {
-            display: none !important;
-        }
-
-        #c48-cursor-core svg,
-        #c48-cursor-edge svg {
-            display: block;
-            width: 100%;
-            height: 100%;
-        }
-
-        /* =========================================
-           CAPA DE INTERSECCIONES
-        ========================================= */
-
-        #c48-foreground-copy {
-            position: absolute !important;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            margin: 0 !important;
-            background: none !important;
-            pointer-events: none !important;
-        }
-
-        #c48-foreground-copy,
-        #c48-foreground-copy * {
-            background: none !important;
-            background-image: none !important;
-            box-shadow: none !important;
-            text-shadow: none !important;
-            border-color: transparent !important;
-            outline: none !important;
-            animation: none !important;
-            transition: none !important;
-            pointer-events: none !important;
-        }
-
-        #c48-foreground-copy *::before,
-        #c48-foreground-copy *::after {
-            content: none !important;
-        }
-
-        #c48-foreground-copy .c48-fg-item {
-            position: absolute !important;
-            inset: auto !important;
-            margin: 0 !important;
-            max-width: none !important;
-            max-height: none !important;
-            min-width: 0 !important;
-            transform: none !important;
-            overflow: visible !important;
-        }
-
-        /* =========================================
-           COLORES DE INTERSECCIÓN
-        ========================================= */
-
-        #c48-foreground-copy .hero-word,
-        #c48-foreground-copy .work-category,
-        #c48-foreground-copy .work-project-number,
-        #c48-foreground-copy .work-project-name,
-        #c48-foreground-copy .work-project-description,
-        #c48-foreground-copy .welcome-line,
-        #c48-foreground-copy .welcome-line span,
-        #c48-foreground-copy .theme-switch,
-        #c48-foreground-copy .theme-switch span {
-            color: #f9ff00 !important;
-            -webkit-text-fill-color: #f9ff00 !important;
-            -webkit-text-stroke: 0 transparent !important;
-        }
-
-        #c48-foreground-copy .about-title,
-        #c48-foreground-copy .about-title *,
-        #c48-foreground-copy .about-description,
-        #c48-foreground-copy .about-description * {
-            color: #ff5b00 !important;
-            -webkit-text-fill-color: #ff5b00 !important;
-            -webkit-text-stroke: 0 transparent !important;
-        }
-
-        #c48-foreground-copy .about-highlight {
-            background: #ff00a4 !important;
-        }
-
-        #c48-foreground-copy .work-header h2,
-        #c48-foreground-copy .welcome-line--last,
-        #c48-foreground-copy .welcome-line--last span {
-            color: #ff5b00 !important;
-            -webkit-text-fill-color: #ff5b00 !important;
-        }
-
-        #c48-foreground-copy .c48-logo,
-        #c48-foreground-copy .c48-logo path {
-            color: #f9ff00 !important;
-            fill: #f9ff00 !important;
-        }
-
-        #c48-foreground-copy .c48-cover-star polygon {
-            fill: #ff5b00 !important;
-        }
-
-        #c48-foreground-copy .c48-peace {
-            visibility: visible !important;
-            stroke: #f9ff00 !important;
-            fill: none !important;
-        }
-
-        #c48-foreground-copy .c48-about-ellipse {
-            border-color: #ff00a4 !important;
-            background: none !important;
-        }
-
-        /* =========================================
-           WELCOME — CUADRADOS GRIS / AZUL
-        ========================================= */
-
-        #welcome-c48 .welcome-layer--reveal {
-            background: #eaeaea !important;
-            color: #ff5b00 !important;
-        }
-
-        #welcome-c48 .welcome-layer--reveal .welcome-line,
-        #welcome-c48 .welcome-layer--reveal .welcome-line span {
-            color: #ff5b00 !important;
-        }
-
-        #welcome-c48 .welcome-layer--reveal .welcome-line--last,
-        #welcome-c48 .welcome-layer--reveal .welcome-line--last span {
-            color: #000000 !important;
-        }
-
-        body.dark-theme #welcome-c48 .welcome-layer--reveal {
-            background: #ffffff !important;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casa 48</title>
+<link rel="stylesheet" href="./css/style.css">
+<style>
+/* =========================================
+CASA 48 — CURSOR ESTRELLA VERDE
+84 PX / SIN CONTORNO
+========================================= */
+@media (hover: hover) and (pointer: fine) {
+html,
+body,
+body * {
+cursor: none !important;
+}
+}
+.custom-cursor-oval,
+.c48-cursor-outline,
+#c48-pointer-green,
+#c48-pointer-outline,
+#c48-color-portal,
+#c48-intersection {
+display: none !important;
+}
+#c48-cursor-core,
+#c48-cursor-portal,
+#c48-cursor-edge {
+position: fixed !important;
+top: 0;
+left: 0;
+width: 84px !important;
+height: 84px !important;
+box-sizing: border-box;
+pointer-events: none !important;
+visibility: hidden;
+}
+#c48-cursor-core,
+#c48-cursor-edge {
+transform: translate(-50%, -50%) !important;
+}
+#c48-cursor-core {
+z-index: 2147483000 !important;
+}
+#c48-cursor-portal {
+z-index: 2147483001 !important;
+overflow: hidden !important;
+background: transparent !important;
+clip-path: polygon(
+32.3718% 1.9231%,
+49.0385% 30.4487%,
+66.0256% 1.9231%,
+59.9359% 35.2564%,
+92.9487% 23.7179%,
+66.3462% 45.5128%,
+98.0769% 57.3718%,
+64.7436% 57.6923%,
+80.7692% 86.5385%,
+55.1282% 65.0641%,
+49.0385% 98.0769%,
+43.2692% 65.0641%,
+17.6282% 86.5385%,
+33.3333% 57.6923%,
+1.9231% 57.0513%,
+32.3718% 45.8333%,
+8.0128% 23.7179%,
+38.4615% 35.2564%
+);
+}
+#c48-cursor-edge {
+display: none !important;
+}
+#c48-cursor-core svg,
+#c48-cursor-edge svg {
+display: block;
+width: 100%;
+height: 100%;
+}
+/* =========================================
+CAPA DE INTERSECCIONES
+========================================= */
+#c48-foreground-copy {
+position: absolute !important;
+top: 0;
+left: 0;
+width: 100vw;
+height: 100vh;
+margin: 0 !important;
+background: none !important;
+pointer-events: none !important;
+}
+#c48-foreground-copy,
+#c48-foreground-copy * {
+background: none !important;
+background-image: none !important;
+box-shadow: none !important;
+text-shadow: none !important;
+border-color: transparent !important;
+outline: none !important;
+animation: none !important;
+transition: none !important;
+pointer-events: none !important;
+}
+#c48-foreground-copy *::before,
+#c48-foreground-copy *::after {
+content: none !important;
+}
+#c48-foreground-copy .c48-fg-item {
+position: absolute !important;
+inset: auto !important;
+margin: 0 !important;
+max-width: none !important;
+max-height: none !important;
+min-width: 0 !important;
+transform: none !important;
+overflow: visible !important;
+}
+/* =========================================
+COLORES DE INTERSECCIÓN ORIGINALES
+========================================= */
+#c48-foreground-copy .hero-word,
+#c48-foreground-copy .work-category,
+#c48-foreground-copy .work-project-number,
+#c48-foreground-copy .work-project-name,
+#c48-foreground-copy .work-project-description,
+#c48-foreground-copy .welcome-line,
+#c48-foreground-copy .welcome-line span,
+#c48-foreground-copy .theme-switch,
+#c48-foreground-copy .theme-switch span {
+color: #f9ff00 !important;
+-webkit-text-fill-color: #f9ff00 !important;
+-webkit-text-stroke: 0 transparent !important;
+}
+#c48-foreground-copy .about-title,
+#c48-foreground-copy .about-title *,
+#c48-foreground-copy .about-description,
+#c48-foreground-copy .about-description * {
+color: #ff5b00 !important;
+-webkit-text-fill-color: #ff5b00 !important;
+-webkit-text-stroke: 0 transparent !important;
+}
+#c48-foreground-copy .about-highlight {
+background: #ff00a4 !important;
+}
+#c48-foreground-copy .work-header h2,
+#c48-foreground-copy .welcome-line--last,
+#c48-foreground-copy .welcome-line--last span {
+color: #ff5b00 !important;
+-webkit-text-fill-color: #ff5b00 !important;
+}
+#c48-foreground-copy .c48-logo,
+#c48-foreground-copy .c48-logo path {
+color: #f9ff00 !important;
+fill: #f9ff00 !important;
+}
+#c48-foreground-copy .c48-cover-star polygon {
+fill: #ff5b00 !important;
+}
+#c48-foreground-copy .c48-peace {
+visibility: visible !important;
+stroke: #f9ff00 !important;
+fill: none !important;
+}
+#c48-foreground-copy .c48-about-ellipse {
+border-color: #ff00a4 !important;
+background: none !important;
+}
+/* =========================================
+FOOTER DENTRO DE LA ESTRELLA
+========================================= */
+#c48-foreground-copy .c48-footer-peace-copy,
+#c48-foreground-copy .c48-footer-peace-copy use {
+stroke: #f9ff00 !important;
+fill: none !important;
+}
+#c48-foreground-copy .c48-footer-peace-copy {
+stroke-width: 6 !important;
+}
+#c48-foreground-copy .c48-footer-logo-copy,
+#c48-foreground-copy .c48-footer-logo-copy path {
+color: #ff00a4 !important;
+fill: #ff00a4 !important;
+}
+#c48-foreground-copy .c48-footer-text-copy {
+color: #f9ff00 !important;
+-webkit-text-fill-color: #f9ff00 !important;
+-webkit-text-stroke: 0 transparent !important;
+}
+/* =========================================
+WELCOME — CUADRADOS GRIS / AZUL
+========================================= */
+#welcome-c48 .welcome-layer--reveal {
+background: #eaeaea !important;
+color: #ff5b00 !important;
+}
+#welcome-c48 .welcome-layer--reveal .welcome-line,
+#welcome-c48 .welcome-layer--reveal .welcome-line span {
+color: #ff5b00 !important;
+}
+#welcome-c48 .welcome-layer--reveal .welcome-line--last,
+#welcome-c48 .welcome-layer--reveal .welcome-line--last span {
+color: #000000 !important;
+}
+body.dark-theme #welcome-c48 .welcome-layer--reveal {
+background: #ffffff !important;
+}
+/* =========================================
+CASA 48 — AJUSTES DE INTERSECCIÓN
+========================================= */
+/* Header 48 azul, distinto al hover amarillo */
+#c48-foreground-copy .c48-logo,
+#c48-foreground-copy .c48-logo path {
+color: #0000ff !important;
+fill: #0000ff !important;
+}
+/* About: amarillo sobre azul */
+#c48-foreground-copy .about-description .about-highlight,
+#c48-foreground-copy .about-description .about-highlight * {
+color: #f9ff00 !important;
+-webkit-text-fill-color: #f9ff00 !important;
+/* El azul real permanece debajo; la estrella queda visible encima. */
+background: transparent !important;
+}
+/* Work: letras amarillas */
+#c48-foreground-copy h2.c48-fg-item:not(.about-title):not(.c48-footer-text-copy) {
+color: #f9ff00 !important;
+-webkit-text-fill-color: #f9ff00 !important;
+}
+/* TU CASA: amarillo, no naranja */
+#c48-foreground-copy .welcome-line--last,
+#c48-foreground-copy .welcome-line--last span {
+color: #f9ff00 !important;
+-webkit-text-fill-color: #f9ff00 !important;
+}
+/* Footer: contraste azul sobre estrella gris */
+#c48-foreground-copy .c48-footer-peace-copy,
+#c48-foreground-copy .c48-footer-peace-copy use {
+stroke: #0000ff !important;
+fill: none !important;
+}
+#c48-foreground-copy .c48-footer-text-copy {
+color: #0000ff !important;
+-webkit-text-fill-color: #0000ff !important;
+}
+</style>
 </head>
-
 <body>
-
 <div class="site-shell">
 
-    <!-- =====================================
-         HEADER
-    ====================================== -->
-
-    <header class="masthead">
-
-        <button
-            id="toggle-theme-btn"
-            class="theme-switch"
-            type="button"
-            aria-label="Cambiar entre modo claro y oscuro"
-        >
-            <span class="theme-light">light</span>
-            <span class="theme-dark">dark</span>
-        </button>
-
-        <div class="crosshair" aria-hidden="true">
-            <span></span>
-        </div>
-
-        <!-- LOGO 48 -->
-
-        <a
-            href="./"
-            class="brand-logo"
-            aria-label="Casa 48"
-        >
-            <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="219 309 271 90"
-                aria-hidden="true"
-            >
-                <path
-                    fill="currentColor"
-                    d="M221.02,355.27l83.86-39.87h32.3v39.87h17.05v23.98s-17.05,0-17.05,0v14.02h-32.3v-14.02h-83.86v-23.98ZM304.88,355.27v-14.91l-44.41,14.91h44.41Z"
-                />
-                <path
-                    fill="currentColor"
-                    d="M475.85,353.53s9.82-5.4,9.82-16.95c0-13.72-11.22-25.16-60.98-25.16-45.79,0-61.33,9.77-61.46,23.73-.15,15.37,10.25,18.39,10.25,18.39,0,0-12.01,5.08-12.01,19.33,0,11.47,10.98,24.4,63.22,24.4s62.95-11.12,62.95-24.4c0-14.24-11.79-19.33-11.79-19.33ZM424.69,337.71c19.36,0,29.84-.08,29.84,3.92s-9.77,3.22-29.84,3.26c-24.36.05-30.2.38-30.2-3.26,0-3.92,5.79-3.92,30.2-3.92ZM424.71,370.09c-25.85-.05-31.91.73-31.91-3.37,0-4.46,5.84-3.99,31.9-3.99,24.66,0,31.7,0,31.7,3.99s-7.03,3.41-31.69,3.37Z"
-                />
-            </svg>
-        </a>
-
-    </header>
-
-    <main>
-
-        <!-- =====================================
-             01 — PORTADA
-        ====================================== -->
-
-        <h1 class="visually-hidden">
-            Casa Cuarenta y Ocho
-        </h1>
-
-        <section class="cover-grid">
-
-            <div class="grid-row row-one">
-
-                <div class="grid-cell cell-casa">
-                    <span class="hero-word">CASA</span>
-                </div>
-
-                <div class="grid-cell cell-star">
-                    <svg
-                        viewBox="0 0 100 100"
-                        preserveAspectRatio="none"
-                        aria-hidden="true"
-                        style="
-                            position:absolute;
-                            inset:0;
-                            width:100%;
-                            height:100%;
-                            display:block;
-                            overflow:hidden;
-                            pointer-events:none;
-                        "
-                    >
-                        <polygon
-                            fill="#0000ff"
-                            points="
-                                18.7,0
-                                50,36
-                                81.3,0
-                                70,61
-                                100,100
-                                0,100
-                                30,61
-                            "
-                        />
-                    </svg>
-                </div>
-
-            </div>
-
-            <div class="grid-row row-two">
-                <div class="grid-cell cell-cuarenta">
-                    <span class="hero-word">CUARENTA</span>
-                </div>
-            </div>
-
-            <div class="grid-row row-three">
-
-                <div class="grid-cell cell-y">
-                    <span class="hero-word">Y</span>
-                </div>
-
-                <div class="grid-cell cell-ocho">
-                    <span class="hero-word">OCHO</span>
-                </div>
-
-                <div class="grid-cell cell-peace">
-
-                    <svg
-                        class="peace-symbol"
-                        viewBox="0 0 320 160"
-                        preserveAspectRatio="none"
-                        aria-hidden="true"
-                    >
-                        <ellipse
-                            cx="160"
-                            cy="80"
-                            rx="157"
-                            ry="77"
-                        />
-                        <line
-                            x1="160"
-                            y1="3"
-                            x2="160"
-                            y2="157"
-                        />
-                        <line
-                            x1="160"
-                            y1="87"
-                            x2="60"
-                            y2="139"
-                        />
-                        <line
-                            x1="160"
-                            y1="87"
-                            x2="260"
-                            y2="139"
-                        />
-                    </svg>
-
-                    <div
-                        id="peace-three"
-                        class="peace-three"
-                        aria-hidden="true"
-                    ></div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- =====================================
-             02 — ABOUT
-        ====================================== -->
-
-        <section class="about-section">
-
-            <div class="about-inner">
-
-                <p class="about-description about-description-desktop">
-
-                    <span class="about-copy-line">
-                        <span>Casa</span>
-                        <span>48</span>
-                        <span>is</span>
-                        <span>an</span>
-                        <span>audiovisual</span>
-                        <span>studio</span>
-                    </span>
-
-                    <span class="about-copy-line">
-                        <span>dedicated</span>
-                        <span>to</span>
-                        <span>creating</span>
-                        <span>images</span>
-                        <span>and</span>
-                    </span>
-
-                    <span class="about-copy-line">
-                        <span>visual</span>
-                        <span>narratives</span>
-                        <span>through</span>
-                        <span class="about-highlight">film,</span>
-                    </span>
-
-                    <span class="about-copy-line">
-                        <span class="about-highlight full-blue">
-                            photography, motion graphics
-                        </span>
-                    </span>
-
-                    <span class="about-copy-line last-copy-line">
-                        <span class="about-highlight">
-                            and 3D.
-                        </span>
-                    </span>
-
-                </p>
-
-                <p class="about-description about-description-mobile">
-
-                    <span class="about-copy-line">
-                        <span>Casa</span>
-                        <span>48</span>
-                        <span>is</span>
-                        <span>an</span>
-                        <span>audiovisual</span>
-                        <span>studio</span>
-                        <span>dedicated</span>
-                        <span>to</span>
-                        <span>creating</span>
-                    </span>
-
-                    <span class="about-copy-line">
-                        <span>images</span>
-                        <span>and</span>
-                        <span>visual</span>
-                        <span>narratives</span>
-                        <span>through</span>
-                        <span class="about-blue-group">
-                            <span class="about-highlight">film,</span>
-                            <span class="about-highlight">photography,</span>
-                        </span>
-                    </span>
-
-                    <span class="about-copy-line last-copy-line">
-                        <span class="about-highlight">
-                            motion graphics
-                        </span>
-                        <span class="about-highlight">
-                            and 3D.
-                        </span>
-                    </span>
-
-                </p>
-
-                <div class="about-ellipses" aria-hidden="true">
-                    <div class="about-ellipse"></div>
-                    <div class="about-ellipse"></div>
-                    <div class="about-ellipse"></div>
-                </div>
-
-                <h2
-                    class="about-title"
-                    aria-label="A space for visual exploration where different techniques and formats come together to create work with a distinct identity."
-                >
-                    <span
-                        class="about-heading-lines"
-                        style="display:block;width:100%;"
-                        aria-hidden="true"
-                    >
-                        <span class="about-line">
-                            <span>A</span>
-                            <span>space</span>
-                            <span>for</span>
-                            <span>visual</span>
-                        </span>
-
-                        <span class="about-line">
-                            <span>exploration</span>
-                            <span>where</span>
-                        </span>
-
-                        <span class="about-line">
-                            <span>different</span>
-                            <span>techniques</span>
-                            <span>and</span>
-                        </span>
-
-                        <span class="about-line">
-                            <span>formats</span>
-                            <span>come</span>
-                            <span>together</span>
-                            <span>to</span>
-                        </span>
-
-                        <span class="about-line">
-                            <span>create</span>
-                            <span>work</span>
-                            <span>with</span>
-                            <span>a</span>
-                            <span>distinct</span>
-                        </span>
-
-                        <span class="about-line identity-line">
-                            <span>i</span>
-                            <span>d</span>
-                            <span>e</span>
-                            <span>n</span>
-                            <span>t</span>
-                            <span>i</span>
-                            <span>t</span>
-                            <span>y</span>
-                            <span>.</span>
-                        </span>
-                    </span>
-                </h2>
-
-            </div>
-
-        </section>
-
-        <!-- =====================================
-             03 — WORK
-        ====================================== -->
-
-        <section class="work-section" id="work">
-
-            <header class="work-header">
-                <h2>WORK</h2>
-            </header>
-
-            <div class="work-grid">
-
-                <aside class="work-sidebar">
-
-                    <nav
-                        class="work-categories"
-                        aria-label="Categorías de proyectos"
-                    >
-                        <button type="button" class="work-category">
-                            SHORT FILMS
-                        </button>
-
-                        <button type="button" class="work-category">
-                            3D
-                        </button>
-
-                        <button type="button" class="work-category">
-                            MOTION<br>GRAPHICS
-                        </button>
-
-                        <button type="button" class="work-category">
-                            PHOTOGRAPHY
-                        </button>
-                    </nav>
-
-                </aside>
-
-                <div class="work-display">
-                    <!-- Aquí agregaremos proyectos después -->
-                </div>
-
-                <aside class="work-details">
-
-                    <div class="work-project-number">
-                        01
-                    </div>
-
-                    <div class="work-project-name">
-                        ONE
-                    </div>
-
-                    <p class="work-project-description">
-                        3d experimental<br>
-                        project made in<br>
-                        blender
-                    </p>
-
-                </aside>
-
-            </div>
-
-        </section>
-
-        <!-- =====================================
-             04 — WELCOME / TU CASA
-        ====================================== -->
-
-        <section class="welcome-section" id="welcome-c48">
-
-            <h2 class="visually-hidden">
-                Welcome, this is your home too. Tu casa.
-            </h2>
-
-            <div
-                class="welcome-layer welcome-layer--base"
-                aria-hidden="true"
-            >
-
-                <div class="welcome-line">
-                    <span>WELCOME,</span>
-                    <span>THIS</span>
-                </div>
-
-                <div class="welcome-line">
-                    <span>IS</span>
-                    <span>YOUR</span>
-                    <span>HOME</span>
-                </div>
-
-                <div class="welcome-line">
-                    <span>T</span>
-                    <span>O</span>
-                    <span>O</span>
-                </div>
-
-                <div class="welcome-line welcome-line--last">
-                    <span>TU</span>
-                    <span>CASA</span>
-                </div>
-
-            </div>
-
-        </section>
-
-    </main>
-
+<!-- =====================================
+HEADER
+====================================== -->
+<header class="masthead">
+<button
+id="toggle-theme-btn"
+class="theme-switch"
+type="button"
+aria-label="Cambiar entre modo claro y oscuro"
+>
+<span class="theme-light">light</span>
+<span class="theme-dark">dark</span>
+</button>
+<div class="crosshair" aria-hidden="true">
+<span></span>
 </div>
+<a href="./" class="brand-logo" aria-label="Casa 48">
+<svg
+xmlns="http://www.w3.org/2000/svg"
+viewBox="219 309 271 90"
+aria-hidden="true"
+>
+<path
+fill="currentColor"
+d="M221.02,355.27l83.86-39.87h32.3v39.87h17.05v23.98s-17.05,0-17.05,0v14.02h-32.3v-14.02h-83.86v-23.98ZM304.88,355.27v-14.91l-44.41,14.91h44.41Z"
+/>
+<path
+fill="currentColor"
+d="M475.85,353.53s9.82-5.4,9.82-16.95c0-13.72-11.22-25.16-60.98-25.16-45.79,0-61.33,9.77-61.46,23.73-.15,15.37,10.25,18.39,10.25,18.39,0,0-12.01,5.08-12.01,19.33,0,11.47,10.98,24.4,63.22,24.4s62.95-11.12,62.95-24.4c0-14.24-11.79-19.33-11.79-19.33ZM424.69,337.71c19.36,0,29.84-.08,29.84,3.92s-9.77,3.22-29.84,3.26c-24.36.05-30.20.38-30.20-3.26,0-3.92,5.79-3.92,30.20-3.92ZM424.71,370.09c-25.85-.05-31.91.73-31.91-3.37,0-4.46,5.84-3.99,31.9-3.99,24.66,0,31.7,0,31.7,3.99s-7.03,3.41-31.69,3.37Z"
+/>
+</svg>
+</a>
+</header>
 
+<main>
+<!-- =====================================
+01 — PORTADA
+====================================== -->
+<h1 class="visually-hidden">
+Casa Cuarenta y Ocho
+</h1>
+<section class="cover-grid">
+<div class="grid-row row-one">
+<div class="grid-cell cell-casa">
+<span class="hero-word">CASA</span>
+</div>
+<div class="grid-cell cell-star">
+<svg
+viewBox="0 0 100 100"
+preserveAspectRatio="none"
+aria-hidden="true"
+style="
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+display:block;
+overflow:hidden;
+pointer-events:none;
+"
+>
+<polygon
+fill="#0000ff"
+points="
+18.7,0
+50,36
+81.3,0
+70,61
+100,100
+0,100
+30,61
+"
+/>
+</svg>
+</div>
+</div>
+<div class="grid-row row-two">
+<div class="grid-cell cell-cuarenta">
+<span class="hero-word">CUARENTA</span>
+</div>
+</div>
+<div class="grid-row row-three">
+<div class="grid-cell cell-y">
+<span class="hero-word">Y</span>
+</div>
+<div class="grid-cell cell-ocho">
+<span class="hero-word">OCHO</span>
+</div>
+<div class="grid-cell cell-peace">
+<svg
+class="peace-symbol"
+viewBox="0 0 320 160"
+preserveAspectRatio="none"
+aria-hidden="true"
+>
+<ellipse cx="160" cy="80" rx="157" ry="77"/>
+<line x1="160" y1="3" x2="160" y2="157"/>
+<line x1="160" y1="87" x2="60" y2="139"/>
+<line x1="160" y1="87" x2="260" y2="139"/>
+</svg>
+<div id="peace-three" class="peace-three" aria-hidden="true"></div>
+</div>
+</div>
+</section>
 
 <!-- =====================================
-     CURSOR ESTRELLA VERDE ACTUAL
+02 — ABOUT
 ====================================== -->
+<section class="about-section">
+<div class="about-inner">
+<p class="about-description about-description-desktop">
+<span class="about-copy-line">
+<span>Casa</span>
+<span>48</span>
+<span>is</span>
+<span>an</span>
+<span>audiovisual</span>
+<span>studio</span>
+</span>
+<span class="about-copy-line">
+<span>dedicated</span>
+<span>to</span>
+<span>creating</span>
+<span>images</span>
+<span>and</span>
+</span>
+<span class="about-copy-line">
+<span>visual</span>
+<span>narratives</span>
+<span>through</span>
+<span class="about-highlight">film,</span>
+</span>
+<span class="about-copy-line">
+<span class="about-highlight full-blue">
+photography, motion graphics
+</span>
+</span>
+<span class="about-copy-line last-copy-line">
+<span class="about-highlight">
+and 3D.
+</span>
+</span>
+</p>
+<p class="about-description about-description-mobile">
+<span class="about-copy-line">
+<span>Casa</span>
+<span>48</span>
+<span>is</span>
+<span>an</span>
+<span>audiovisual</span>
+<span>studio</span>
+<span>dedicated</span>
+<span>to</span>
+<span>creating</span>
+</span>
+<span class="about-copy-line">
+<span>images</span>
+<span>and</span>
+<span>visual</span>
+<span>narratives</span>
+<span>through</span>
+<span class="about-blue-group">
+<span class="about-highlight">film,</span>
+<span class="about-highlight">photography,</span>
+</span>
+</span>
+<span class="about-copy-line last-copy-line">
+<span class="about-highlight">
+motion graphics
+</span>
+<span class="about-highlight">
+and 3D.
+</span>
+</span>
+</p>
+<div class="about-ellipses" aria-hidden="true">
+<div class="about-ellipse"></div>
+<div class="about-ellipse"></div>
+<div class="about-ellipse"></div>
+</div>
+<h2
+class="about-title"
+aria-label="A space for visual exploration where different techniques and formats come together to create work with a distinct identity."
+>
+<span
+class="about-heading-lines"
+style="display:block;width:100%;"
+aria-hidden="true"
+>
+<span class="about-line">
+<span>A</span>
+<span>space</span>
+<span>for</span>
+<span>visual</span>
+</span>
+<span class="about-line">
+<span>exploration</span>
+<span>where</span>
+</span>
+<span class="about-line">
+<span>different</span>
+<span>techniques</span>
+<span>and</span>
+</span>
+<span class="about-line">
+<span>formats</span>
+<span>come</span>
+<span>together</span>
+<span>to</span>
+</span>
+<span class="about-line">
+<span>create</span>
+<span>work</span>
+<span>with</span>
+<span>a</span>
+<span>distinct</span>
+</span>
+<span class="about-line identity-line">
+<span>i</span>
+<span>d</span>
+<span>e</span>
+<span>n</span>
+<span>t</span>
+<span>i</span>
+<span>t</span>
+<span>y</span>
+<span>.</span>
+</span>
+</span>
+</h2>
+</div>
+</section>
 
-<div id="c48-cursor-core" aria-hidden="true">
+<!-- =====================================
+03 — WORK
+====================================== -->
+<section class="work-section" id="work">
+<header class="work-header">
+<h2>WORK</h2>
+</header>
+<div class="work-grid">
+<aside class="work-sidebar">
+<nav class="work-categories" aria-label="Categorías de proyectos">
+<button type="button" class="work-category">SHORT FILMS</button>
+<button type="button" class="work-category">3D</button>
+<button type="button" class="work-category">MOTION<br>GRAPHICS</button>
+<button type="button" class="work-category">PHOTOGRAPHY</button>
+</nav>
+</aside>
+<div class="work-display">
+<!-- Aquí agregaremos proyectos después -->
+</div>
+<aside class="work-details">
+<div class="work-project-number">01</div>
+<div class="work-project-name">ONE</div>
+<p class="work-project-description">
+3d experimental<br>
+project made in<br>
+blender
+</p>
+</aside>
+</div>
+</section>
 
-    <svg
-        viewBox="-6 -6 312 312"
-        xmlns="http://www.w3.org/2000/svg"
-    >
-        <polygon
-            fill="#1b5308"
-            points="
-                95,0 147,89 200,0 181,104
-                284,68 201,136 300,173 196,174
-                246,264 166,197 147,300 129,197
-                49,264 98,174 0,172 95,137
-                19,68 114,104
-            "
-        />
-    </svg>
+<!-- =====================================
+04 — WELCOME / TU CASA
+====================================== -->
+<section class="welcome-section" id="welcome-c48">
+<h2 class="visually-hidden">
+Welcome, this is your home too. Tu casa.
+</h2>
+<div class="welcome-layer welcome-layer--base" aria-hidden="true">
+<div class="welcome-line">
+<span>WELCOME,</span>
+<span>THIS</span>
+</div>
+<div class="welcome-line">
+<span>IS</span>
+<span>YOUR</span>
+<span>HOME</span>
+</div>
+<div class="welcome-line">
+<span>T</span>
+<span>O</span>
+<span>O</span>
+</div>
+<div class="welcome-line welcome-line--last">
+<span>TU</span>
+<span>CASA</span>
+</div>
+</div>
+</section>
+</main>
 
+<!-- =====================================
+05 — FOOTER / CONTACT
+====================================== -->
+<footer class="c48-footer" id="contact">
+<svg
+class="c48-footer-symbols"
+aria-hidden="true"
+xmlns="http://www.w3.org/2000/svg"
+>
+<symbol id="c48-footer-peace-icon" viewBox="0 0 100 100">
+<circle cx="50" cy="50" r="44"/>
+<path d="M50 6 V94 M50 50 L19 82 M50 50 L81 82"/>
+</symbol>
+</svg>
+<div class="c48-footer-grid">
+<div class="c48-footer-peaces" aria-hidden="true">
+<svg viewBox="0 0 100 100"><use href="#c48-footer-peace-icon"/></svg>
+<svg viewBox="0 0 100 100"><use href="#c48-footer-peace-icon"/></svg>
+<svg viewBox="0 0 100 100"><use href="#c48-footer-peace-icon"/></svg>
+<svg viewBox="0 0 100 100"><use href="#c48-footer-peace-icon"/></svg>
+<svg viewBox="0 0 100 100"><use href="#c48-footer-peace-icon"/></svg>
+<svg viewBox="0 0 100 100"><use href="#c48-footer-peace-icon"/></svg>
+</div>
+<div class="c48-footer-heading">
+<h2>CONTACT</h2>
+</div>
+<div class="c48-footer-logo" aria-label="Casa 48">
+<svg
+xmlns="http://www.w3.org/2000/svg"
+viewBox="219 309 271 90"
+role="img"
+aria-label="48"
+>
+<path
+fill="currentColor"
+d="M221.02,355.27l83.86-39.87h32.3v39.87h17.05v23.98s-17.05,0-17.05,0v14.02h-32.3v-14.02h-83.86v-23.98ZM304.88,355.27v-14.91l-44.41,14.91h44.41Z"
+/>
+<path
+fill="currentColor"
+d="M475.85,353.53s9.82-5.4,9.82-16.95c0-13.72-11.22-25.16-60.98-25.16-45.79,0-61.33,9.77-61.46,23.73-.15,15.37,10.25,18.39,10.25,18.39,0,0-12.01,5.08-12.01,19.33,0,11.47,10.98,24.4,63.22,24.4s62.95-11.12,62.95-24.4c0-14.24-11.79-19.33-11.79-19.33ZM424.69,337.71c19.36,0,29.84-.08,29.84,3.92s-9.77,3.22-29.84,3.26c-24.36.05-30.20.38-30.20-3.26,0-3.92,5.79-3.92,30.20-3.92ZM424.71,370.09c-25.85-.05-31.91.73-31.91-3.37,0-4.46,5.84-3.99,31.9-3.99,24.66,0,31.7,0,31.7,3.99s-7.03,3.41-31.69,3.37Z"
+/>
+</svg>
+</div>
+<div class="c48-footer-details">
+<div class="c48-footer-contact-line">
+<span>INSTAGRAM</span>
+<a
+href="https://www.instagram.com/casacuarentayocho/"
+target="_blank"
+rel="noopener noreferrer"
+>casacuarentayocho</a>
+</div>
+<div class="c48-footer-contact-line">
+<span>MAIL</span>
+<a href="mailto:victoriabetech@gmail.com">
+victoriabetech@gmail.com
+</a>
+</div>
+</div>
+</div>
+</footer>
 </div>
 
-<div
-    id="c48-cursor-portal"
-    aria-hidden="true"
-></div>
-
-<!-- Conservado para el script; el contorno ya no se dibuja. -->
+<!-- =====================================
+CURSOR ESTRELLA VERDE
+====================================== -->
+<div id="c48-cursor-core" aria-hidden="true">
+<svg viewBox="-6 -6 312 312" xmlns="http://www.w3.org/2000/svg">
+<polygon
+fill="#1b5308"
+points="
+95,0 147,89 200,0 181,104
+284,68 201,136 300,173 196,174
+246,264 166,197 147,300 129,197
+49,264 98,174 0,172 95,137
+19,68 114,104
+"
+/>
+</svg>
+</div>
+<div id="c48-cursor-portal" aria-hidden="true"></div>
 <div id="c48-cursor-edge" aria-hidden="true"></div>
 
-
 <script>
-
 /* =========================================
-   CASA 48 — LIGHT / DARK MODE
+CASA 48 — LIGHT / DARK MODE
 ========================================= */
-
 (() => {
-
-    const toggle = document.getElementById(
-        'toggle-theme-btn'
-    );
-
-    if (toggle) {
-        toggle.addEventListener('click', () => {
-            document.body.classList.toggle('dark-theme');
-        });
-    }
-
+const toggle = document.getElementById('toggle-theme-btn');
+if (toggle) {
+toggle.addEventListener('click', () => {
+document.body.classList.toggle('dark-theme');
+});
+}
 })();
 
-
 /* =========================================
-   CASA 48 — WELCOME / TU CASA
-
-   Safari: máscara original
-   Chrome: cuadrados reales
+WELCOME / TU CASA
+SAFARI Y CHROME
 ========================================= */
-
 (() => {
-
-    const section = document.getElementById('welcome-c48');
-
-    const base = section?.querySelector(
-        '.welcome-layer--base'
-    );
-
-    if (
-        !section ||
-        !base ||
-        section.dataset.blocksReady === 'true'
-    ) return;
-
-    section.dataset.blocksReady = 'true';
-
-    let reveal = section.querySelector(
-        '.welcome-layer--reveal'
-    );
-
-    if (!reveal) {
-
-        reveal = base.cloneNode(true);
-
-        reveal.classList.replace(
-            'welcome-layer--base',
-            'welcome-layer--reveal'
-        );
-
-        reveal.setAttribute('aria-hidden', 'true');
-
-        section.appendChild(reveal);
-    }
-
-    const isChrome = /(?:Chrome|Chromium|Edg|OPR)\//.test(
-        navigator.userAgent
-    );
-
-    let tilesLayer = null;
-
-    if (isChrome) {
-
-        reveal.style.display = 'none';
-
-        tilesLayer = document.createElement('div');
-
-        tilesLayer.setAttribute(
-            'aria-hidden',
-            'true'
-        );
-
-        tilesLayer.style.cssText =
-            'position:absolute;' +
-            'inset:0;' +
-            'z-index:3;' +
-            'pointer-events:none;' +
-            'overflow:hidden;';
-
-        section.appendChild(tilesLayer);
-    }
-
-    const blocks = new Map();
-
-    const holdTime = 900;
-    const maxBlocks = 36;
-
-    let blockSize = 80;
-    let lastPointer = null;
-    let isOver = false;
-
-
-    /* =====================================
-       CREAR CUADRADOS REALES EN CHROME
-    ====================================== */
-
-    function createTile(cx, cy) {
-
-        const tile = document.createElement('div');
-
-        tile.style.cssText =
-            'position:absolute;' +
-            'overflow:hidden;' +
-            'pointer-events:none;' +
-            `left:${cx * blockSize}px;` +
-            `top:${cy * blockSize}px;` +
-            `width:${blockSize}px;` +
-            `height:${blockSize}px;`;
-
-        const content = base.cloneNode(true);
-
-        content.classList.replace(
-            'welcome-layer--base',
-            'welcome-layer--reveal'
-        );
-
-        content.setAttribute(
-            'aria-hidden',
-            'true'
-        );
-
-        content.style.setProperty(
-            'position',
-            'absolute',
-            'important'
-        );
-
-        content.style.setProperty(
-            'inset',
-            'auto',
-            'important'
-        );
-
-        content.style.setProperty(
-            'left',
-            `${-cx * blockSize}px`,
-            'important'
-        );
-
-        content.style.setProperty(
-            'top',
-            `${-cy * blockSize}px`,
-            'important'
-        );
-
-        content.style.setProperty(
-            'width',
-            `${section.clientWidth}px`,
-            'important'
-        );
-
-        content.style.setProperty(
-            'height',
-            `${section.clientHeight}px`,
-            'important'
-        );
-
-        content.style.setProperty(
-            'mask-image',
-            'none',
-            'important'
-        );
-
-        content.style.setProperty(
-            '-webkit-mask-image',
-            'none',
-            'important'
-        );
-
-        content.style.setProperty(
-            'clip-path',
-            'none',
-            'important'
-        );
-
-        content.style.setProperty(
-            'pointer-events',
-            'none',
-            'important'
-        );
-
-        tile.appendChild(content);
-        tilesLayer.appendChild(tile);
-
-        return tile;
-    }
-
-
-    /* =====================================
-       AGREGAR Y REGISTRAR CUADRADOS
-    ====================================== */
-
-    function addBlock(x, y) {
-
-        const cx = Math.floor(x / blockSize);
-        const cy = Math.floor(y / blockSize);
-
-        const key = `${cx}:${cy}`;
-
-        const existing = blocks.get(key);
-
-        if (existing) {
-            blocks.delete(key);
-        }
-
-        blocks.set(key, {
-            expiry: performance.now() + holdTime,
-            tile: existing?.tile ||
-                (isChrome ? createTile(cx, cy) : null)
-        });
-
-        while (blocks.size > maxBlocks) {
-
-            const first = blocks.keys().next().value;
-
-            blocks.get(first)?.tile?.remove();
-
-            blocks.delete(first);
-        }
-    }
-
-
-    /* =====================================
-       DIBUJAR LOS CUADRADOS
-    ====================================== */
-
-    function drawBlocks() {
-
-        const now = performance.now();
-
-        for (const [key, item] of blocks) {
-
-            if (item.expiry < now) {
-                item.tile?.remove();
-                blocks.delete(key);
-            }
-        }
-
-        if (isChrome) {
-            return;
-        }
-
-        /* Safari conserva su máscara */
-
-        if (!blocks.size) {
-
-            const empty =
-                'linear-gradient(transparent,transparent)';
-
-            reveal.style.maskImage = empty;
-            reveal.style.webkitMaskImage = empty;
-
-            return;
-        }
-
-        const cells = [...blocks.keys()].map(
-            key => key.split(':').map(Number)
-        );
-
-        const images = cells.map(
-            () => 'linear-gradient(#000,#000)'
-        ).join(',');
-
-        const positions = cells.map(
-            ([x, y]) =>
-                `${x * blockSize}px ${y * blockSize}px`
-        ).join(',');
-
-        const sizes = cells.map(
-            () => `${blockSize}px ${blockSize}px`
-        ).join(',');
-
-        reveal.style.maskImage = images;
-        reveal.style.webkitMaskImage = images;
-
-        reveal.style.maskPosition = positions;
-        reveal.style.webkitMaskPosition = positions;
-
-        reveal.style.maskSize = sizes;
-        reveal.style.webkitMaskSize = sizes;
-
-        reveal.style.maskRepeat = 'no-repeat';
-        reveal.style.webkitMaskRepeat = 'no-repeat';
-    }
-
-
-    /* =====================================
-       EVENTOS DEL MOUSE
-    ====================================== */
-
-    section.addEventListener('pointerenter', () => {
-
-        isOver = true;
-        lastPointer = null;
-    });
-
-    section.addEventListener(
-        'pointermove',
-        event => {
-
-            if (
-                event.pointerType === 'touch' &&
-                event.buttons === 0
-            ) return;
-
-            isOver = true;
-
-            const rect = section.getBoundingClientRect();
-
-            const nextSize = Math.max(
-                48,
-                Math.min(
-                    110,
-                    Math.round(rect.width * 0.055)
-                )
-            );
-
-            if (nextSize !== blockSize) {
-
-                for (const item of blocks.values()) {
-                    item.tile?.remove();
-                }
-
-                blocks.clear();
-
-                blockSize = nextSize;
-                lastPointer = null;
-            }
-
-            const point = {
-                x: event.clientX - rect.left,
-                y: event.clientY - rect.top
-            };
-
-            if (lastPointer) {
-
-                const distance = Math.hypot(
-                    point.x - lastPointer.x,
-                    point.y - lastPointer.y
-                );
-
-                const steps = Math.min(
-                    25,
-                    Math.max(
-                        1,
-                        Math.ceil(
-                            distance / (blockSize * 0.45)
-                        )
-                    )
-                );
-
-                for (let i = 1; i <= steps; i++) {
-
-                    const t = i / steps;
-
-                    addBlock(
-                        lastPointer.x +
-                            (point.x - lastPointer.x) * t,
-
-                        lastPointer.y +
-                            (point.y - lastPointer.y) * t
-                    );
-                }
-
-            } else {
-
-                addBlock(point.x, point.y);
-            }
-
-            lastPointer = point;
-
-            drawBlocks();
-
-        },
-        { passive: true }
-    );
-
-    section.addEventListener('pointerleave', () => {
-
-        isOver = false;
-        lastPointer = null;
-    });
-
-    window.addEventListener(
-        'resize',
-        () => {
-
-            for (const item of blocks.values()) {
-                item.tile?.remove();
-            }
-
-            blocks.clear();
-            lastPointer = null;
-
-            drawBlocks();
-
-        },
-        { passive: true }
-    );
-
-    setInterval(() => {
-
-        if (!isOver && blocks.size === 0) {
-            return;
-        }
-
-        if (isOver && lastPointer) {
-
-            addBlock(
-                lastPointer.x,
-                lastPointer.y
-            );
-        }
-
-        drawBlocks();
-
-    }, 90);
-
-    drawBlocks();
-
+const section = document.getElementById('welcome-c48');
+const base = section?.querySelector('.welcome-layer--base');
+if (!section || !base || section.dataset.blocksReady === 'true') return;
+section.dataset.blocksReady = 'true';
+
+let reveal = section.querySelector('.welcome-layer--reveal');
+if (!reveal) {
+reveal = base.cloneNode(true);
+reveal.classList.replace('welcome-layer--base', 'welcome-layer--reveal');
+reveal.setAttribute('aria-hidden', 'true');
+section.appendChild(reveal);
+}
+
+const isChrome = /(?:Chrome|Chromium|Edg|OPR)\//.test(navigator.userAgent);
+let tilesLayer = null;
+
+if (isChrome) {
+reveal.style.display = 'none';
+tilesLayer = document.createElement('div');
+tilesLayer.setAttribute('aria-hidden', 'true');
+tilesLayer.style.cssText =
+'position:absolute;' +
+'inset:0;' +
+'z-index:3;' +
+'pointer-events:none;' +
+'overflow:hidden;';
+section.appendChild(tilesLayer);
+}
+
+const blocks = new Map();
+const holdTime = 900;
+const maxBlocks = 36;
+let blockSize = 80;
+let lastPointer = null;
+let isOver = false;
+
+function createTile(cx, cy) {
+const tile = document.createElement('div');
+tile.style.cssText =
+'position:absolute;' +
+'overflow:hidden;' +
+'pointer-events:none;' +
+`left:${cx * blockSize}px;` +
+`top:${cy * blockSize}px;` +
+`width:${blockSize}px;` +
+`height:${blockSize}px;`;
+
+const content = base.cloneNode(true);
+content.classList.replace('welcome-layer--base', 'welcome-layer--reveal');
+content.setAttribute('aria-hidden', 'true');
+
+content.style.setProperty('position', 'absolute', 'important');
+content.style.setProperty('inset', 'auto', 'important');
+content.style.setProperty('left', `${-cx * blockSize}px`, 'important');
+content.style.setProperty('top', `${-cy * blockSize}px`, 'important');
+content.style.setProperty('width', `${section.clientWidth}px`, 'important');
+content.style.setProperty('height', `${section.clientHeight}px`, 'important');
+content.style.setProperty('mask-image', 'none', 'important');
+content.style.setProperty('-webkit-mask-image', 'none', 'important');
+content.style.setProperty('clip-path', 'none', 'important');
+content.style.setProperty('pointer-events', 'none', 'important');
+
+tile.appendChild(content);
+tilesLayer.appendChild(tile);
+return tile;
+}
+
+function addBlock(x, y) {
+const cx = Math.floor(x / blockSize);
+const cy = Math.floor(y / blockSize);
+const key = `${cx}:${cy}`;
+const existing = blocks.get(key);
+if (existing) blocks.delete(key);
+
+blocks.set(key, {
+expiry: performance.now() + holdTime,
+tile: existing?.tile || (isChrome ? createTile(cx, cy) : null)
+});
+
+while (blocks.size > maxBlocks) {
+const first = blocks.keys().next().value;
+blocks.get(first)?.tile?.remove();
+blocks.delete(first);
+}
+}
+
+function drawBlocks() {
+const now = performance.now();
+for (const [key, item] of blocks) {
+if (item.expiry < now) {
+item.tile?.remove();
+blocks.delete(key);
+}
+}
+
+if (isChrome) return;
+
+if (!blocks.size) {
+const empty = 'linear-gradient(transparent,transparent)';
+reveal.style.maskImage = empty;
+reveal.style.webkitMaskImage = empty;
+return;
+}
+
+const cells = [...blocks.keys()].map(key => key.split(':').map(Number));
+const images = cells.map(() => 'linear-gradient(#000,#000)').join(',');
+const positions = cells.map(([x, y]) =>
+`${x * blockSize}px ${y * blockSize}px`
+).join(',');
+const sizes = cells.map(() => `${blockSize}px ${blockSize}px`).join(',');
+
+reveal.style.maskImage = images;
+reveal.style.webkitMaskImage = images;
+reveal.style.maskPosition = positions;
+reveal.style.webkitMaskPosition = positions;
+reveal.style.maskSize = sizes;
+reveal.style.webkitMaskSize = sizes;
+reveal.style.maskRepeat = 'no-repeat';
+reveal.style.webkitMaskRepeat = 'no-repeat';
+}
+
+section.addEventListener('pointerenter', () => {
+isOver = true;
+lastPointer = null;
+});
+
+section.addEventListener('pointermove', event => {
+if (event.pointerType === 'touch' && event.buttons === 0) return;
+isOver = true;
+const rect = section.getBoundingClientRect();
+const nextSize = Math.max(
+48,
+Math.min(110, Math.round(rect.width * 0.055))
+);
+
+if (nextSize !== blockSize) {
+for (const item of blocks.values()) item.tile?.remove();
+blocks.clear();
+blockSize = nextSize;
+lastPointer = null;
+}
+
+const point = {
+x: event.clientX - rect.left,
+y: event.clientY - rect.top
+};
+
+if (lastPointer) {
+const distance = Math.hypot(
+point.x - lastPointer.x,
+point.y - lastPointer.y
+);
+const steps = Math.min(
+25,
+Math.max(1, Math.ceil(distance / (blockSize * 0.45)))
+);
+
+for (let i = 1; i <= steps; i++) {
+const t = i / steps;
+addBlock(
+lastPointer.x + (point.x - lastPointer.x) * t,
+lastPointer.y + (point.y - lastPointer.y) * t
+);
+}
+} else {
+addBlock(point.x, point.y);
+}
+
+lastPointer = point;
+drawBlocks();
+}, { passive: true });
+
+section.addEventListener('pointerleave', () => {
+isOver = false;
+lastPointer = null;
+});
+
+window.addEventListener('resize', () => {
+for (const item of blocks.values()) item.tile?.remove();
+blocks.clear();
+lastPointer = null;
+drawBlocks();
+}, { passive: true });
+
+setInterval(() => {
+if (!isOver && blocks.size === 0) return;
+if (isOver && lastPointer) {
+addBlock(lastPointer.x, lastPointer.y);
+}
+drawBlocks();
+}, 90);
+
+drawBlocks();
 })();
 
-
 /* =========================================
-   CASA 48 — CURSOR ESTRELLA
-
-   Verde, sin contorno, 84 px.
-   Solo recolorea letras y figuras.
+CURSOR ESTRELLA ORIGINAL
 ========================================= */
-
 (() => {
-
-    const core = document.getElementById(
-        'c48-cursor-core'
-    );
-
-    const edge = document.getElementById(
-        'c48-cursor-edge'
-    );
-
-    const portal = document.getElementById(
-        'c48-cursor-portal'
-    );
-
-    const page = document.querySelector(
-        '.site-shell'
-    );
-
-    if (!page || !core || !edge || !portal) {
-        return;
-    }
-
-    const SIZE = 84;
-
-    const fg = document.createElement('div');
-
-    fg.id = 'c48-foreground-copy';
-
-    portal.appendChild(fg);
-
-
-    /* Elementos que cambian de color */
-
-    const foregroundSelectors = [
-
-        '.hero-word',
-
-        '.brand-logo svg',
-
-        '.theme-switch',
-
-        '.cell-star svg',
-
-        '.peace-symbol',
-
-        '.about-description-desktop',
-
-        '.about-description-mobile',
-
-        '.about-title',
-
-        '.about-ellipse',
-
-        '.work-header h2',
-
-        '.work-category',
-
-        '.work-project-number',
-
-        '.work-project-name',
-
-        '.work-project-description',
-
-        '.welcome-layer--base .welcome-line'
-
-    ].join(', ');
-
-
-    /* Propiedades visuales originales */
-
-    const rootProps = [
-
-        'font-family',
-        'font-size',
-        'font-weight',
-        'font-style',
-
-        'line-height',
-        'letter-spacing',
-        'word-spacing',
-
-        'text-align',
-        'text-transform',
-        'white-space',
-
-        'padding-top',
-        'padding-right',
-        'padding-bottom',
-        'padding-left',
-
-        'justify-content',
-        'align-items',
-        'flex-direction',
-        'flex-wrap',
-
-        'gap',
-        'column-gap',
-        'row-gap',
-        'flex',
-
-        'border-width',
-        'border-style',
-        'border-radius',
-
-        'opacity',
-        'visibility'
-
-    ];
-
-    const items = [];
-
-
-    /* =====================================
-       CREAR COPIAS DEL PRIMER PLANO
-    ====================================== */
-
-    function addForeground() {
-
-        fg.replaceChildren();
-
-        items.length = 0;
-
-        page.querySelectorAll(
-            foregroundSelectors
-        ).forEach(source => {
-
-            const style = getComputedStyle(source);
-
-            const rect = source.getBoundingClientRect();
-
-            if (
-                style.display === 'none' ||
-                style.visibility === 'hidden' ||
-                rect.width <= 0 ||
-                rect.height <= 0
-            ) {
-                return;
-            }
-
-            const clone = source.cloneNode(true);
-
-            clone.classList.add('c48-fg-item');
-
-            if (source.matches('.brand-logo svg')) {
-                clone.classList.add('c48-logo');
-            }
-
-            if (source.matches('.cell-star svg')) {
-                clone.classList.add('c48-cover-star');
-            }
-
-            if (source.matches('.peace-symbol')) {
-                clone.classList.add('c48-peace');
-            }
-
-            if (source.matches('.about-ellipse')) {
-                clone.classList.add('c48-about-ellipse');
-            }
-
-            clone.removeAttribute('id');
-
-            for (const prop of rootProps) {
-
-                const value = style.getPropertyValue(prop);
-
-                if (value) {
-                    clone.style.setProperty(prop, value);
-                }
-            }
-
-            clone.style.setProperty(
-                'display',
-                style.display,
-                'important'
-            );
-
-            clone.style.setProperty(
-                'position',
-                'absolute',
-                'important'
-            );
-
-            clone.style.setProperty(
-                'width',
-                rect.width + 'px',
-                'important'
-            );
-
-            clone.style.setProperty(
-                'height',
-                rect.height + 'px',
-                'important'
-            );
-
-            clone.style.setProperty(
-                'box-sizing',
-                'border-box',
-                'important'
-            );
-
-            clone.style.setProperty(
-                'margin',
-                '0',
-                'important'
-            );
-
-            clone.style.setProperty(
-                'transform',
-                'none',
-                'important'
-            );
-
-            clone.style.setProperty(
-                'inset',
-                'auto',
-                'important'
-            );
-
-            fg.appendChild(clone);
-
-            items.push({
-                source,
-                clone
-            });
-        });
-
-        updatePositions();
-    }
-
-
-    /* =====================================
-       POSICIONES ORIGINALES
-    ====================================== */
-
-    function updatePositions() {
-
-        for (const { source, clone } of items) {
-
-            const rect = source.getBoundingClientRect();
-
-            clone.style.setProperty(
-                'left',
-                rect.left + 'px',
-                'important'
-            );
-
-            clone.style.setProperty(
-                'top',
-                rect.top + 'px',
-                'important'
-            );
-
-            clone.style.setProperty(
-                'width',
-                rect.width + 'px',
-                'important'
-            );
-
-            clone.style.setProperty(
-                'height',
-                rect.height + 'px',
-                'important'
-            );
-        }
-    }
-
-
-    /* =====================================
-       POSICIÓN DEL MOUSE
-    ====================================== */
-
-    let x = -9999;
-    let y = -9999;
-
-    function positionOverlay() {
-
-        fg.style.left =
-            (-x + SIZE / 2) + 'px';
-
-        fg.style.top =
-            (-y + SIZE / 2) + 'px';
-    }
-
-
-    /* =====================================
-       MOVER ESTRELLA
-    ====================================== */
-
-    function move(event) {
-
-        if (event.pointerType === 'touch') {
-
-            hide();
-            return;
-        }
-
-        x = event.clientX;
-        y = event.clientY;
-
-        core.style.left =
-            edge.style.left =
-                x + 'px';
-
-        core.style.top =
-            edge.style.top =
-                y + 'px';
-
-        portal.style.left =
-            (x - SIZE / 2) + 'px';
-
-        portal.style.top =
-            (y - SIZE / 2) + 'px';
-
-        positionOverlay();
-
-        core.style.visibility =
-            edge.style.visibility =
-            portal.style.visibility =
-                'visible';
-    }
-
-
-    /* =====================================
-       OCULTAR AL SALIR
-    ====================================== */
-
-    function hide() {
-
-        core.style.visibility = 'hidden';
-
-        edge.style.visibility = 'hidden';
-
-        portal.style.visibility = 'hidden';
-    }
-
-
-    /* =====================================
-       INICIALIZACIÓN
-    ====================================== */
-
-    addForeground();
-
-    window.addEventListener(
-        'pointermove',
-        move,
-        { passive: true }
-    );
-
-    window.addEventListener(
-        'scroll',
-        updatePositions,
-        { passive: true }
-    );
-
-    window.addEventListener(
-        'resize',
-        () => {
-
-            addForeground();
-            positionOverlay();
-
-        },
-        { passive: true }
-    );
-
-    document.addEventListener(
-        'pointerout',
-        event => {
-
-            if (!event.relatedTarget) {
-                hide();
-            }
-
-        }
-    );
-
-    window.addEventListener('blur', hide);
-
-    document.fonts?.ready?.then(() => {
-
-        addForeground();
-        positionOverlay();
-
-    });
-
+const core = document.getElementById('c48-cursor-core');
+const edge = document.getElementById('c48-cursor-edge');
+const portal = document.getElementById('c48-cursor-portal');
+const page = document.querySelector('.site-shell');
+
+if (!page || !core || !edge || !portal) return;
+
+const SIZE = 84;
+const fg = document.createElement('div');
+fg.id = 'c48-foreground-copy';
+portal.appendChild(fg);
+
+const foregroundSelectors = [
+'.hero-word',
+'.brand-logo svg',
+'.theme-switch',
+'.cell-star svg',
+'.peace-symbol',
+'.about-description-desktop',
+'.about-description-mobile',
+'.about-title',
+'.about-ellipse',
+'.work-header h2',
+'.work-category',
+'.work-project-number',
+'.work-project-name',
+'.work-project-description',
+'.welcome-layer--base .welcome-line',
+'.c48-footer-peaces svg',
+'.c48-footer-logo svg',
+'.c48-footer-heading h2',
+'.c48-footer-contact-line span',
+'.c48-footer-contact-line a'
+].join(', ');
+
+const rootProps = [
+'font-family',
+'font-size',
+'font-weight',
+'font-style',
+'line-height',
+'letter-spacing',
+'word-spacing',
+'text-align',
+'text-transform',
+'white-space',
+'padding-top',
+'padding-right',
+'padding-bottom',
+'padding-left',
+'justify-content',
+'align-items',
+'flex-direction',
+'flex-wrap',
+'gap',
+'column-gap',
+'row-gap',
+'flex',
+'border-width',
+'border-style',
+'border-radius',
+'opacity',
+'visibility'
+];
+
+const items = [];
+
+function addForeground() {
+fg.replaceChildren();
+items.length = 0;
+
+page.querySelectorAll(foregroundSelectors).forEach(source => {
+const style = getComputedStyle(source);
+const rect = source.getBoundingClientRect();
+
+if (
+style.display === 'none' ||
+style.visibility === 'hidden' ||
+rect.width <= 0 ||
+rect.height <= 0
+) return;
+
+const clone = source.cloneNode(true);
+clone.classList.add('c48-fg-item');
+
+if (source.matches('.brand-logo svg')) {
+clone.classList.add('c48-logo');
+}
+if (source.matches('.cell-star svg')) {
+clone.classList.add('c48-cover-star');
+}
+if (source.matches('.peace-symbol')) {
+clone.classList.add('c48-peace');
+}
+if (source.matches('.about-ellipse')) {
+clone.classList.add('c48-about-ellipse');
+}
+if (source.matches('.c48-footer-peaces svg')) {
+clone.classList.add('c48-footer-peace-copy');
+}
+if (source.matches('.c48-footer-logo svg')) {
+clone.classList.add('c48-footer-logo-copy');
+}
+if (source.matches(
+'.c48-footer-heading h2, ' +
+'.c48-footer-contact-line span, ' +
+'.c48-footer-contact-line a'
+)) {
+clone.classList.add('c48-footer-text-copy');
+}
+
+clone.removeAttribute('id');
+
+for (const prop of rootProps) {
+const value = style.getPropertyValue(prop);
+if (value) clone.style.setProperty(prop, value);
+}
+
+clone.style.setProperty('display', style.display, 'important');
+clone.style.setProperty('position', 'absolute', 'important');
+clone.style.setProperty('width', rect.width + 'px', 'important');
+clone.style.setProperty('height', rect.height + 'px', 'important');
+clone.style.setProperty('box-sizing', 'border-box', 'important');
+clone.style.setProperty('margin', '0', 'important');
+clone.style.setProperty('transform', 'none', 'important');
+clone.style.setProperty('inset', 'auto', 'important');
+
+fg.appendChild(clone);
+items.push({ source, clone });
+});
+
+updatePositions();
+}
+
+function updatePositions() {
+for (const { source, clone } of items) {
+const rect = source.getBoundingClientRect();
+clone.style.setProperty('left', rect.left + 'px', 'important');
+clone.style.setProperty('top', rect.top + 'px', 'important');
+clone.style.setProperty('width', rect.width + 'px', 'important');
+clone.style.setProperty('height', rect.height + 'px', 'important');
+}
+}
+
+let x = -9999;
+let y = -9999;
+
+function positionOverlay() {
+fg.style.left = (-x + SIZE / 2) + 'px';
+fg.style.top = (-y + SIZE / 2) + 'px';
+}
+
+function move(event) {
+if (event.pointerType === 'touch') {
+hide();
+return;
+}
+
+x = event.clientX;
+y = event.clientY;
+
+core.style.left = edge.style.left = x + 'px';
+core.style.top = edge.style.top = y + 'px';
+portal.style.left = (x - SIZE / 2) + 'px';
+portal.style.top = (y - SIZE / 2) + 'px';
+
+positionOverlay();
+
+core.style.visibility =
+edge.style.visibility =
+portal.style.visibility = 'visible';
+}
+
+function hide() {
+core.style.visibility = 'hidden';
+edge.style.visibility = 'hidden';
+portal.style.visibility = 'hidden';
+}
+
+addForeground();
+
+window.addEventListener('pointermove', move, { passive: true });
+window.addEventListener('scroll', updatePositions, { passive: true });
+window.addEventListener('resize', () => {
+addForeground();
+positionOverlay();
+}, { passive: true });
+
+document.addEventListener('pointerout', event => {
+if (!event.relatedTarget) hide();
+});
+
+window.addEventListener('blur', hide);
+
+document.fonts?.ready?.then(() => {
+addForeground();
+positionOverlay();
+});
 })();
-
 </script>
 
+<!-- =====================================
+PEACE & LOVE 3D
+====================================== -->
+<script>
+(() => {
+const container = document.getElementById('peace-three');
+const cell = container?.closest('.cell-peace');
+if (!container || !cell) return;
+
+let canvas = document.createElement('canvas');
+canvas.setAttribute('aria-hidden', 'true');
+canvas.style.cssText = 'display:block;width:100%;height:100%;';
+container.appendChild(canvas);
+
+const ellipse = [];
+for (let i = 0; i <= 160; i++) {
+const t = i / 160 * Math.PI * 2;
+ellipse.push([
+2 * Math.cos(t),
+.98 * Math.sin(t),
+0
+]);
+}
+
+const jointY = -(7 / 77) * .98;
+const armX = (100 / 157) * 2;
+const armY = -(59 / 77) * .98;
+
+const parts = [
+ellipse,
+[[0, .98, 0], [0, -.98, 0]],
+[[0, jointY, 0], [-armX, armY, 0]],
+[[0, jointY, 0], [armX, armY, 0]]
+];
+
+function tubeMesh(points) {
+const vertices = [];
+const normals = [];
+const radius = .05;
+const sides = 12;
+
+for (let i = 0; i < points.length - 1; i++) {
+const a = points[i];
+const b = points[i + 1];
+const dx = b[0] - a[0];
+const dy = b[1] - a[1];
+const len = Math.hypot(dx, dy) || 1;
+const nx = -dy / len;
+const ny = dx / len;
+
+for (let j = 0; j < sides; j++) {
+const q0 = j * Math.PI * 2 / sides;
+const q1 = (j + 1) * Math.PI * 2 / sides;
+
+function vertex(p, t) {
+const c = Math.cos(t);
+const si = Math.sin(t);
+return {
+pos: [
+p[0] + radius * nx * c,
+p[1] + radius * ny * c,
+radius * si
+],
+norm: [nx * c, ny * c, si]
+};
+}
+
+const v0 = vertex(a, q0);
+const v1 = vertex(b, q0);
+const v2 = vertex(a, q1);
+const v3 = vertex(b, q1);
+
+for (const v of [v0, v1, v2, v2, v1, v3]) {
+vertices.push(...v.pos);
+normals.push(...v.norm);
+}
+}
+}
+
+return { vertices, normals };
+}
+
+const mesh = parts.map(tubeMesh);
+const allPos = new Float32Array(mesh.flatMap(m => m.vertices));
+const allNormals = new Float32Array(mesh.flatMap(m => m.normals));
+
+let gl = canvas.getContext('webgl', {
+alpha: true,
+antialias: true,
+premultipliedAlpha: true
+});
+
+let render;
+
+if (gl) {
+try {
+const vert = `
+attribute vec3 a_position;
+attribute vec3 a_normal;
+uniform float u_angle;
+uniform vec2 u_extent;
+varying vec3 v_normal;
+void main() {
+float c = cos(u_angle);
+float s = sin(u_angle);
+mat3 rot = mat3(
+c, 0., -s,
+0., 1., 0.,
+s, 0., c
+);
+vec3 p = rot * a_position;
+v_normal = normalize(rot * a_normal);
+gl_Position = vec4(
+p.x / u_extent.x,
+p.y / u_extent.y,
+-p.z / 10.,
+1.
+);
+}
+`;
+
+const frag = `
+precision mediump float;
+varying vec3 v_normal;
+void main() {
+vec3 n = normalize(v_normal);
+float light =
+0.72 +
+0.28 * max(
+0.,
+dot(
+n,
+normalize(vec3(0.5, 0.7, 1.0))
+)
+);
+gl_FragColor = vec4(
+vec3(1., 0., 0.643) * light,
+1.
+);
+}
+`;
+
+function shader(type, source) {
+const sh = gl.createShader(type);
+gl.shaderSource(sh, source);
+gl.compileShader(sh);
+if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+throw new Error(gl.getShaderInfoLog(sh));
+}
+return sh;
+}
+
+const program = gl.createProgram();
+gl.attachShader(program, shader(gl.VERTEX_SHADER, vert));
+gl.attachShader(program, shader(gl.FRAGMENT_SHADER, frag));
+gl.linkProgram(program);
+if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+throw new Error(gl.getProgramInfoLog(program));
+}
+gl.useProgram(program);
+
+function attrib(name, data) {
+const buffer = gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+const loc = gl.getAttribLocation(program, name);
+gl.enableVertexAttribArray(loc);
+gl.vertexAttribPointer(loc, 3, gl.FLOAT, false, 0, 0);
+}
+
+attrib('a_position', allPos);
+attrib('a_normal', allNormals);
+
+const a = gl.getUniformLocation(program, 'u_angle');
+const e = gl.getUniformLocation(program, 'u_extent');
+
+gl.enable(gl.DEPTH_TEST);
+gl.depthFunc(gl.LEQUAL);
+gl.disable(gl.CULL_FACE);
+
+render = (angle, width, height) => {
+gl.viewport(0, 0, canvas.width, canvas.height);
+gl.clearColor(0, 0, 0, 0);
+gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+const viewHeight = Math.max(
+2.15,
+4.30 / (width / height)
+);
+
+gl.uniform2f(
+e,
+viewHeight * width / height / 2,
+viewHeight / 2
+);
+
+gl.uniform1f(a, angle);
+gl.drawArrays(gl.TRIANGLES, 0, allPos.length / 3);
+};
+
+} catch (err) {
+console.warn('Peace & Love WebGL:', err);
+}
+}
+
+if (!render) {
+if (gl) {
+canvas.remove();
+canvas = document.createElement('canvas');
+canvas.setAttribute('aria-hidden', 'true');
+canvas.style.cssText =
+'display:block;width:100%;height:100%;';
+container.appendChild(canvas);
+gl = null;
+}
+
+const ctx = canvas.getContext('2d');
+if (!ctx) {
+canvas.remove();
+return;
+}
+
+render = (angle, width, height) => {
+ctx.clearRect(0, 0, width, height);
+
+const scale = Math.min(
+width / 4.30,
+height / 2.15
+);
+
+const c = Math.cos(angle);
+const s = Math.sin(angle);
+const segments = [];
+
+for (const part of parts) {
+for (let i = 1; i < part.length; i++) {
+const a = part[i - 1];
+const b = part[i];
+
+segments.push({
+a: [
+c * a[0] + s * a[2],
+a[1],
+-s * a[0] + c * a[2]
+],
+b: [
+c * b[0] + s * b[2],
+b[1],
+-s * b[0] + c * b[2]
+]
+});
+}
+}
+
+segments.sort(
+(u, v) =>
+(u.a[2] + u.b[2]) -
+(v.a[2] + v.b[2])
+);
+
+ctx.lineCap = 'round';
+ctx.lineJoin = 'round';
+ctx.lineWidth = .1 * scale;
+
+for (const segment of segments) {
+const z = (segment.a[2] + segment.b[2]) / 2;
+ctx.strokeStyle = z > 0 ? '#ff00a4' : '#c90083';
+ctx.beginPath();
+ctx.moveTo(
+width / 2 + segment.a[0] * scale,
+height / 2 - segment.a[1] * scale
+);
+ctx.lineTo(
+width / 2 + segment.b[0] * scale,
+height / 2 - segment.b[1] * scale
+);
+ctx.stroke();
+}
+};
+}
+
+function resize() {
+const w = container.clientWidth;
+const h = container.clientHeight;
+if (!w || !h) return;
+
+const ratio = Math.min(window.devicePixelRatio || 1, 2);
+canvas.width = Math.max(1, Math.round(w * ratio));
+canvas.height = Math.max(1, Math.round(h * ratio));
+
+if (!gl) {
+canvas.getContext('2d')?.setTransform(
+ratio, 0, 0, ratio, 0, 0
+);
+}
+}
+
+resize();
+
+if ('ResizeObserver' in window) {
+new ResizeObserver(resize).observe(container);
+} else {
+window.addEventListener('resize', resize, { passive: true });
+}
+
+cell.classList.add('peace-ready');
+const start = performance.now();
+
+function frame(now) {
+const w = container.clientWidth;
+const h = container.clientHeight;
+
+if (w && h) {
+render(
+-((now - start) / 5000) * Math.PI * 2,
+w,
+h
+);
+}
+requestAnimationFrame(frame);
+}
+
+requestAnimationFrame(frame);
+})();
+</script>
 
 <!-- =====================================
-     PEACE & LOVE 3D
+CORRECCIONES DE RETÍCULA Y FOOTER
 ====================================== -->
-
 <script>
-
-/* =========================================
-   CASA 48 — PEACE & LOVE 3D
-
-   Renderizado sin librerías externas.
-========================================= */
-
 (() => {
-
-    const container = document.getElementById('peace-three');
-
-    const cell = container?.closest('.cell-peace');
-
-    if (!container || !cell) return;
-
-    let canvas = document.createElement('canvas');
-
-    canvas.setAttribute('aria-hidden', 'true');
-
-    canvas.style.cssText =
-        'display:block;width:100%;height:100%;';
-
-    container.appendChild(canvas);
-
-
-    /* =====================================
-       GEOMETRÍA DEL SÍMBOLO
-    ====================================== */
-
-    const ellipse = [];
-
-    for (let i = 0; i <= 160; i++) {
-
-        const t = i / 160 * Math.PI * 2;
-
-        ellipse.push([
-            2 * Math.cos(t),
-            .98 * Math.sin(t),
-            0
-        ]);
-    }
-
-    const jointY = -(7 / 77) * .98;
-
-    const armX = (100 / 157) * 2;
-
-    const armY = -(59 / 77) * .98;
-
-    const parts = [
-
-        ellipse,
-
-        [
-            [0, .98, 0],
-            [0, -.98, 0]
-        ],
-
-        [
-            [0, jointY, 0],
-            [-armX, armY, 0]
-        ],
-
-        [
-            [0, jointY, 0],
-            [armX, armY, 0]
-        ]
-
-    ];
-
-
-    /* =====================================
-       CONSTRUIR TUBOS 3D
-    ====================================== */
-
-    function tubeMesh(points) {
-
-        const vertices = [];
-        const normals = [];
-
-        const radius = .05;
-        const sides = 12;
-
-        for (let i = 0; i < points.length - 1; i++) {
-
-            const a = points[i];
-            const b = points[i + 1];
-
-            const dx = b[0] - a[0];
-            const dy = b[1] - a[1];
-
-            const len = Math.hypot(dx, dy) || 1;
-
-            const nx = -dy / len;
-            const ny = dx / len;
-
-            for (let j = 0; j < sides; j++) {
-
-                const q0 = j * Math.PI * 2 / sides;
-                const q1 = (j + 1) * Math.PI * 2 / sides;
-
-                function vertex(p, t) {
-
-                    const c = Math.cos(t);
-                    const si = Math.sin(t);
-
-                    return {
-                        pos: [
-                            p[0] + radius * nx * c,
-                            p[1] + radius * ny * c,
-                            radius * si
-                        ],
-
-                        norm: [
-                            nx * c,
-                            ny * c,
-                            si
-                        ]
-                    };
-                }
-
-                const v0 = vertex(a, q0);
-                const v1 = vertex(b, q0);
-
-                const v2 = vertex(a, q1);
-                const v3 = vertex(b, q1);
-
-                for (const v of [
-                    v0, v1, v2,
-                    v2, v1, v3
-                ]) {
-
-                    vertices.push(...v.pos);
-                    normals.push(...v.norm);
-                }
-            }
-        }
-
-        return {
-            vertices,
-            normals
-        };
-    }
-
-    const mesh = parts.map(tubeMesh);
-
-    const allPos = new Float32Array(
-        mesh.flatMap(m => m.vertices)
-    );
-
-    const allNormals = new Float32Array(
-        mesh.flatMap(m => m.normals)
-    );
-
-
-    /* =====================================
-       RENDERIZADOR WEBGL
-    ====================================== */
-
-    let gl = canvas.getContext('webgl', {
-        alpha: true,
-        antialias: true,
-        premultipliedAlpha: true
-    });
-
-    let render;
-
-    if (gl) {
-
-        try {
-
-            const vert = `
-                attribute vec3 a_position;
-                attribute vec3 a_normal;
-
-                uniform float u_angle;
-                uniform vec2 u_extent;
-
-                varying vec3 v_normal;
-
-                void main() {
-
-                    float c = cos(u_angle);
-                    float s = sin(u_angle);
-
-                    mat3 rot = mat3(
-                        c, 0., -s,
-                        0., 1., 0.,
-                        s, 0., c
-                    );
-
-                    vec3 p = rot * a_position;
-
-                    v_normal = normalize(
-                        rot * a_normal
-                    );
-
-                    gl_Position = vec4(
-                        p.x / u_extent.x,
-                        p.y / u_extent.y,
-                        -p.z / 10.,
-                        1.
-                    );
-                }
-            `;
-
-            const frag = `
-                precision mediump float;
-
-                varying vec3 v_normal;
-
-                void main() {
-
-                    vec3 n = normalize(v_normal);
-
-                    float light =
-                        0.72 +
-                        0.28 * max(
-                            0.,
-                            dot(
-                                n,
-                                normalize(
-                                    vec3(0.5, 0.7, 1.0)
-                                )
-                            )
-                        );
-
-                    gl_FragColor = vec4(
-                        vec3(1., 0., 0.643) * light,
-                        1.
-                    );
-                }
-            `;
-
-
-            /* Compilar shaders */
-
-            function shader(type, source) {
-
-                const sh = gl.createShader(type);
-
-                gl.shaderSource(sh, source);
-
-                gl.compileShader(sh);
-
-                if (!gl.getShaderParameter(
-                    sh,
-                    gl.COMPILE_STATUS
-                )) {
-
-                    throw new Error(
-                        gl.getShaderInfoLog(sh)
-                    );
-                }
-
-                return sh;
-            }
-
-            const program = gl.createProgram();
-
-            gl.attachShader(
-                program,
-                shader(gl.VERTEX_SHADER, vert)
-            );
-
-            gl.attachShader(
-                program,
-                shader(gl.FRAGMENT_SHADER, frag)
-            );
-
-            gl.linkProgram(program);
-
-            if (!gl.getProgramParameter(
-                program,
-                gl.LINK_STATUS
-            )) {
-
-                throw new Error(
-                    gl.getProgramInfoLog(program)
-                );
-            }
-
-            gl.useProgram(program);
-
-
-            /* Atributos de geometría */
-
-            function attrib(name, data) {
-
-                const buffer = gl.createBuffer();
-
-                gl.bindBuffer(
-                    gl.ARRAY_BUFFER,
-                    buffer
-                );
-
-                gl.bufferData(
-                    gl.ARRAY_BUFFER,
-                    data,
-                    gl.STATIC_DRAW
-                );
-
-                const loc = gl.getAttribLocation(
-                    program,
-                    name
-                );
-
-                gl.enableVertexAttribArray(loc);
-
-                gl.vertexAttribPointer(
-                    loc,
-                    3,
-                    gl.FLOAT,
-                    false,
-                    0,
-                    0
-                );
-            }
-
-            attrib('a_position', allPos);
-
-            attrib('a_normal', allNormals);
-
-            const a = gl.getUniformLocation(
-                program,
-                'u_angle'
-            );
-
-            const e = gl.getUniformLocation(
-                program,
-                'u_extent'
-            );
-
-            gl.enable(gl.DEPTH_TEST);
-
-            gl.depthFunc(gl.LEQUAL);
-
-            gl.disable(gl.CULL_FACE);
-
-
-            /* Dibujar el símbolo */
-
-            render = (angle, width, height) => {
-
-                gl.viewport(
-                    0,
-                    0,
-                    canvas.width,
-                    canvas.height
-                );
-
-                gl.clearColor(0, 0, 0, 0);
-
-                gl.clear(
-                    gl.COLOR_BUFFER_BIT |
-                    gl.DEPTH_BUFFER_BIT
-                );
-
-                const viewHeight = Math.max(
-                    2.15,
-                    4.30 / (width / height)
-                );
-
-                gl.uniform2f(
-                    e,
-                    viewHeight * width / height / 2,
-                    viewHeight / 2
-                );
-
-                gl.uniform1f(a, angle);
-
-                gl.drawArrays(
-                    gl.TRIANGLES,
-                    0,
-                    allPos.length / 3
-                );
-            };
-
-        } catch (err) {
-
-            console.warn(
-                'Peace & Love WebGL:',
-                err
-            );
-        }
-    }
-
-
-    /* =====================================
-       RESPALDO SI WEBGL NO ESTÁ DISPONIBLE
-    ====================================== */
-
-    if (!render) {
-
-        if (gl) {
-
-            canvas.remove();
-
-            canvas = document.createElement('canvas');
-
-            canvas.setAttribute(
-                'aria-hidden',
-                'true'
-            );
-
-            canvas.style.cssText =
-                'display:block;width:100%;height:100%;';
-
-            container.appendChild(canvas);
-
-            gl = null;
-        }
-
-        const ctx = canvas.getContext('2d');
-
-        if (!ctx) {
-            canvas.remove();
-            return;
-        }
-
-        render = (angle, width, height) => {
-
-            ctx.clearRect(
-                0,
-                0,
-                width,
-                height
-            );
-
-            const scale = Math.min(
-                width / 4.30,
-                height / 2.15
-            );
-
-            const c = Math.cos(angle);
-            const s = Math.sin(angle);
-
-            const segments = [];
-
-            for (const part of parts) {
-
-                for (let i = 1; i < part.length; i++) {
-
-                    const a = part[i - 1];
-                    const b = part[i];
-
-                    segments.push({
-
-                        a: [
-                            c * a[0] + s * a[2],
-                            a[1],
-                            -s * a[0] + c * a[2]
-                        ],
-
-                        b: [
-                            c * b[0] + s * b[2],
-                            b[1],
-                            -s * b[0] + c * b[2]
-                        ]
-                    });
-                }
-            }
-
-            segments.sort(
-                (u, v) =>
-                    (u.a[2] + u.b[2]) -
-                    (v.a[2] + v.b[2])
-            );
-
-            ctx.lineCap = 'round';
-            ctx.lineJoin = 'round';
-
-            ctx.lineWidth = .1 * scale;
-
-            for (const segment of segments) {
-
-                const z = (
-                    segment.a[2] +
-                    segment.b[2]
-                ) / 2;
-
-                ctx.strokeStyle = z > 0
-                    ? '#ff00a4'
-                    : '#c90083';
-
-                ctx.beginPath();
-
-                ctx.moveTo(
-                    width / 2 +
-                        segment.a[0] * scale,
-
-                    height / 2 -
-                        segment.a[1] * scale
-                );
-
-                ctx.lineTo(
-                    width / 2 +
-                        segment.b[0] * scale,
-
-                    height / 2 -
-                        segment.b[1] * scale
-                );
-
-                ctx.stroke();
-            }
-        };
-    }
-
-
-    /* =====================================
-       ADAPTAR TAMAÑO A PANTALLA
-    ====================================== */
-
-    function resize() {
-
-        const w = container.clientWidth;
-        const h = container.clientHeight;
-
-        if (!w || !h) return;
-
-        const ratio = Math.min(
-            window.devicePixelRatio || 1,
-            2
-        );
-
-        canvas.width = Math.max(
-            1,
-            Math.round(w * ratio)
-        );
-
-        canvas.height = Math.max(
-            1,
-            Math.round(h * ratio)
-        );
-
-        if (!gl) {
-
-            canvas.getContext('2d')?.setTransform(
-                ratio,
-                0,
-                0,
-                ratio,
-                0,
-                0
-            );
-        }
-    }
-
-    resize();
-
-    if ('ResizeObserver' in window) {
-
-        new ResizeObserver(
-            resize
-        ).observe(container);
-
-    } else {
-
-        window.addEventListener(
-            'resize',
-            resize,
-            { passive: true }
-        );
-    }
-
-
-    /* =====================================
-       ANIMACIÓN 3D
-    ====================================== */
-
-    cell.classList.add('peace-ready');
-
-    const start = performance.now();
-
-    function frame(now) {
-
-        const w = container.clientWidth;
-        const h = container.clientHeight;
-
-        if (w && h) {
-
-            render(
-                -((now - start) / 5000) *
-                    Math.PI * 2,
-
-                w,
-                h
-            );
-        }
-
-        requestAnimationFrame(frame);
-    }
-
-    requestAnimationFrame(frame);
-
+const page = document.querySelector('.site-shell');
+const core = document.getElementById('c48-cursor-core');
+const polygon = core?.querySelector('polygon');
+if (!page || !core || !polygon) return;
+
+const SIZE = 84;
+const canvas = document.createElement('canvas');
+canvas.id = 'c48-reticle-through-star';
+canvas.setAttribute('aria-hidden', 'true');
+canvas.style.cssText =
+`position:fixed;top:-9999px;left:-9999px;` +
+`width:${SIZE}px;height:${SIZE}px;pointer-events:none;` +
+'visibility:hidden;z-index:2147483002;';
+document.body.appendChild(canvas);
+
+const ctx = canvas.getContext('2d');
+if (!ctx) return;
+
+const starVertices = [
+[95,0],[147,89],[200,0],[181,104],[284,68],[201,136],
+[300,173],[196,174],[246,264],[166,197],[147,300],
+[129,197],[49,264],[98,174],[0,172],[95,137],[19,68],[114,104]
+];
+
+let mouseX = -9999;
+let mouseY = -9999;
+
+function resize() {
+const dpr = Math.min(window.devicePixelRatio || 1, 2);
+canvas.width = Math.round(SIZE * dpr);
+canvas.height = Math.round(SIZE * dpr);
+ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+const lineElements = page.querySelectorAll(
+'.grid-cell + .grid-cell, .about-inner, .about-ellipse, ' +
+'.work-header, .work-sidebar, .work-details, ' +
+'.c48-footer, .c48-footer-grid, .c48-footer-peaces, ' +
+'.c48-footer-heading, .c48-footer-details, .theme-switch'
+);
+
+function paint() {
+if (mouseX < -100) return;
+
+const left = mouseX - SIZE / 2;
+const top = mouseY - SIZE / 2;
+
+canvas.style.left = `${left}px`;
+canvas.style.top = `${top}px`;
+
+ctx.clearRect(0, 0, SIZE, SIZE);
+ctx.save();
+ctx.beginPath();
+
+starVertices.forEach(([vx, vy], i) => {
+const x = (vx + 6) * SIZE / 312;
+const y = (vy + 6) * SIZE / 312;
+
+if (i === 0) ctx.moveTo(x, y);
+else ctx.lineTo(x, y);
+});
+
+ctx.closePath();
+ctx.clip();
+ctx.translate(-left, -top);
+
+function colorVisible(c) {
+return c && c !== 'transparent' && c !== 'rgba(0, 0, 0, 0)';
+}
+
+function line(x1, y1, x2, y2, color, weight = 1) {
+if (!colorVisible(color) || weight <= 0) return;
+
+if (
+Math.max(x1, x2) < left - 2 ||
+Math.min(x1, x2) > left + SIZE + 2 ||
+Math.max(y1, y2) < top - 2 ||
+Math.min(y1, y2) > top + SIZE + 2
+) return;
+
+ctx.beginPath();
+ctx.strokeStyle = color;
+ctx.lineWidth = weight;
+ctx.moveTo(x1, y1);
+ctx.lineTo(x2, y2);
+ctx.stroke();
+}
+
+function borders(el) {
+const r = el.getBoundingClientRect();
+
+if (
+r.bottom < top ||
+r.top > top + SIZE ||
+r.right < left ||
+r.left > left + SIZE
+) return;
+
+const cs = getComputedStyle(el);
+if (cs.display === 'none' || cs.visibility === 'hidden') return;
+
+[
+['Top', r.left, r.top, r.right, r.top],
+['Bottom', r.left, r.bottom, r.right, r.bottom],
+['Left', r.left, r.top, r.left, r.bottom],
+['Right', r.right, r.top, r.right, r.bottom]
+].forEach(([side,x1,y1,x2,y2]) => {
+if (cs[`border${side}Style`] === 'none') return;
+
+line(
+x1, y1, x2, y2,
+cs[`border${side}Color`],
+parseFloat(cs[`border${side}Width`]) || 0
+);
+});
+}
+
+function pseudo(el, which) {
+const p = getComputedStyle(el, which);
+
+if (
+!p ||
+p.content === 'none' ||
+p.display === 'none' ||
+!colorVisible(p.backgroundColor)
+) return;
+
+const r = el.getBoundingClientRect();
+
+const length = (v, base) =>
+v.endsWith('%')
+? parseFloat(v) * base / 100
+: parseFloat(v);
+
+const l = length(p.left, r.width);
+const rt = length(p.right, r.width);
+const t = length(p.top, r.height);
+const b = length(p.bottom, r.height);
+
+let w = length(p.width, r.width);
+let h = length(p.height, r.height);
+
+if (!Number.isFinite(w)) {
+w = r.width - (l || 0) - (rt || 0);
+}
+if (!Number.isFinite(h)) {
+h = r.height - (t || 0) - (b || 0);
+}
+
+const x = r.left +
+(Number.isFinite(l) ? l : r.width - (rt || 0) - w);
+
+const y = r.top +
+(Number.isFinite(t) ? t : r.height - (b || 0) - h);
+
+if (
+x > left + SIZE ||
+x + w < left ||
+y > top + SIZE ||
+y + h < top
+) return;
+
+ctx.fillStyle = p.backgroundColor;
+ctx.fillRect(x, y, w, h);
+}
+
+lineElements.forEach(el => {
+if (el.matches('.about-ellipse')) {
+const r = el.getBoundingClientRect();
+const s = getComputedStyle(el);
+
+if (
+r.bottom < top ||
+r.top > top + SIZE ||
+r.right < left ||
+r.left > left + SIZE ||
+s.borderTopStyle === 'none'
+) return;
+
+ctx.beginPath();
+ctx.strokeStyle = s.borderTopColor;
+ctx.lineWidth = parseFloat(s.borderTopWidth) || 1;
+
+ctx.ellipse(
+r.left + r.width / 2,
+r.top + r.height / 2,
+r.width / 2,
+r.height / 2,
+0, 0, 2 * Math.PI
+);
+ctx.stroke();
+} else {
+borders(el);
+}
+});
+
+const overFullBleed =
+document.elementFromPoint(mouseX, mouseY)?.closest(
+'.work-section, .welcome-section, .c48-footer'
+);
+
+if (!overFullBleed) {
+pseudo(page, '::before');
+pseudo(page, '::after');
+}
+
+const header = page.querySelector('.masthead');
+
+if (header) {
+pseudo(header, '::before');
+pseudo(header, '::after');
+}
+
+page.querySelectorAll('.grid-row').forEach(el => {
+pseudo(el, '::after');
+});
+
+const cross = page.querySelector('.masthead > .crosshair');
+
+if (cross) {
+const r = cross.getBoundingClientRect();
+
+if (
+r.right >= left &&
+r.left <= left + SIZE &&
+r.bottom >= top &&
+r.top <= top + SIZE
+) {
+const cs = getComputedStyle(cross, '::before');
+
+ctx.beginPath();
+ctx.strokeStyle = cs.borderTopColor;
+ctx.lineWidth = parseFloat(cs.borderTopWidth) || 1;
+
+ctx.ellipse(
+r.left + r.width / 2,
+r.top + r.height / 2,
+r.width * .36,
+r.height * .36,
+0, 0, 2 * Math.PI
+);
+ctx.stroke();
+
+line(
+r.left + r.width / 2, r.top,
+r.left + r.width / 2, r.bottom,
+getComputedStyle(cross, '::after').backgroundColor
+);
+
+line(
+r.left, r.top + r.height / 2,
+r.right, r.top + r.height / 2,
+getComputedStyle(cross.querySelector('span')).backgroundColor
+);
+}
+}
+
+ctx.restore();
+}
+
+function updateFooter() {
+if (mouseX < -100) return;
+
+const inFooter = Boolean(
+document.elementFromPoint(mouseX, mouseY)?.closest('.c48-footer')
+);
+
+polygon.setAttribute(
+'fill',
+inFooter ? '#eaeaea' : '#1b5308'
+);
+}
+
+function hide() {
+canvas.style.visibility = 'hidden';
+mouseX = mouseY = -9999;
+polygon.setAttribute('fill', '#1b5308');
+}
+
+resize();
+
+window.addEventListener('pointermove', e => {
+if (e.pointerType === 'touch') {
+hide();
+return;
+}
+
+mouseX = e.clientX;
+mouseY = e.clientY;
+
+updateFooter();
+paint();
+
+canvas.style.visibility = 'visible';
+}, { passive: true });
+
+window.addEventListener('scroll', () => {
+updateFooter();
+paint();
+}, { passive: true });
+
+window.addEventListener('resize', () => {
+resize();
+updateFooter();
+paint();
+}, { passive: true });
+
+document.addEventListener('pointerout', e => {
+if (!e.relatedTarget) hide();
+});
+
+window.addEventListener('blur', hide);
 })();
-
 </script>
 
 </body>

@@ -3,10 +3,11 @@
    CASA 48 — STYLE.CSS
    PORTADA / ABOUT / WORK / WELCOME
 ========================================= */
+
 /* =========================================
    TIPOGRAFÍAS
 ========================================= */
-/* DRUK WIDE BOLD — WOFF2 + WOFF */
+
 @font-face {
     font-family: 'Druk Wide Bold';
     src:
@@ -16,28 +17,32 @@
     font-style: normal;
     font-display: swap;
 }
-/* FOLD GROTESQUE — SIN CAMBIOS */
+
 @font-face {
     font-family: 'Fold Grotesque';
     src: url('../fonts/Fold-Grotesque-Regular.ttf') format('truetype');
     font-weight: 400;
     font-style: normal;
 }
+
 @font-face {
     font-family: 'Fold Grotesque';
     src: url('../fonts/Fold-Grotesque-Italic.ttf') format('truetype');
     font-weight: 400;
     font-style: italic;
 }
+
 @font-face {
     font-family: 'Fold Grotesque';
     src: url('../fonts/Fold-Grotesque-Bold.ttf') format('truetype');
     font-weight: 700;
     font-style: normal;
 }
+
 /* =========================================
    VARIABLES GENERALES
 ========================================= */
+
 :root {
     --yellow: #f9ff00;
     --orange: #ff5b00;
@@ -54,14 +59,17 @@
     --frame: clamp(10px, 2.25vw, 40px);
     --cover-row-height: 12.7vw;
 }
+
 * {
     box-sizing: border-box;
 }
+
 html {
     margin: 0;
     padding: 0;
     scroll-behavior: auto;
 }
+
 body {
     margin: 0;
     padding: 0;
@@ -70,10 +78,13 @@ body {
     background: var(--background-color);
     color: var(--text-color);
     font-family: var(--font);
+    transition: background-color .5s ease-out;
 }
+
 /* =========================================
    RETÍCULA GENERAL
 ========================================= */
+
 .site-shell {
     position: relative;
     width: 100%;
@@ -81,6 +92,7 @@ body {
     padding: 0 var(--frame);
     border: 0;
 }
+
 .site-shell::before,
 .site-shell::after {
     content: '';
@@ -92,15 +104,19 @@ body {
     pointer-events: none;
     z-index: 8;
 }
+
 .site-shell::before {
     left: var(--frame);
 }
+
 .site-shell::after {
     right: var(--frame);
 }
+
 /* =========================================
    HEADER
 ========================================= */
+
 .masthead {
     position: relative;
     display: grid;
@@ -115,7 +131,7 @@ body {
     padding: calc(var(--frame) + 10px) 0.55vw 0;
     border: 0;
 }
-/* LÍNEA SUPERIOR */
+
 .masthead::before {
     content: '';
     position: absolute;
@@ -127,7 +143,7 @@ body {
     pointer-events: none;
     z-index: 8;
 }
-/* LÍNEA INFERIOR */
+
 .masthead::after {
     content: '';
     position: absolute;
@@ -139,9 +155,11 @@ body {
     pointer-events: none;
     z-index: 8;
 }
+
 /* =========================================
    LIGHT / DARK
 ========================================= */
+
 .theme-switch {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -158,6 +176,7 @@ body {
     font-weight: 700;
     cursor: pointer;
 }
+
 .theme-switch span {
     display: flex;
     min-width: 0;
@@ -165,22 +184,27 @@ body {
     align-items: center;
     justify-content: center;
 }
+
 .theme-light {
     background: var(--background-color);
     color: var(--text-color);
 }
+
 .theme-dark {
     background: var(--text-color);
     color: var(--background-color);
 }
+
 /* =========================================
    CRUZ FIJA
 ========================================= */
+
 .crosshair {
     position: relative;
     width: 3.9vw;
     height: 3.9vw;
 }
+
 .crosshair::before {
     content: '';
     position: absolute;
@@ -188,6 +212,7 @@ body {
     border: 1px solid var(--grid-color);
     border-radius: 50%;
 }
+
 .crosshair::after {
     content: '';
     position: absolute;
@@ -197,6 +222,7 @@ body {
     height: 100%;
     background: var(--grid-color);
 }
+
 .crosshair span {
     position: absolute;
     top: 50%;
@@ -205,6 +231,7 @@ body {
     height: 1px;
     background: var(--grid-color);
 }
+
 .masthead > .crosshair {
     position: fixed;
     top: calc(var(--frame) + 10px);
@@ -214,9 +241,11 @@ body {
     z-index: 9999;
     pointer-events: none;
 }
+
 /* =========================================
    LOGO 48 VECTORIAL
 ========================================= */
+
 .masthead > .brand-logo {
     grid-column: 3;
     justify-self: end;
@@ -229,17 +258,21 @@ body {
     text-decoration: none;
     transform: none;
 }
+
 .brand-logo svg {
     display: block;
     width: 100%;
     height: auto;
 }
+
 /* =========================================
    PORTADA NARANJA
 ========================================= */
+
 .cover-grid {
     width: 100%;
 }
+
 .grid-row {
     position: relative;
     display: grid;
@@ -247,6 +280,7 @@ body {
     height: var(--cover-row-height);
     border: 0;
 }
+
 .grid-row::after {
     content: '';
     position: absolute;
@@ -258,6 +292,7 @@ body {
     pointer-events: none;
     z-index: 8;
 }
+
 .grid-cell {
     position: relative;
     display: flex;
@@ -266,10 +301,11 @@ body {
     height: 100%;
     overflow: hidden;
 }
+
 .grid-cell + .grid-cell {
     border-left: 1px solid var(--grid-color);
 }
-/* TIPOGRAFÍA DE PORTADA */
+
 .hero-word {
     display: block;
     padding-left: 0.65vw;
@@ -282,13 +318,15 @@ body {
     white-space: nowrap;
     text-transform: uppercase;
 }
-/* FILA 1: CASA Y ESTRELLA */
+
 .row-one {
     grid-template-columns: 52.7% 47.3%;
 }
+
 .cell-casa {
     justify-content: flex-start;
 }
+
 .blue-star {
     position: absolute;
     inset: 0;
@@ -305,25 +343,28 @@ body {
         30% 61%
     );
 }
-/* FILA 2: CUARENTA */
+
 .row-two {
     grid-template-columns: 100%;
 }
+
 .cell-cuarenta {
     justify-content: flex-start;
 }
-/* FILA 3: Y / OCHO / PEACE */
+
 .row-three {
     grid-template-columns: 15.3% 58.4% 26.3%;
 }
+
 .cell-y,
 .cell-ocho {
     justify-content: flex-start;
 }
+
 .cell-y .hero-word {
     color: var(--white);
 }
-/* PEACE ORIGINAL, SIN ANIMACIÓN */
+
 .cell-peace {
     position: relative;
     display: flex;
@@ -331,6 +372,7 @@ body {
     align-items: center;
     overflow: hidden;
 }
+
 .cell-peace > .peace-symbol {
     position: static;
     display: block;
@@ -346,9 +388,11 @@ body {
     filter: none;
     overflow: hidden;
 }
+
 /* =========================================
    ACCESIBILIDAD
 ========================================= */
+
 .visually-hidden {
     position: absolute;
     width: 1px;
@@ -359,9 +403,11 @@ body {
     white-space: nowrap;
     border: 0;
 }
+
 /* =========================================
    ABOUT — SECCIÓN AMARILLA
 ========================================= */
+
 .about-section {
     position: relative;
     width: calc(100% + 2 * var(--frame));
@@ -370,13 +416,14 @@ body {
     color: var(--black);
     overflow: hidden;
 }
+
 .about-inner {
     position: relative;
     height: 61.7vw;
     min-height: 760px;
     margin: 0 var(--frame);
 }
-/* DESCRIPCIÓN SUPERIOR */
+
 .about-description {
     position: absolute;
     top: 2.6vw;
@@ -394,13 +441,15 @@ body {
     letter-spacing: 0;
     color: var(--black);
 }
+
 .about-description-desktop {
     display: block;
 }
+
 .about-description-mobile {
     display: none;
 }
-/* JUSTIFICACIÓN EN BLOQUE */
+
 .about-copy-line {
     display: flex;
     width: 100%;
@@ -409,18 +458,20 @@ body {
     white-space: nowrap;
     line-height: 1.2;
 }
+
 .about-copy-line > span {
     flex: 0 0 auto;
 }
-/* PALABRAS AZULES */
+
 .about-highlight {
     background: var(--blue);
     color: var(--white);
     padding: 0 2px;
     white-space: nowrap;
--webkit-box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
 }
+
 .about-description-desktop .full-blue,
 .about-description-desktop .last-copy-line .about-highlight {
     display: block;
@@ -428,10 +479,11 @@ body {
     text-align: justify;
     text-align-last: justify;
 }
+
 .about-description-desktop .last-copy-line {
     justify-content: flex-start;
 }
-/* TRES ÓVALOS */
+
 .about-ellipses {
     position: absolute;
     top: 24%;
@@ -442,6 +494,7 @@ body {
     width: 100%;
     pointer-events: none;
 }
+
 .about-ellipse {
     display: block;
     flex: 0 0 auto;
@@ -453,7 +506,7 @@ body {
     border-radius: 50%;
     background: transparent;
 }
-/* TEXTO GIGANTE */
+
 .about-title {
     position: absolute;
     top: 38%;
@@ -470,7 +523,7 @@ body {
     letter-spacing: -0.025em;
     color: var(--black);
 }
-/* DISTRIBUCIÓN DE PALABRAS */
+
 .about-line {
     display: flex;
     align-items: baseline;
@@ -479,36 +532,45 @@ body {
     min-height: 1.15em;
     white-space: nowrap;
 }
+
 .about-line > span {
     display: block;
     flex: 0 0 auto;
 }
+
 .identity-line {
     justify-content: space-between;
     letter-spacing: 0;
 }
+
 /* =========================================
    TABLET — PORTADA Y ABOUT
 ========================================= */
+
 @media (max-width: 900px) {
-.theme-switch {
+
+    .theme-switch {
         width: clamp(160px, 24vw, 230px);
         height: clamp(48px, 6vw, 65px);
         font-size: clamp(14px, 2vw, 21px);
     }
-.masthead > .crosshair {
+
+    .masthead > .crosshair {
         width: 4.6vw;
         height: 4.6vw;
     }
-.about-inner {
+
+    .about-inner {
         height: 145vw;
         min-height: 0;
         padding: 0;
     }
-.about-description-desktop {
+
+    .about-description-desktop {
         display: none;
     }
-.about-description-mobile {
+
+    .about-description-mobile {
         display: block;
         top: 16.5vw;
         left: 2.5vw;
@@ -517,130 +579,158 @@ body {
         font-size: 2.95vw;
         line-height: 1.45;
     }
-.about-description-mobile .about-copy-line {
+
+    .about-description-mobile .about-copy-line {
         line-height: 1.45;
     }
-.about-blue-group {
+
+    .about-blue-group {
         display: inline-flex;
         align-items: baseline;
         gap: 0.2em;
         white-space: nowrap;
     }
-.about-description-mobile .last-copy-line {
+
+    .about-description-mobile .last-copy-line {
         justify-content: flex-start;
         gap: 0.3em;
     }
-.about-ellipses {
+
+    .about-ellipses {
         top: 48%;
     }
-.about-title {
+
+    .about-title {
         top: 54%;
         font-size: 5.45vw;
         line-height: 1.15;
         letter-spacing: -0.025em;
     }
+
 }
+
 /* =========================================
    MÓVIL — PORTADA Y ABOUT
 ========================================= */
+
 @media (max-width: 600px) {
-.site-shell {
+
+    .site-shell {
         --frame: 10px;
         --cover-row-height: max(50px, 13.5vw);
     }
-.masthead {
+
+    .masthead {
         height: max(
             110px,
             calc(100dvh - 3 * var(--cover-row-height))
         );
         padding: calc(var(--frame) + 10px) 10px 0;
     }
-.theme-switch {
+
+    .theme-switch {
         width: 140px;
         height: 42px;
         font-size: 13px;
     }
-.masthead > .crosshair {
+
+    .masthead > .crosshair {
         width: 30px;
         height: 30px;
     }
-.hero-word {
+
+    .hero-word {
         padding-left: 3px;
         font-size: 10.7vw;
         line-height: 0.8;
     }
-.cell-peace > .peace-symbol {
+
+    .cell-peace > .peace-symbol {
         stroke-width: 5;
     }
+
 }
+
 /* =========================================
    HOVER EN LOS RECUADROS
 ========================================= */
+
 .cell-casa,
 .cell-cuarenta,
 .cell-y,
 .cell-ocho {
     transition: background-color 0.2s ease;
 }
+
 @media (hover: hover) and (pointer: fine) {
-/* LIGHT: FONDO NEGRO, CONTORNO NARANJA */
-.cover-grid .cell-casa:hover,
-.cover-grid .cell-cuarenta:hover,
-.cover-grid .cell-y:hover,
-.cover-grid .cell-ocho:hover {
+
+    .cover-grid .cell-casa:hover,
+    .cover-grid .cell-cuarenta:hover,
+    .cover-grid .cell-y:hover,
+    .cover-grid .cell-ocho:hover {
         background-color: #0a0a0a;
     }
-.cover-grid .cell-casa:hover .hero-word,
-.cover-grid .cell-cuarenta:hover .hero-word,
-.cover-grid .cell-y:hover .hero-word,
-.cover-grid .cell-ocho:hover .hero-word {
+
+    .cover-grid .cell-casa:hover .hero-word,
+    .cover-grid .cell-cuarenta:hover .hero-word,
+    .cover-grid .cell-y:hover .hero-word,
+    .cover-grid .cell-ocho:hover .hero-word {
         color: transparent;
--webkit-text-fill-color: transparent;
--webkit-text-stroke: 1.2px #ff5b00;
+        -webkit-text-fill-color: transparent;
+        -webkit-text-stroke: 1.2px #ff5b00;
     }
-/* DARK: FONDO NARANJA, CONTORNO NEGRO */
+
     body.dark-theme .cover-grid .cell-casa:hover,
     body.dark-theme .cover-grid .cell-cuarenta:hover,
     body.dark-theme .cover-grid .cell-y:hover,
     body.dark-theme .cover-grid .cell-ocho:hover {
         background-color: #ff5b00;
     }
+
     body.dark-theme .cover-grid .cell-casa:hover .hero-word,
     body.dark-theme .cover-grid .cell-cuarenta:hover .hero-word,
     body.dark-theme .cover-grid .cell-y:hover .hero-word,
     body.dark-theme .cover-grid .cell-ocho:hover .hero-word {
--webkit-text-fill-color: transparent;
--webkit-text-stroke: 1.2px #000000;
+        -webkit-text-fill-color: transparent;
+        -webkit-text-stroke: 1.2px #000000;
     }
+
 }
+
 /* =========================================
    DARK MODE
 ========================================= */
+
 body.dark-theme {
     --background-color: #000000;
     --text-color: #ff5b00;
     --grid-color: #ff5b00;
 }
-/* PORTADA */
+
 body.dark-theme .site-shell {
     background-color: #000000;
 }
+
 body.dark-theme .hero-word {
     color: #ff5b00;
 }
+
 body.dark-theme .cell-y .hero-word {
     color: #eaeaea;
 }
+
 body.dark-theme .brand-logo {
     color: #1b5308;
 }
+
 body.dark-theme .blue-star {
     background-color: #0000ff;
 }
+
 body.dark-theme .peace-symbol {
     stroke: #ff007a;
 }
-/* RETÍCULA NARANJA */
+
 body.dark-theme .site-shell::before,
 body.dark-theme .site-shell::after,
 body.dark-theme .masthead::before,
@@ -648,47 +738,56 @@ body.dark-theme .masthead::after,
 body.dark-theme .grid-row::after {
     background-color: #ff5b00;
 }
+
 body.dark-theme .grid-cell + .grid-cell {
     border-left-color: #ff5b00;
 }
-/* BOTÓN */
+
 body.dark-theme .theme-switch {
     border-color: #ff5b00;
     background: #000000;
 }
+
 body.dark-theme .theme-light {
     background-color: #ff5b00;
     color: #000000;
 }
+
 body.dark-theme .theme-dark {
     background-color: #000000;
     color: #ff5b00;
 }
-/* ABOUT EN DARK */
+
 body.dark-theme .about-section {
     z-index: 9;
     background-color: #000000;
     color: #f9ff00;
     border-top-color: #f9ff00;
 }
+
 body.dark-theme .about-inner {
     border-left: 1px solid #f9ff00;
     border-right: 1px solid #f9ff00;
 }
+
 body.dark-theme .about-description,
 body.dark-theme .about-title {
     color: #f9ff00;
 }
+
 body.dark-theme .about-highlight {
     background-color: #0000ff;
     color: #eaeaea;
 }
+
 body.dark-theme .about-ellipse {
     border-color: #f9ff00;
 }
+
 /* =========================================
    WORK — TERCERA SECCIÓN
 ========================================= */
+
 .work-section {
     position: relative;
     z-index: 9;
@@ -702,7 +801,7 @@ body.dark-theme .about-ellipse {
     font-family: var(--font);
     overflow: hidden;
 }
-/* TÍTULO WORK */
+
 .work-header {
     position: relative;
     display: flex;
@@ -712,6 +811,7 @@ body.dark-theme .about-ellipse {
     padding: 0 1.35vw;
     border-bottom: 1px solid #ff5b00;
 }
+
 .work-header h2 {
     margin: 0;
     font-family: var(--font);
@@ -721,14 +821,14 @@ body.dark-theme .about-ellipse {
     letter-spacing: 0;
     color: #ff5b00;
 }
-/* RETÍCULA PRINCIPAL */
+
 .work-grid {
     display: grid;
     grid-template-columns: 17.9% 64.2% 17.9%;
     width: 100%;
     min-height: calc(100svh - 11.1vw);
 }
-/* COLUMNA IZQUIERDA */
+
 .work-sidebar {
     position: relative;
     display: flex;
@@ -737,6 +837,7 @@ body.dark-theme .about-ellipse {
     padding: 1.4vw 1.45vw 2.6vw;
     border-right: 1px solid #ff5b00;
 }
+
 .work-categories {
     display: flex;
     flex-direction: column;
@@ -744,6 +845,7 @@ body.dark-theme .about-ellipse {
     width: 100%;
     gap: 1.35vw;
 }
+
 .work-category {
     display: block;
     width: 100%;
@@ -761,19 +863,19 @@ body.dark-theme .about-ellipse {
     cursor: pointer;
     transition: color 0.18s ease;
 }
-/* HOVER Y SELECCIÓN */
+
 .work-category:hover,
 .work-category.is-active {
     color: #ff5b00;
 }
-/* COLUMNA CENTRAL */
+
 .work-display {
     position: relative;
     min-width: 0;
     min-height: 100%;
     background: #ffffff;
 }
-/* COLUMNA DERECHA */
+
 .work-details {
     position: relative;
     display: flex;
@@ -783,6 +885,7 @@ body.dark-theme .about-ellipse {
     padding: 1.4vw 1.65vw 0.7vw;
     border-left: 1px solid #ff5b00;
 }
+
 .work-project-number {
     margin: 0;
     font-family: var(--font);
@@ -792,6 +895,7 @@ body.dark-theme .about-ellipse {
     letter-spacing: 0;
     color: #0a0a0a;
 }
+
 .work-project-name {
     margin-top: 3.5vw;
     font-family: var(--font);
@@ -800,6 +904,7 @@ body.dark-theme .about-ellipse {
     line-height: 1;
     color: #0a0a0a;
 }
+
 .work-project-description {
     margin: auto 0 0;
     font-family: 'Fold Grotesque', sans-serif;
@@ -809,98 +914,127 @@ body.dark-theme .about-ellipse {
     letter-spacing: 0;
     color: #0a0a0a;
 }
+
 /* =========================================
    WORK — TABLET
 ========================================= */
+
 @media (max-width: 900px) {
-.work-header {
+
+    .work-header {
         height: 15vw;
         padding: 0 2vw;
     }
-.work-header h2 {
+
+    .work-header h2 {
         font-size: 13vw;
     }
-.work-grid {
+
+    .work-grid {
         grid-template-columns: 25% 50% 25%;
         min-height: 75svh;
     }
-.work-sidebar {
+
+    .work-sidebar {
         padding: 20px 12px;
     }
-.work-categories {
+
+    .work-categories {
         gap: 18px;
     }
-.work-category {
+
+    .work-category {
         font-size: clamp(10px, 1.8vw, 16px);
     }
-.work-details {
+
+    .work-details {
         padding: 20px 12px;
     }
-.work-project-number {
+
+    .work-project-number {
         font-size: 6vw;
     }
-.work-project-name {
+
+    .work-project-name {
         font-size: 3vw;
         margin-top: 35px;
     }
-.work-project-description {
+
+    .work-project-description {
         font-size: clamp(12px, 1.8vw, 17px);
     }
+
 }
+
 /* =========================================
    WORK — MÓVIL
 ========================================= */
+
 @media (max-width: 600px) {
-.work-header {
+
+    .work-header {
         height: 20vw;
         padding: 0 10px;
     }
-.work-header h2 {
+
+    .work-header h2 {
         font-size: 17vw;
         line-height: 1.05;
     }
-.work-grid {
+
+    .work-grid {
         grid-template-columns: 100%;
         min-height: 80svh;
     }
-.work-sidebar {
+
+    .work-sidebar {
         padding: 20px 15px;
         border-right: 0;
         border-bottom: 1px solid #ff5b00;
     }
-.work-categories {
+
+    .work-categories {
         flex-direction: row;
         flex-wrap: wrap;
         gap: 15px 20px;
     }
-.work-category {
+
+    .work-category {
         width: auto;
         font-size: 12px;
     }
-.work-display {
+
+    .work-display {
         min-height: 55svh;
     }
-.work-details {
+
+    .work-details {
         min-height: 190px;
         padding: 15px;
         border-left: 0;
         border-top: 1px solid #ff5b00;
     }
-.work-project-number {
+
+    .work-project-number {
         font-size: 36px;
     }
-.work-project-name {
+
+    .work-project-name {
         margin-top: 20px;
         font-size: 19px;
     }
-.work-project-description {
+
+    .work-project-description {
         font-size: 15px;
         margin-top: 25px;
     }
+
 }
+
 /* =========================================
    WELCOME — CUARTA SECCIÓN
 ========================================= */
+
 .welcome-section {
     position: relative;
     z-index: 10;
@@ -915,9 +1049,7 @@ body.dark-theme .about-ellipse {
     color: #000000;
     font-family: var(--font);
 }
-/* =========================================
-   CAPAS DE TEXTO
-========================================= */
+
 .welcome-layer {
     position: absolute;
     inset: 0;
@@ -927,9 +1059,7 @@ body.dark-theme .about-ellipse {
     height: 100%;
     padding: 0;
 }
-/* =========================================
-   DISTRIBUCIÓN TIPOGRÁFICA
-========================================= */
+
 .welcome-line {
     display: flex;
     justify-content: space-between;
@@ -945,40 +1075,38 @@ body.dark-theme .about-ellipse {
     letter-spacing: -0.045em;
     white-space: nowrap;
 }
+
 .welcome-line > span {
     display: block;
     flex: 0 0 auto;
 }
-/* POSICIÓN DE LAS CUATRO FILAS */
+
 .welcome-line:nth-child(1) {
     padding-top: 1.6vw;
 }
+
 .welcome-line:nth-child(2) {
     padding-top: 1.2vw;
 }
+
 .welcome-line:nth-child(3) {
     padding-top: 2vw;
 }
+
 .welcome-line:nth-child(4) {
     align-items: flex-end;
     padding-bottom: 1.8vw;
 }
-/* =========================================
-   ESTADO NORMAL
-   FONDO AZUL / LETRAS NEGRAS
-========================================= */
+
 .welcome-layer--base {
     background: #0000ff;
     color: #000000;
 }
-/* TU CASA NARANJA */
+
 .welcome-layer--base .welcome-line--last {
     color: #ff5b00;
 }
-/* =========================================
-   REVELADO CON EL MOUSE
-   BLOQUES GRISES / LETRAS NARANJAS
-========================================= */
+
 .welcome-layer--reveal {
     background: #eaeaea;
     color: #ff5b00;
@@ -987,52 +1115,61 @@ body.dark-theme .about-ellipse {
         transparent,
         transparent
     );
--webkit-mask-image: linear-gradient(
+    -webkit-mask-image: linear-gradient(
         transparent,
         transparent
     );
 }
-/* TU CASA CAMBIA A NEGRO
-   DENTRO DE LOS BLOQUES */
+
 .welcome-layer--reveal .welcome-line--last {
     color: #000000;
 }
+
 /* =========================================
    WELCOME — MÓVIL PROVISIONAL
 ========================================= */
+
 @media (max-width: 768px) {
-.welcome-line {
+
+    .welcome-line {
         font-size: clamp(20px, 7.3vw, 88px);
         line-height: 0.9;
     }
-.welcome-line:nth-child(1) {
+
+    .welcome-line:nth-child(1) {
         padding-top: 6vw;
     }
-.welcome-line:nth-child(2) {
+
+    .welcome-line:nth-child(2) {
         padding-top: 4vw;
     }
-.welcome-line:nth-child(3) {
+
+    .welcome-line:nth-child(3) {
         padding-top: 8vw;
     }
-.welcome-line:nth-child(4) {
+
+    .welcome-line:nth-child(4) {
         padding-bottom: 6vw;
     }
+
 }
+
 /* =========================================
    CASA 48 — HOVER ÓVALOS ROSAS
 ========================================= */
-/* Rosa oficial de Casa 48 */
+
 :root {
     --pink: #ff00a4;
 }
-/* Mantener el mismo rosa en el peace */
+
 body.dark-theme .peace-symbol {
     stroke: var(--pink);
 }
-/* Permitir que el mouse detecte los óvalos */
+
 .about-section .about-ellipses {
     pointer-events: none;
 }
+
 .about-section .about-ellipse {
     pointer-events: auto;
     cursor: pointer;
@@ -1040,134 +1177,130 @@ body.dark-theme .peace-symbol {
         background-color 0.2s ease,
         border-color 0.2s ease;
 }
-/* El texto permanece encima,
-   pero permite detectar el hover debajo */
+
 .about-section .about-title {
     pointer-events: none;
 }
-/* HOVER: relleno rosa sin contorno */
+
 .about-section .about-ellipse:hover,
 body.dark-theme .about-section .about-ellipse:hover {
     background-color: #ff00a4;
     border-color: transparent;
 }
+
 /* =========================================
    CASA 48 — HOVER LOGO 48
 ========================================= */
-/* Color original verde */
+
 .brand-logo {
     color: #1b5308;
     transition: color 0.2s ease;
 }
-/* Hover amarillo */
+
 .brand-logo:hover,
 body.dark-theme .brand-logo:hover {
     color: #f9ff00;
 }
+
 /* =========================================
    CASA 48 — DARK MODE WORK + WELCOME
 ========================================= */
-/* =========================================
-   01 — WORK EN DARK MODE
-========================================= */
-/* Fondo gris oscuro */
+
 body.dark-theme .work-section {
     background-color: #6d6d6d;
     color: #000000;
 }
-/* Columna central */
+
 body.dark-theme .work-display {
     background-color: #6d6d6d;
 }
-/* Título WORK */
+
 body.dark-theme .work-header h2 {
     color: #ff5b00;
 }
-/* Retícula naranja */
+
 body.dark-theme .work-header {
     border-bottom-color: #ff5b00;
 }
+
 body.dark-theme .work-sidebar {
     border-right-color: #ff5b00;
 }
+
 body.dark-theme .work-details {
     border-left-color: #ff5b00;
 }
-/* Textos negros */
+
 body.dark-theme .work-category,
 body.dark-theme .work-project-number,
 body.dark-theme .work-project-name,
 body.dark-theme .work-project-description {
     color: #000000;
 }
-/* Categorías en hover o seleccionadas */
+
 body.dark-theme .work-category:hover,
 body.dark-theme .work-category.is-active {
     color: #ff5b00;
 }
-/* =========================================
-   02 — WELCOME EN DARK MODE
-========================================= */
-/* Fondo general negro */
+
 body.dark-theme .welcome-section {
     background-color: #000000;
     color: #0000ff;
 }
-/* CAPA NORMAL */
-/* Fondo negro y letras azules */
+
 body.dark-theme .welcome-layer--base {
     background-color: #000000;
     color: #0000ff;
 }
+
 body.dark-theme
 .welcome-layer--base .welcome-line {
     color: #0000ff;
 }
-/* TU CASA permanece naranja */
+
 body.dark-theme
 .welcome-layer--base .welcome-line--last {
     color: #ff5b00;
 }
-/* =========================================
-   03 — BLOQUES DEL MOUSE EN DARK MODE
-========================================= */
-/* Bloques blancos con letras naranjas */
+
 body.dark-theme .welcome-layer--reveal {
     background-color: #ffffff;
     color: #ff5b00;
 }
+
 body.dark-theme
 .welcome-layer--reveal .welcome-line {
     color: #ff5b00;
 }
-/* TU CASA cambia a negro
-   únicamente dentro de los bloques blancos */
+
 body.dark-theme
 .welcome-layer--reveal .welcome-line--last {
     color: #000000;
 }
-/* =========================================
-   04 — RETÍCULA WORK EN MÓVIL
-========================================= */
+
 @media (max-width: 600px) {
+
     body.dark-theme .work-sidebar {
         border-right: 0;
         border-bottom: 1px solid #ff5b00;
     }
+
     body.dark-theme .work-details {
         border-left: 0;
         border-top: 1px solid #ff5b00;
     }
+
 }
+
 /* =========================================
    CASA 48 — PEACE THREE.JS 3D
 ========================================= */
-/* Recuadro original */
+
 .cell-peace {
     position: relative;
     overflow: hidden;
 }
-/* Superficie transparente del modelo 3D */
+
 .peace-three {
     position: absolute;
     inset: 0;
@@ -1177,45 +1310,43 @@ body.dark-theme
     overflow: hidden;
     pointer-events: none;
 }
-/* Canvas de Three.js */
+
 .peace-three canvas {
     display: block;
     width: 100%;
     height: 100%;
 }
-/* Ocultar el SVG original solo cuando
-   el modelo 3D esté funcionando */
+
 .cell-peace.peace-ready > .peace-symbol {
     visibility: hidden;
 }
+
 /* =========================================
    CURSOR PERSONALIZADO — ÓVALO
 ========================================= */
 
-/* Oculta el cursor normal */
 html, body,
 a, button, input, textarea, select,
 .work-menu-item,
 .peace-wrap,
 .cell-star,
 .oval-hover-zone {
-  cursor: none !important;
+    cursor: none !important;
 }
 
-/* Figura del cursor */
 .custom-cursor-oval {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 42px;
-  height: 22px;
-  background: var(--green);   /* verde */
-  border: 2px solid var(--yellow); /* outline amarillo */
-  border-radius: 999px;
-  pointer-events: none;
-  z-index: 99999;
-  transform: translate(-50%, -50%);
-  will-change: transform;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 42px;
+    height: 22px;
+    background: var(--green);
+    border: 2px solid var(--yellow);
+    border-radius: 999px;
+    pointer-events: none;
+    z-index: 99999;
+    transform: translate(-50%, -50%);
+    will-change: transform;
 }
 
 /* =========================================
@@ -1241,12 +1372,11 @@ a, button, input, textarea, select,
     z-index: 99999;
 }
 
-/* Mostrar únicamente el cursor personalizado */
-
 body,
 body * {
     cursor: none !important;
 }
+
 /* =========================================
    CASA 48 — CURSOR ESTRELLA / REVEAL COLOR
 ========================================= */
@@ -1262,21 +1392,18 @@ body * {
     --cursor-top: -999px;
 }
 
-/* capa base */
 #welcome-c48 .welcome-layer--base {
     position: absolute;
     inset: 0;
     z-index: 1;
 }
 
-/* capa reveal */
 #welcome-c48 .welcome-layer--reveal {
     position: absolute;
     inset: 0;
     z-index: 2;
     pointer-events: none;
 
-    /* TU PALETA remapeada */
     --orange: #0000ff;
     --blue: #ff5b00;
     --green: #ff00a4;
@@ -1286,7 +1413,6 @@ body * {
     --light-gray: #000000;
     --gray: #000000;
 
-    /* máscara estrella */
     -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><polygon fill='white' points='50,2 60,32 92,18 72,47 100,50 72,60 86,92 56,72 50,98 42,72 14,92 28,60 0,50 28,47 8,18 40,32'/></svg>");
     mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><polygon fill='white' points='50,2 60,32 92,18 72,47 100,50 72,60 86,92 56,72 50,98 42,72 14,92 28,60 0,50 28,47 8,18 40,32'/></svg>");
 
@@ -1301,46 +1427,308 @@ body * {
 }
 
 /* =========================================
-   CASA 48 — AJUSTE DE ALTURAS EN MOBILE
+   CASA 48 — MOBILE / PROPORCIÓN ORIGINAL
    HOME / ABOUT / TU CASA
    WORK SIN CAMBIOS
 ========================================= */
 
 @media (max-width: 600px) {
 
-    /* HOME: eliminar espacio vacío enorme */
-
     .masthead {
         height: clamp(155px, 36vw, 210px);
         min-height: 0;
     }
 
-    /* ABOUT: recuperar proporciones */
-
     .about-inner {
-        height: 103vw;
+        height: 61.7vw;
         min-height: 0;
+        padding: 0;
+    }
+
+    .about-description-desktop {
+        display: block;
     }
 
     .about-description-mobile {
-        top: 7vw;
+        display: none;
+    }
+
+    .about-description {
+        top: 2.6vw;
+        left: 1.5vw;
+        width: 28vw;
+        max-width: none;
+        font-size: 1.78vw;
+        line-height: 1.2;
+    }
+
+    .about-copy-line {
+        line-height: 1.2;
     }
 
     .about-ellipses {
-        top: 42%;
+        top: 24%;
     }
 
     .about-title {
-        top: 47%;
-        font-size: 4.4vw;
+        top: 38%;
+        font-size: 5.45vw;
+        line-height: 1.15;
+        letter-spacing: -0.025em;
     }
 
-    /* TU CASA: dejar de ocupar toda la pantalla */
-
     .welcome-section {
-        height: 92vw;
-        min-height: 320px;
-        max-height: 600px;
+        height: 49.3vw;
+        min-height: 0;
+        max-height: none;
+    }
+
+    .welcome-layer {
+        grid-template-rows: repeat(4, minmax(0, 1fr));
+    }
+
+    .welcome-line {
+        font-size: 7.8vw;
+        line-height: 0.88;
+        letter-spacing: -0.045em;
+    }
+
+    .welcome-line:nth-child(1) {
+        padding-top: 1.6vw;
+    }
+
+    .welcome-line:nth-child(2) {
+        padding-top: 1.2vw;
+    }
+
+    .welcome-line:nth-child(3) {
+        padding-top: 2vw;
+    }
+
+    .welcome-line:nth-child(4) {
+        padding-bottom: 1.8vw;
+    }
+
+}
+
+/* =========================================
+   CASA 48 — FOOTER / CONTACT
+========================================= */
+
+.c48-footer {
+    --footer-green: #1B5308;
+    --footer-pink: #FF00A4;
+    --footer-yellow: #f9ff00;
+    --footer-white: #eaeaea;
+
+    position: relative;
+    z-index: 12;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+
+    background: var(--footer-green);
+    color: var(--footer-white);
+
+    border-top: 1px solid #000;
+    border-bottom: 1px solid #000;
+}
+
+/* SVG reutilizable invisible */
+
+.c48-footer-symbols {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* Retícula del footer */
+
+.c48-footer-grid {
+    display: grid;
+
+    grid-template-columns: 69% 31%;
+    grid-template-rows: 9.1vw 18.9vw;
+
+    width: calc(100% - 2 * var(--frame));
+    margin: 0 var(--frame);
+
+    border-left: 1px solid #000;
+    border-right: 1px solid #000;
+}
+
+/* =========================================
+   SEIS SÍMBOLOS PEACE — VERSIÓN ORIGINAL
+========================================= */
+
+.c48-footer-peaces {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    align-items: center;
+    justify-items: center;
+
+    gap: 0.8vw;
+    padding: 0.35vw;
+
+    border-bottom: 1px solid #000;
+}
+
+.c48-footer-peaces svg {
+    display: block;
+
+    width: min(100%, 8.7vw);
+    aspect-ratio: 1;
+
+    overflow: visible;
+
+    fill: none;
+    stroke: var(--footer-pink);
+    stroke-width: 6;
+    stroke-linecap: butt;
+    stroke-linejoin: miter;
+}
+
+/* Título CONTACT */
+
+.c48-footer-heading {
+    display: flex;
+    align-items: flex-end;
+
+    padding: 0 0.85vw 0.7vw;
+
+    border-left: 1px solid #000;
+    border-bottom: 1px solid #000;
+}
+
+.c48-footer-heading h2 {
+    margin: 0;
+
+    font-family: 'Druk Wide Bold', sans-serif;
+    font-size: 2.05vw;
+    font-weight: 700;
+    line-height: 1;
+
+    color: var(--footer-white);
+}
+
+/* Logo 48 grande */
+
+.c48-footer-logo {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    min-width: 0;
+    padding: 0.6vw 2.8vw;
+
+    overflow: hidden;
+}
+
+.c48-footer-logo svg {
+    display: block;
+
+    width: 80%;
+    height: auto;
+    max-height: 94%;
+
+    color: var(--footer-yellow);
+}
+
+/* Columna derecha */
+
+.c48-footer-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+
+    gap: 0.25vw;
+    min-width: 0;
+
+    padding: 0.6vw 0.55vw 1.7vw;
+
+    border-left: 1px solid #000;
+
+    font-family: 'Fold Grotesque', sans-serif;
+}
+
+/* Instagram y Mail */
+
+.c48-footer-contact-line {
+    display: grid;
+    grid-template-columns: 37% 63%;
+
+    align-items: baseline;
+    min-width: 0;
+
+    font-size: 1.42vw;
+    line-height: 1.13;
+}
+
+.c48-footer-contact-line span {
+    color: #ff5b00;
+}
+
+.c48-footer-contact-line a {
+    color: var(--footer-white);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.c48-footer-contact-line a:hover {
+    text-decoration: underline;
+}
+
+/* =========================================
+   FOOTER — MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+
+    .c48-footer-grid {
+        grid-template-columns: 68% 32%;
+        grid-template-rows: 10vw 24vw;
+    }
+
+    .c48-footer-peaces {
+        gap: 0.4vw;
+        padding: 0.25vw;
+    }
+
+    .c48-footer-peaces svg {
+        width: min(100%, 8.8vw);
+    }
+
+    .c48-footer-heading {
+        padding: 0 0.75vw 0.6vw;
+    }
+
+    .c48-footer-heading h2 {
+        font-size: 2.25vw;
+    }
+
+    .c48-footer-logo {
+        padding: 0.5vw 1.7vw;
+    }
+
+    .c48-footer-logo svg {
+        width: 92%;
+    }
+
+    .c48-footer-details {
+        gap: 0.6vw;
+        padding: 0.5vw 1vw 1.3vw;
+    }
+
+    .c48-footer-contact-line {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 0.2vw;
+
+        font-size: clamp(7px, 1.65vw, 11px);
     }
 
 }
