@@ -11,8 +11,8 @@
 
     <style>
         /* =========================================
-           CASA 48 — CURSOR VERDE
-           100 PX / CONTORNO AMARILLO
+           CASA 48 — CURSOR ESTRELLA VERDE
+           84 PX / SIN CONTORNO
         ========================================= */
 
         @media (hover: hover) and (pointer: fine) {
@@ -23,7 +23,7 @@
             }
         }
 
-        /* Desactivar cursores anteriores */
+        /* Ocultar cursores anteriores */
 
         .custom-cursor-oval,
         .c48-cursor-outline,
@@ -34,7 +34,7 @@
             display: none !important;
         }
 
-        /* Tres capas independientes */
+        /* Tres capas del cursor actual */
 
         #c48-cursor-core,
         #c48-cursor-portal,
@@ -42,10 +42,8 @@
             position: fixed !important;
             top: 0;
             left: 0;
-
-            width: 100px !important;
-            height: 100px !important;
-
+            width: 84px !important;
+            height: 84px !important;
             box-sizing: border-box;
             pointer-events: none !important;
             visibility: hidden;
@@ -56,17 +54,12 @@
             transform: translate(-50%, -50%) !important;
         }
 
-        /* Relleno verde: siempre visible */
-
         #c48-cursor-core {
             z-index: 2147483000 !important;
         }
 
-        /* Solo letras y figuras */
-
         #c48-cursor-portal {
             z-index: 2147483001 !important;
-
             overflow: hidden !important;
             background: transparent !important;
 
@@ -92,10 +85,11 @@
             );
         }
 
-        /* Contorno amarillo siempre encima */
+        /* Mantener el elemento de soporte que usa el JS,
+           pero sin mostrar ningún contorno. */
 
         #c48-cursor-edge {
-            z-index: 2147483002 !important;
+            display: none !important;
         }
 
         #c48-cursor-core svg,
@@ -107,22 +101,15 @@
 
         /* =========================================
            CAPA DE INTERSECCIONES
-
-           No contiene fondos de secciones.
-           Solamente elementos de primer plano.
         ========================================= */
 
         #c48-foreground-copy {
             position: absolute !important;
-
             top: 0;
             left: 0;
-
             width: 100vw;
             height: 100vh;
-
             margin: 0 !important;
-
             background: none !important;
             pointer-events: none !important;
         }
@@ -131,16 +118,12 @@
         #c48-foreground-copy * {
             background: none !important;
             background-image: none !important;
-
             box-shadow: none !important;
             text-shadow: none !important;
-
             border-color: transparent !important;
             outline: none !important;
-
             animation: none !important;
             transition: none !important;
-
             pointer-events: none !important;
         }
 
@@ -151,21 +134,17 @@
 
         #c48-foreground-copy .c48-fg-item {
             position: absolute !important;
-
             inset: auto !important;
             margin: 0 !important;
-
             max-width: none !important;
             max-height: none !important;
             min-width: 0 !important;
-
             transform: none !important;
             overflow: visible !important;
         }
 
         /* =========================================
            COLORES DE INTERSECCIÓN
-           PORTADA / WORK / WELCOME
         ========================================= */
 
         #c48-foreground-copy .hero-word,
@@ -178,44 +157,29 @@
         #c48-foreground-copy .theme-switch,
         #c48-foreground-copy .theme-switch span {
             color: #f9ff00 !important;
-
             -webkit-text-fill-color: #f9ff00 !important;
             -webkit-text-stroke: 0 transparent !important;
         }
-
-        /* =========================================
-           ABOUT — SECCIÓN AMARILLA
-
-           Intersecciones NARANJAS
-        ========================================= */
 
         #c48-foreground-copy .about-title,
         #c48-foreground-copy .about-title *,
         #c48-foreground-copy .about-description,
         #c48-foreground-copy .about-description * {
             color: #ff5b00 !important;
-
             -webkit-text-fill-color: #ff5b00 !important;
             -webkit-text-stroke: 0 transparent !important;
         }
-
-        /* Bloques azules de la descripción */
 
         #c48-foreground-copy .about-highlight {
             background: #ff00a4 !important;
         }
 
-        /* WORK y TU CASA */
-
         #c48-foreground-copy .work-header h2,
         #c48-foreground-copy .welcome-line--last,
         #c48-foreground-copy .welcome-line--last span {
             color: #ff5b00 !important;
-
             -webkit-text-fill-color: #ff5b00 !important;
         }
-
-        /* Logo 48 */
 
         #c48-foreground-copy .c48-logo,
         #c48-foreground-copy .c48-logo path {
@@ -223,13 +187,9 @@
             fill: #f9ff00 !important;
         }
 
-        /* Estrella azul de portada */
-
         #c48-foreground-copy .c48-cover-star polygon {
             fill: #ff5b00 !important;
         }
-
-        /* Peace & Love */
 
         #c48-foreground-copy .c48-peace {
             visibility: visible !important;
@@ -237,15 +197,13 @@
             fill: none !important;
         }
 
-        /* Óvalos de ABOUT */
-
         #c48-foreground-copy .c48-about-ellipse {
             border-color: #ff00a4 !important;
             background: none !important;
         }
 
         /* =========================================
-           WELCOME — CUADRADOS ORIGINALES
+           WELCOME — CUADRADOS GRIS / AZUL
         ========================================= */
 
         #welcome-c48 .welcome-layer--reveal {
@@ -266,7 +224,6 @@
         body.dark-theme #welcome-c48 .welcome-layer--reveal {
             background: #ffffff !important;
         }
-
     </style>
 </head>
 
@@ -294,7 +251,7 @@
             <span></span>
         </div>
 
-        <!-- LOGO 48 ORIGINAL -->
+        <!-- LOGO 48 -->
 
         <a
             href="./"
@@ -310,7 +267,6 @@
                     fill="currentColor"
                     d="M221.02,355.27l83.86-39.87h32.3v39.87h17.05v23.98s-17.05,0-17.05,0v14.02h-32.3v-14.02h-83.86v-23.98ZM304.88,355.27v-14.91l-44.41,14.91h44.41Z"
                 />
-
                 <path
                     fill="currentColor"
                     d="M475.85,353.53s9.82-5.4,9.82-16.95c0-13.72-11.22-25.16-60.98-25.16-45.79,0-61.33,9.77-61.46,23.73-.15,15.37,10.25,18.39,10.25,18.39,0,0-12.01,5.08-12.01,19.33,0,11.47,10.98,24.4,63.22,24.4s62.95-11.12,62.95-24.4c0-14.24-11.79-19.33-11.79-19.33ZM424.69,337.71c19.36,0,29.84-.08,29.84,3.92s-9.77,3.22-29.84,3.26c-24.36.05-30.2.38-30.2-3.26,0-3.92,5.79-3.92,30.2-3.92ZM424.71,370.09c-25.85-.05-31.91.73-31.91-3.37,0-4.46,5.84-3.99,31.9-3.99,24.66,0,31.7,0,31.7,3.99s-7.03,3.41-31.69,3.37Z"
@@ -323,7 +279,7 @@
     <main>
 
         <!-- =====================================
-             01 — PORTADA NARANJA
+             01 — PORTADA
         ====================================== -->
 
         <h1 class="visually-hidden">
@@ -332,18 +288,13 @@
 
         <section class="cover-grid">
 
-            <!-- CASA + ESTRELLA AZUL -->
-
             <div class="grid-row row-one">
 
                 <div class="grid-cell cell-casa">
                     <span class="hero-word">CASA</span>
                 </div>
 
-                <!-- ESTRELLA AZUL ORIGINAL Y FIJA -->
-
                 <div class="grid-cell cell-star">
-
                     <svg
                         viewBox="0 0 100 100"
                         preserveAspectRatio="none"
@@ -371,20 +322,15 @@
                             "
                         />
                     </svg>
-
                 </div>
 
             </div>
-
-            <!-- CUARENTA -->
 
             <div class="grid-row row-two">
                 <div class="grid-cell cell-cuarenta">
                     <span class="hero-word">CUARENTA</span>
                 </div>
             </div>
-
-            <!-- Y / OCHO / PEACE -->
 
             <div class="grid-row row-three">
 
@@ -398,8 +344,6 @@
 
                 <div class="grid-cell cell-peace">
 
-                    <!-- SVG ORIGINAL DE RESPALDO -->
-
                     <svg
                         class="peace-symbol"
                         viewBox="0 0 320 160"
@@ -412,21 +356,18 @@
                             rx="157"
                             ry="77"
                         />
-
                         <line
                             x1="160"
                             y1="3"
                             x2="160"
                             y2="157"
                         />
-
                         <line
                             x1="160"
                             y1="87"
                             x2="60"
                             y2="139"
                         />
-
                         <line
                             x1="160"
                             y1="87"
@@ -454,8 +395,6 @@
         <section class="about-section">
 
             <div class="about-inner">
-
-                <!-- DESCRIPCIÓN ESCRITORIO -->
 
                 <p class="about-description about-description-desktop">
 
@@ -497,8 +436,6 @@
 
                 </p>
 
-                <!-- DESCRIPCIÓN MÓVIL -->
-
                 <p class="about-description about-description-mobile">
 
                     <span class="about-copy-line">
@@ -519,7 +456,6 @@
                         <span>visual</span>
                         <span>narratives</span>
                         <span>through</span>
-
                         <span class="about-blue-group">
                             <span class="about-highlight">film,</span>
                             <span class="about-highlight">photography,</span>
@@ -527,28 +463,21 @@
                     </span>
 
                     <span class="about-copy-line last-copy-line">
-
                         <span class="about-highlight">
                             motion graphics
                         </span>
-
                         <span class="about-highlight">
                             and 3D.
                         </span>
-
                     </span>
 
                 </p>
-
-                <!-- ÓVALOS -->
 
                 <div class="about-ellipses" aria-hidden="true">
                     <div class="about-ellipse"></div>
                     <div class="about-ellipse"></div>
                     <div class="about-ellipse"></div>
                 </div>
-
-                <!-- TEXTO GIGANTE -->
 
                 <h2
                     class="about-title"
@@ -559,7 +488,6 @@
                         style="display:block;width:100%;"
                         aria-hidden="true"
                     >
-
                         <span class="about-line">
                             <span>A</span>
                             <span>space</span>
@@ -604,7 +532,6 @@
                             <span>y</span>
                             <span>.</span>
                         </span>
-
                     </span>
                 </h2>
 
@@ -676,7 +603,7 @@
         </section>
 
         <!-- =====================================
-             04 — WELCOME
+             04 — WELCOME / TU CASA
         ====================================== -->
 
         <section class="welcome-section" id="welcome-c48">
@@ -722,7 +649,7 @@
 
 
 <!-- =====================================
-     CURSOR ESTRELLA VERDE
+     CURSOR ESTRELLA VERDE ACTUAL
 ====================================== -->
 
 <div id="c48-cursor-core" aria-hidden="true">
@@ -745,37 +672,13 @@
 
 </div>
 
-<!-- Solo se verán letras y figuras dentro -->
-
 <div
     id="c48-cursor-portal"
     aria-hidden="true"
 ></div>
 
-<!-- Contorno amarillo -->
-
-<div id="c48-cursor-edge" aria-hidden="true">
-
-    <svg
-        viewBox="-6 -6 312 312"
-        xmlns="http://www.w3.org/2000/svg"
-    >
-        <polygon
-            fill="none"
-            stroke="#f9ff00"
-            stroke-width="10"
-            stroke-linejoin="miter"
-            points="
-                95,0 147,89 200,0 181,104
-                284,68 201,136 300,173 196,174
-                246,264 166,197 147,300 129,197
-                49,264 98,174 0,172 95,137
-                19,68 114,104
-            "
-        />
-    </svg>
-
-</div>
+<!-- Conservado para el script; el contorno ya no se dibuja. -->
+<div id="c48-cursor-edge" aria-hidden="true"></div>
 
 
 <script>
@@ -800,7 +703,10 @@
 
 
 /* =========================================
-   CASA 48 — CUADRADOS ORIGINALES DE WELCOME
+   CASA 48 — WELCOME / TU CASA
+
+   Safari: máscara original
+   Chrome: cuadrados reales
 ========================================= */
 
 (() => {
@@ -827,72 +733,209 @@
 
         reveal = base.cloneNode(true);
 
-        reveal.classList.remove(
-            'welcome-layer--base'
-        );
-
-        reveal.classList.add(
+        reveal.classList.replace(
+            'welcome-layer--base',
             'welcome-layer--reveal'
         );
 
         reveal.setAttribute('aria-hidden', 'true');
 
         section.appendChild(reveal);
+    }
 
+    const isChrome = /(?:Chrome|Chromium|Edg|OPR)\//.test(
+        navigator.userAgent
+    );
+
+    let tilesLayer = null;
+
+    if (isChrome) {
+
+        reveal.style.display = 'none';
+
+        tilesLayer = document.createElement('div');
+
+        tilesLayer.setAttribute(
+            'aria-hidden',
+            'true'
+        );
+
+        tilesLayer.style.cssText =
+            'position:absolute;' +
+            'inset:0;' +
+            'z-index:3;' +
+            'pointer-events:none;' +
+            'overflow:hidden;';
+
+        section.appendChild(tilesLayer);
     }
 
     const blocks = new Map();
 
-    let last = null;
+    const holdTime = 900;
+    const maxBlocks = 36;
+
+    let blockSize = 80;
+    let lastPointer = null;
     let isOver = false;
-    let size = 80;
-
-    const hold = 900;
-    const max = 36;
 
 
-    function add(x, y) {
+    /* =====================================
+       CREAR CUADRADOS REALES EN CHROME
+    ====================================== */
 
-        const key = `${
-            Math.floor(x / size)
-        }:${
-            Math.floor(y / size)
-        }`;
+    function createTile(cx, cy) {
 
-        blocks.delete(key);
+        const tile = document.createElement('div');
 
-        blocks.set(
-            key,
-            performance.now() + hold
+        tile.style.cssText =
+            'position:absolute;' +
+            'overflow:hidden;' +
+            'pointer-events:none;' +
+            `left:${cx * blockSize}px;` +
+            `top:${cy * blockSize}px;` +
+            `width:${blockSize}px;` +
+            `height:${blockSize}px;`;
+
+        const content = base.cloneNode(true);
+
+        content.classList.replace(
+            'welcome-layer--base',
+            'welcome-layer--reveal'
         );
 
-        while (blocks.size > max) {
+        content.setAttribute(
+            'aria-hidden',
+            'true'
+        );
 
-            blocks.delete(
-                blocks.keys().next().value
-            );
+        content.style.setProperty(
+            'position',
+            'absolute',
+            'important'
+        );
 
-        }
+        content.style.setProperty(
+            'inset',
+            'auto',
+            'important'
+        );
 
+        content.style.setProperty(
+            'left',
+            `${-cx * blockSize}px`,
+            'important'
+        );
+
+        content.style.setProperty(
+            'top',
+            `${-cy * blockSize}px`,
+            'important'
+        );
+
+        content.style.setProperty(
+            'width',
+            `${section.clientWidth}px`,
+            'important'
+        );
+
+        content.style.setProperty(
+            'height',
+            `${section.clientHeight}px`,
+            'important'
+        );
+
+        content.style.setProperty(
+            'mask-image',
+            'none',
+            'important'
+        );
+
+        content.style.setProperty(
+            '-webkit-mask-image',
+            'none',
+            'important'
+        );
+
+        content.style.setProperty(
+            'clip-path',
+            'none',
+            'important'
+        );
+
+        content.style.setProperty(
+            'pointer-events',
+            'none',
+            'important'
+        );
+
+        tile.appendChild(content);
+        tilesLayer.appendChild(tile);
+
+        return tile;
     }
 
 
-    function draw() {
+    /* =====================================
+       AGREGAR Y REGISTRAR CUADRADOS
+    ====================================== */
+
+    function addBlock(x, y) {
+
+        const cx = Math.floor(x / blockSize);
+        const cy = Math.floor(y / blockSize);
+
+        const key = `${cx}:${cy}`;
+
+        const existing = blocks.get(key);
+
+        if (existing) {
+            blocks.delete(key);
+        }
+
+        blocks.set(key, {
+            expiry: performance.now() + holdTime,
+            tile: existing?.tile ||
+                (isChrome ? createTile(cx, cy) : null)
+        });
+
+        while (blocks.size > maxBlocks) {
+
+            const first = blocks.keys().next().value;
+
+            blocks.get(first)?.tile?.remove();
+
+            blocks.delete(first);
+        }
+    }
+
+
+    /* =====================================
+       DIBUJAR LOS CUADRADOS
+    ====================================== */
+
+    function drawBlocks() {
 
         const now = performance.now();
 
-        for (const [key, expiry] of blocks) {
+        for (const [key, item] of blocks) {
 
-            if (expiry < now) {
+            if (item.expiry < now) {
+                item.tile?.remove();
                 blocks.delete(key);
             }
-
         }
+
+        if (isChrome) {
+            return;
+        }
+
+        /* Safari conserva su máscara */
 
         if (!blocks.size) {
 
             const empty =
-                'linear-gradient(transparent, transparent)';
+                'linear-gradient(transparent,transparent)';
 
             reveal.style.maskImage = empty;
             reveal.style.webkitMaskImage = empty;
@@ -905,16 +948,16 @@
         );
 
         const images = cells.map(
-            () => 'linear-gradient(black, black)'
+            () => 'linear-gradient(#000,#000)'
         ).join(',');
 
         const positions = cells.map(
             ([x, y]) =>
-                `${x * size}px ${y * size}px`
+                `${x * blockSize}px ${y * blockSize}px`
         ).join(',');
 
         const sizes = cells.map(
-            () => `${size}px ${size}px`
+            () => `${blockSize}px ${blockSize}px`
         ).join(',');
 
         reveal.style.maskImage = images;
@@ -928,99 +971,142 @@
 
         reveal.style.maskRepeat = 'no-repeat';
         reveal.style.webkitMaskRepeat = 'no-repeat';
-
     }
 
 
+    /* =====================================
+       EVENTOS DEL MOUSE
+    ====================================== */
+
     section.addEventListener('pointerenter', () => {
+
         isOver = true;
-        last = null;
+        lastPointer = null;
     });
 
+    section.addEventListener(
+        'pointermove',
+        event => {
 
-    section.addEventListener('pointermove', event => {
+            if (
+                event.pointerType === 'touch' &&
+                event.buttons === 0
+            ) return;
 
-        if (
-            event.pointerType === 'touch' &&
-            !event.buttons
-        ) return;
+            isOver = true;
 
-        isOver = true;
+            const rect = section.getBoundingClientRect();
 
-        const rect = section.getBoundingClientRect();
-
-        size = Math.max(
-            48,
-            Math.min(
-                110,
-                Math.round(rect.width * 0.055)
-            )
-        );
-
-        const point = {
-            x: event.clientX - rect.left,
-            y: event.clientY - rect.top
-        };
-
-        if (last) {
-
-            const distance = Math.hypot(
-                point.x - last.x,
-                point.y - last.y
-            );
-
-            const steps = Math.min(
-                25,
-                Math.max(
-                    1,
-                    Math.ceil(distance / (size * 0.45))
+            const nextSize = Math.max(
+                48,
+                Math.min(
+                    110,
+                    Math.round(rect.width * 0.055)
                 )
             );
 
-            for (let i = 1; i <= steps; i++) {
+            if (nextSize !== blockSize) {
 
-                const t = i / steps;
+                for (const item of blocks.values()) {
+                    item.tile?.remove();
+                }
 
-                add(
-                    last.x + (point.x - last.x) * t,
-                    last.y + (point.y - last.y) * t
-                );
+                blocks.clear();
 
+                blockSize = nextSize;
+                lastPointer = null;
             }
 
-        } else {
+            const point = {
+                x: event.clientX - rect.left,
+                y: event.clientY - rect.top
+            };
 
-            add(point.x, point.y);
+            if (lastPointer) {
 
-        }
+                const distance = Math.hypot(
+                    point.x - lastPointer.x,
+                    point.y - lastPointer.y
+                );
 
-        last = point;
-        draw();
+                const steps = Math.min(
+                    25,
+                    Math.max(
+                        1,
+                        Math.ceil(
+                            distance / (blockSize * 0.45)
+                        )
+                    )
+                );
 
-    }, { passive: true });
+                for (let i = 1; i <= steps; i++) {
 
+                    const t = i / steps;
+
+                    addBlock(
+                        lastPointer.x +
+                            (point.x - lastPointer.x) * t,
+
+                        lastPointer.y +
+                            (point.y - lastPointer.y) * t
+                    );
+                }
+
+            } else {
+
+                addBlock(point.x, point.y);
+            }
+
+            lastPointer = point;
+
+            drawBlocks();
+
+        },
+        { passive: true }
+    );
 
     section.addEventListener('pointerleave', () => {
+
         isOver = false;
-        last = null;
+        lastPointer = null;
     });
 
+    window.addEventListener(
+        'resize',
+        () => {
+
+            for (const item of blocks.values()) {
+                item.tile?.remove();
+            }
+
+            blocks.clear();
+            lastPointer = null;
+
+            drawBlocks();
+
+        },
+        { passive: true }
+    );
 
     setInterval(() => {
 
-        if (!isOver && !blocks.size) return;
-
-        if (isOver && last) {
-
-            add(last.x, last.y);
-
+        if (!isOver && blocks.size === 0) {
+            return;
         }
 
-        draw();
+        if (isOver && lastPointer) {
+
+            addBlock(
+                lastPointer.x,
+                lastPointer.y
+            );
+        }
+
+        drawBlocks();
 
     }, 90);
 
-    draw();
+    drawBlocks();
 
 })();
 
@@ -1028,8 +1114,8 @@
 /* =========================================
    CASA 48 — CURSOR ESTRELLA
 
-   NUNCA DUPLICAMOS LOS FONDOS.
-   SOLO LETRAS Y FIGURAS.
+   Verde, sin contorno, 84 px.
+   Solo recolorea letras y figuras.
 ========================================= */
 
 (() => {
@@ -1050,14 +1136,11 @@
         '.site-shell'
     );
 
-    if (!page || !core || !edge || !portal) return;
+    if (!page || !core || !edge || !portal) {
+        return;
+    }
 
-
-    /* =====================================
-       CONFIGURACIÓN
-    ====================================== */
-
-    const SIZE = 100;
+    const SIZE = 84;
 
     const fg = document.createElement('div');
 
@@ -1066,11 +1149,7 @@
     portal.appendChild(fg);
 
 
-    /* =====================================
-       ELEMENTOS QUE SÍ PUEDEN CAMBIAR
-
-       No incluimos secciones enteras.
-    ====================================== */
+    /* Elementos que cambian de color */
 
     const foregroundSelectors = [
 
@@ -1107,11 +1186,7 @@
     ].join(', ');
 
 
-    /* =====================================
-       PROPIEDADES TIPOGRÁFICAS
-
-       Conservar las proporciones del diseño.
-    ====================================== */
+    /* Propiedades visuales originales */
 
     const rootProps = [
 
@@ -1152,12 +1227,12 @@
 
     ];
 
+    const items = [];
+
 
     /* =====================================
-       CREAR COPIAS SOLO DEL PRIMER PLANO
+       CREAR COPIAS DEL PRIMER PLANO
     ====================================== */
-
-    const items = [];
 
     function addForeground() {
 
@@ -1182,44 +1257,27 @@
                 return;
             }
 
-
-            /* CLONAR SOLAMENTE EL ELEMENTO */
-
             const clone = source.cloneNode(true);
 
             clone.classList.add('c48-fg-item');
 
-
-            /* IDENTIFICAR FIGURAS */
-
             if (source.matches('.brand-logo svg')) {
-
                 clone.classList.add('c48-logo');
-
             }
 
             if (source.matches('.cell-star svg')) {
-
                 clone.classList.add('c48-cover-star');
-
             }
 
             if (source.matches('.peace-symbol')) {
-
                 clone.classList.add('c48-peace');
-
             }
 
             if (source.matches('.about-ellipse')) {
-
                 clone.classList.add('c48-about-ellipse');
-
             }
 
             clone.removeAttribute('id');
-
-
-            /* CONSERVAR TIPOGRAFÍA ORIGINAL */
 
             for (const prop of rootProps) {
 
@@ -1228,11 +1286,7 @@
                 if (value) {
                     clone.style.setProperty(prop, value);
                 }
-
             }
-
-
-            /* POSICIÓN INDEPENDIENTE */
 
             clone.style.setProperty(
                 'display',
@@ -1282,23 +1336,20 @@
                 'important'
             );
 
-
             fg.appendChild(clone);
 
             items.push({
                 source,
                 clone
             });
-
         });
 
         updatePositions();
-
     }
 
 
     /* =====================================
-       ALINEAR LETRAS Y FIGURAS ORIGINALES
+       POSICIONES ORIGINALES
     ====================================== */
 
     function updatePositions() {
@@ -1330,9 +1381,7 @@
                 rect.height + 'px',
                 'important'
             );
-
         }
-
     }
 
 
@@ -1350,7 +1399,6 @@
 
         fg.style.top =
             (-y + SIZE / 2) + 'px';
-
     }
 
 
@@ -1364,14 +1412,10 @@
 
             hide();
             return;
-
         }
 
         x = event.clientX;
         y = event.clientY;
-
-
-        /* RELLENO Y CONTORNO */
 
         core.style.left =
             edge.style.left =
@@ -1381,9 +1425,6 @@
             edge.style.top =
                 y + 'px';
 
-
-        /* CAPA DE INTERSECCIONES */
-
         portal.style.left =
             (x - SIZE / 2) + 'px';
 
@@ -1392,14 +1433,10 @@
 
         positionOverlay();
 
-
-        /* MOSTRAR */
-
         core.style.visibility =
             edge.style.visibility =
             portal.style.visibility =
                 'visible';
-
     }
 
 
@@ -1414,7 +1451,6 @@
         edge.style.visibility = 'hidden';
 
         portal.style.visibility = 'hidden';
-
     }
 
 
@@ -1423,7 +1459,6 @@
     ====================================== */
 
     addForeground();
-
 
     window.addEventListener(
         'pointermove',
@@ -1442,7 +1477,6 @@
         () => {
 
             addForeground();
-
             positionOverlay();
 
         },
@@ -1465,7 +1499,6 @@
     document.fonts?.ready?.then(() => {
 
         addForeground();
-
         positionOverlay();
 
     });
@@ -1476,259 +1509,605 @@
 
 
 <!-- =====================================
-     THREE.JS — PEACE & LOVE 3D
+     PEACE & LOVE 3D
 ====================================== -->
 
-<script type="module">
+<script>
 
-import * as THREE from
-'https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js';
+/* =========================================
+   CASA 48 — PEACE & LOVE 3D
 
-const container = document.getElementById('peace-three');
+   Renderizado sin librerías externas.
+========================================= */
 
-if (container) {
+(() => {
 
-    const cell = container.closest('.cell-peace');
+    const container = document.getElementById('peace-three');
 
-    const scene = new THREE.Scene();
+    const cell = container?.closest('.cell-peace');
 
-    const camera = new THREE.OrthographicCamera(
-        -2.15,
-        2.15,
-        1.075,
-        -1.075,
-        0.1,
-        100
+    if (!container || !cell) return;
+
+    let canvas = document.createElement('canvas');
+
+    canvas.setAttribute('aria-hidden', 'true');
+
+    canvas.style.cssText =
+        'display:block;width:100%;height:100%;';
+
+    container.appendChild(canvas);
+
+
+    /* =====================================
+       GEOMETRÍA DEL SÍMBOLO
+    ====================================== */
+
+    const ellipse = [];
+
+    for (let i = 0; i <= 160; i++) {
+
+        const t = i / 160 * Math.PI * 2;
+
+        ellipse.push([
+            2 * Math.cos(t),
+            .98 * Math.sin(t),
+            0
+        ]);
+    }
+
+    const jointY = -(7 / 77) * .98;
+
+    const armX = (100 / 157) * 2;
+
+    const armY = -(59 / 77) * .98;
+
+    const parts = [
+
+        ellipse,
+
+        [
+            [0, .98, 0],
+            [0, -.98, 0]
+        ],
+
+        [
+            [0, jointY, 0],
+            [-armX, armY, 0]
+        ],
+
+        [
+            [0, jointY, 0],
+            [armX, armY, 0]
+        ]
+
+    ];
+
+
+    /* =====================================
+       CONSTRUIR TUBOS 3D
+    ====================================== */
+
+    function tubeMesh(points) {
+
+        const vertices = [];
+        const normals = [];
+
+        const radius = .05;
+        const sides = 12;
+
+        for (let i = 0; i < points.length - 1; i++) {
+
+            const a = points[i];
+            const b = points[i + 1];
+
+            const dx = b[0] - a[0];
+            const dy = b[1] - a[1];
+
+            const len = Math.hypot(dx, dy) || 1;
+
+            const nx = -dy / len;
+            const ny = dx / len;
+
+            for (let j = 0; j < sides; j++) {
+
+                const q0 = j * Math.PI * 2 / sides;
+                const q1 = (j + 1) * Math.PI * 2 / sides;
+
+                function vertex(p, t) {
+
+                    const c = Math.cos(t);
+                    const si = Math.sin(t);
+
+                    return {
+                        pos: [
+                            p[0] + radius * nx * c,
+                            p[1] + radius * ny * c,
+                            radius * si
+                        ],
+
+                        norm: [
+                            nx * c,
+                            ny * c,
+                            si
+                        ]
+                    };
+                }
+
+                const v0 = vertex(a, q0);
+                const v1 = vertex(b, q0);
+
+                const v2 = vertex(a, q1);
+                const v3 = vertex(b, q1);
+
+                for (const v of [
+                    v0, v1, v2,
+                    v2, v1, v3
+                ]) {
+
+                    vertices.push(...v.pos);
+                    normals.push(...v.norm);
+                }
+            }
+        }
+
+        return {
+            vertices,
+            normals
+        };
+    }
+
+    const mesh = parts.map(tubeMesh);
+
+    const allPos = new Float32Array(
+        mesh.flatMap(m => m.vertices)
     );
 
-    camera.position.set(0, 0, 7);
-    camera.lookAt(0, 0, 0);
+    const allNormals = new Float32Array(
+        mesh.flatMap(m => m.normals)
+    );
 
-    let renderer;
 
-    try {
+    /* =====================================
+       RENDERIZADOR WEBGL
+    ====================================== */
 
-        renderer = new THREE.WebGLRenderer({
-            alpha: true,
-            antialias: true
-        });
+    let gl = canvas.getContext('webgl', {
+        alpha: true,
+        antialias: true,
+        premultipliedAlpha: true
+    });
 
-    } catch (error) {
+    let render;
 
-        console.warn(
-            'No se pudo iniciar el peace 3D:',
-            error
-        );
+    if (gl) {
 
+        try {
+
+            const vert = `
+                attribute vec3 a_position;
+                attribute vec3 a_normal;
+
+                uniform float u_angle;
+                uniform vec2 u_extent;
+
+                varying vec3 v_normal;
+
+                void main() {
+
+                    float c = cos(u_angle);
+                    float s = sin(u_angle);
+
+                    mat3 rot = mat3(
+                        c, 0., -s,
+                        0., 1., 0.,
+                        s, 0., c
+                    );
+
+                    vec3 p = rot * a_position;
+
+                    v_normal = normalize(
+                        rot * a_normal
+                    );
+
+                    gl_Position = vec4(
+                        p.x / u_extent.x,
+                        p.y / u_extent.y,
+                        -p.z / 10.,
+                        1.
+                    );
+                }
+            `;
+
+            const frag = `
+                precision mediump float;
+
+                varying vec3 v_normal;
+
+                void main() {
+
+                    vec3 n = normalize(v_normal);
+
+                    float light =
+                        0.72 +
+                        0.28 * max(
+                            0.,
+                            dot(
+                                n,
+                                normalize(
+                                    vec3(0.5, 0.7, 1.0)
+                                )
+                            )
+                        );
+
+                    gl_FragColor = vec4(
+                        vec3(1., 0., 0.643) * light,
+                        1.
+                    );
+                }
+            `;
+
+
+            /* Compilar shaders */
+
+            function shader(type, source) {
+
+                const sh = gl.createShader(type);
+
+                gl.shaderSource(sh, source);
+
+                gl.compileShader(sh);
+
+                if (!gl.getShaderParameter(
+                    sh,
+                    gl.COMPILE_STATUS
+                )) {
+
+                    throw new Error(
+                        gl.getShaderInfoLog(sh)
+                    );
+                }
+
+                return sh;
+            }
+
+            const program = gl.createProgram();
+
+            gl.attachShader(
+                program,
+                shader(gl.VERTEX_SHADER, vert)
+            );
+
+            gl.attachShader(
+                program,
+                shader(gl.FRAGMENT_SHADER, frag)
+            );
+
+            gl.linkProgram(program);
+
+            if (!gl.getProgramParameter(
+                program,
+                gl.LINK_STATUS
+            )) {
+
+                throw new Error(
+                    gl.getProgramInfoLog(program)
+                );
+            }
+
+            gl.useProgram(program);
+
+
+            /* Atributos de geometría */
+
+            function attrib(name, data) {
+
+                const buffer = gl.createBuffer();
+
+                gl.bindBuffer(
+                    gl.ARRAY_BUFFER,
+                    buffer
+                );
+
+                gl.bufferData(
+                    gl.ARRAY_BUFFER,
+                    data,
+                    gl.STATIC_DRAW
+                );
+
+                const loc = gl.getAttribLocation(
+                    program,
+                    name
+                );
+
+                gl.enableVertexAttribArray(loc);
+
+                gl.vertexAttribPointer(
+                    loc,
+                    3,
+                    gl.FLOAT,
+                    false,
+                    0,
+                    0
+                );
+            }
+
+            attrib('a_position', allPos);
+
+            attrib('a_normal', allNormals);
+
+            const a = gl.getUniformLocation(
+                program,
+                'u_angle'
+            );
+
+            const e = gl.getUniformLocation(
+                program,
+                'u_extent'
+            );
+
+            gl.enable(gl.DEPTH_TEST);
+
+            gl.depthFunc(gl.LEQUAL);
+
+            gl.disable(gl.CULL_FACE);
+
+
+            /* Dibujar el símbolo */
+
+            render = (angle, width, height) => {
+
+                gl.viewport(
+                    0,
+                    0,
+                    canvas.width,
+                    canvas.height
+                );
+
+                gl.clearColor(0, 0, 0, 0);
+
+                gl.clear(
+                    gl.COLOR_BUFFER_BIT |
+                    gl.DEPTH_BUFFER_BIT
+                );
+
+                const viewHeight = Math.max(
+                    2.15,
+                    4.30 / (width / height)
+                );
+
+                gl.uniform2f(
+                    e,
+                    viewHeight * width / height / 2,
+                    viewHeight / 2
+                );
+
+                gl.uniform1f(a, angle);
+
+                gl.drawArrays(
+                    gl.TRIANGLES,
+                    0,
+                    allPos.length / 3
+                );
+            };
+
+        } catch (err) {
+
+            console.warn(
+                'Peace & Love WebGL:',
+                err
+            );
+        }
     }
 
-    if (renderer) {
 
-        renderer.setPixelRatio(
-            Math.min(window.devicePixelRatio || 1, 2)
-        );
+    /* =====================================
+       RESPALDO SI WEBGL NO ESTÁ DISPONIBLE
+    ====================================== */
 
-        renderer.setClearColor(0x000000, 0);
+    if (!render) {
 
-        renderer.outputColorSpace =
-            THREE.SRGBColorSpace;
+        if (gl) {
 
-        container.appendChild(renderer.domElement);
+            canvas.remove();
 
+            canvas = document.createElement('canvas');
 
-        /* MATERIAL ROSA SIN ILUMINACIÓN */
-
-        const pinkMaterial = new THREE.MeshBasicMaterial({
-            color: '#ff00a4'
-        });
-
-
-        /* GRUPO DEL PEACE */
-
-        const peace = new THREE.Group();
-
-        scene.add(peace);
-
-        const radiusX = 2.0;
-        const radiusY = 0.98;
-        const tubeRadius = 0.05;
-
-
-        /* CREAR TUBOS 3D */
-
-        function addTube(curve, segments, closed = false) {
-
-            const geometry = new THREE.TubeGeometry(
-                curve,
-                segments,
-                tubeRadius,
-                12,
-                closed
+            canvas.setAttribute(
+                'aria-hidden',
+                'true'
             );
 
-            const mesh = new THREE.Mesh(
-                geometry,
-                pinkMaterial
-            );
+            canvas.style.cssText =
+                'display:block;width:100%;height:100%;';
 
-            peace.add(mesh);
+            container.appendChild(canvas);
 
-            return mesh;
-
+            gl = null;
         }
 
+        const ctx = canvas.getContext('2d');
 
-        /* ÓVALO EXTERIOR */
-
-        const ellipsePoints = [];
-        const divisions = 160;
-
-        for (let i = 0; i < divisions; i++) {
-
-            const angle =
-                (i / divisions) * Math.PI * 2;
-
-            const x = Math.cos(angle) * radiusX;
-            const y = Math.sin(angle) * radiusY;
-
-            ellipsePoints.push(
-                new THREE.Vector3(x, y, 0)
-            );
-
+        if (!ctx) {
+            canvas.remove();
+            return;
         }
 
-        const ellipseCurve = new THREE.CatmullRomCurve3(
-            ellipsePoints,
-            true,
-            'centripetal'
-        );
+        render = (angle, width, height) => {
 
-        addTube(ellipseCurve, 320, true);
-
-
-        /* LÍNEA VERTICAL */
-
-        const verticalCurve = new THREE.LineCurve3(
-            new THREE.Vector3(0, radiusY, 0),
-            new THREE.Vector3(0, -radiusY, 0)
-        );
-
-        addTube(verticalCurve, 80);
-
-
-        /* DIAGONALES INFERIORES */
-
-        const jointY = -7 / 77 * radiusY;
-
-        const armX = 100 / 157 * radiusX;
-        const armY = -59 / 77 * radiusY;
-
-        const leftArm = new THREE.LineCurve3(
-            new THREE.Vector3(0, jointY, 0),
-            new THREE.Vector3(-armX, armY, 0)
-        );
-
-        addTube(leftArm, 60);
-
-        const rightArm = new THREE.LineCurve3(
-            new THREE.Vector3(0, jointY, 0),
-            new THREE.Vector3(armX, armY, 0)
-        );
-
-        addTube(rightArm, 60);
-
-
-        /* UNIÓN CENTRAL */
-
-        const joint = new THREE.Mesh(
-            new THREE.SphereGeometry(
-                tubeRadius,
-                16,
-                12
-            ),
-            pinkMaterial
-        );
-
-        joint.position.set(0, jointY, 0);
-
-        peace.add(joint);
-
-
-        /* TAMAÑO RESPONSIVE */
-
-        function resizePeace() {
-
-            const width = container.clientWidth;
-            const height = container.clientHeight;
-
-            if (!width || !height) return;
-
-            const aspect = width / height;
-
-            const viewHeight = Math.max(
-                2.15,
-                4.30 / aspect
+            ctx.clearRect(
+                0,
+                0,
+                width,
+                height
             );
 
-            const viewWidth = viewHeight * aspect;
-
-            camera.left = -viewWidth / 2;
-            camera.right = viewWidth / 2;
-
-            camera.top = viewHeight / 2;
-            camera.bottom = -viewHeight / 2;
-
-            camera.updateProjectionMatrix();
-
-            renderer.setSize(width, height, false);
-
-        }
-
-        resizePeace();
-
-        if ('ResizeObserver' in window) {
-
-            const observer = new ResizeObserver(
-                resizePeace
+            const scale = Math.min(
+                width / 4.30,
+                height / 2.15
             );
 
-            observer.observe(container);
+            const c = Math.cos(angle);
+            const s = Math.sin(angle);
 
-        } else {
+            const segments = [];
 
-            window.addEventListener(
-                'resize',
-                resizePeace
+            for (const part of parts) {
+
+                for (let i = 1; i < part.length; i++) {
+
+                    const a = part[i - 1];
+                    const b = part[i];
+
+                    segments.push({
+
+                        a: [
+                            c * a[0] + s * a[2],
+                            a[1],
+                            -s * a[0] + c * a[2]
+                        ],
+
+                        b: [
+                            c * b[0] + s * b[2],
+                            b[1],
+                            -s * b[0] + c * b[2]
+                        ]
+                    });
+                }
+            }
+
+            segments.sort(
+                (u, v) =>
+                    (u.a[2] + u.b[2]) -
+                    (v.a[2] + v.b[2])
             );
 
-        }
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
 
+            ctx.lineWidth = .1 * scale;
 
-        /* ROTACIÓN CONTINUA: 5 SEGUNDOS */
+            for (const segment of segments) {
 
-        const duration = 5;
-        const startTime = performance.now();
+                const z = (
+                    segment.a[2] +
+                    segment.b[2]
+                ) / 2;
 
-        function animate(now) {
+                ctx.strokeStyle = z > 0
+                    ? '#ff00a4'
+                    : '#c90083';
 
-            const elapsed = (now - startTime) / 1000;
+                ctx.beginPath();
 
-            peace.rotation.y =
-                -(elapsed / duration) * Math.PI * 2;
+                ctx.moveTo(
+                    width / 2 +
+                        segment.a[0] * scale,
 
-            renderer.render(scene, camera);
+                    height / 2 -
+                        segment.a[1] * scale
+                );
 
-        }
+                ctx.lineTo(
+                    width / 2 +
+                        segment.b[0] * scale,
 
-        renderer.render(scene, camera);
+                    height / 2 -
+                        segment.b[1] * scale
+                );
 
-        cell.classList.add('peace-ready');
-
-        renderer.setAnimationLoop(animate);
-
+                ctx.stroke();
+            }
+        };
     }
 
-}
+
+    /* =====================================
+       ADAPTAR TAMAÑO A PANTALLA
+    ====================================== */
+
+    function resize() {
+
+        const w = container.clientWidth;
+        const h = container.clientHeight;
+
+        if (!w || !h) return;
+
+        const ratio = Math.min(
+            window.devicePixelRatio || 1,
+            2
+        );
+
+        canvas.width = Math.max(
+            1,
+            Math.round(w * ratio)
+        );
+
+        canvas.height = Math.max(
+            1,
+            Math.round(h * ratio)
+        );
+
+        if (!gl) {
+
+            canvas.getContext('2d')?.setTransform(
+                ratio,
+                0,
+                0,
+                ratio,
+                0,
+                0
+            );
+        }
+    }
+
+    resize();
+
+    if ('ResizeObserver' in window) {
+
+        new ResizeObserver(
+            resize
+        ).observe(container);
+
+    } else {
+
+        window.addEventListener(
+            'resize',
+            resize,
+            { passive: true }
+        );
+    }
+
+
+    /* =====================================
+       ANIMACIÓN 3D
+    ====================================== */
+
+    cell.classList.add('peace-ready');
+
+    const start = performance.now();
+
+    function frame(now) {
+
+        const w = container.clientWidth;
+        const h = container.clientHeight;
+
+        if (w && h) {
+
+            render(
+                -((now - start) / 5000) *
+                    Math.PI * 2,
+
+                w,
+                h
+            );
+        }
+
+        requestAnimationFrame(frame);
+    }
+
+    requestAnimationFrame(frame);
+
+})();
 
 </script>
 

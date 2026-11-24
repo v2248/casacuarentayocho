@@ -1299,3 +1299,48 @@ body * {
     -webkit-mask-position: var(--cursor-left) var(--cursor-top);
     mask-position: var(--cursor-left) var(--cursor-top);
 }
+
+/* =========================================
+   CASA 48 — AJUSTE DE ALTURAS EN MOBILE
+   HOME / ABOUT / TU CASA
+   WORK SIN CAMBIOS
+========================================= */
+
+@media (max-width: 600px) {
+
+    /* HOME: eliminar espacio vacío enorme */
+
+    .masthead {
+        height: clamp(155px, 36vw, 210px);
+        min-height: 0;
+    }
+
+    /* ABOUT: recuperar proporciones */
+
+    .about-inner {
+        height: 103vw;
+        min-height: 0;
+    }
+
+    .about-description-mobile {
+        top: 7vw;
+    }
+
+    .about-ellipses {
+        top: 42%;
+    }
+
+    .about-title {
+        top: 47%;
+        font-size: 4.4vw;
+    }
+
+    /* TU CASA: dejar de ocupar toda la pantalla */
+
+    .welcome-section {
+        height: 92vw;
+        min-height: 320px;
+        max-height: 600px;
+    }
+
+}
