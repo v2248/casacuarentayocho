@@ -128,8 +128,7 @@ COLORES DE INTERSECCIÓN ORIGINALES
 #c48-foreground-copy .work-project-description,
 #c48-foreground-copy .welcome-line,
 #c48-foreground-copy .welcome-line span,
-#c48-foreground-copy .theme-switch,
-#c48-foreground-copy .theme-switch span {
+#c48-foreground-copy .site-nav a {
 color: #f9ff00 !important;
 -webkit-text-fill-color: #f9ff00 !important;
 -webkit-text-stroke: 0 transparent !important;
@@ -154,6 +153,9 @@ color: #ff5b00 !important;
 #c48-foreground-copy .c48-logo,
 #c48-foreground-copy .c48-logo path {
 color: #f9ff00 !important;
+fill: #f9ff00 !important;
+}
+#c48-foreground-copy .c48-theme-star polygon {
 fill: #f9ff00 !important;
 }
 #c48-foreground-copy .c48-cover-star polygon {
@@ -247,26 +249,33 @@ color: #0000ff !important;
 }
 </style>
 </head>
-<body>
+<body id="top">
 <div class="site-shell">
 
 <!-- =====================================
 HEADER
 ====================================== -->
 <header class="masthead">
+<div class="masthead-bar" id="masthead-bar">
+<div class="masthead-left">
+<nav class="site-nav" aria-label="Navegación principal">
+<a href="#about">about</a>
+<a href="#work">work</a>
+<a href="#contact">contact</a>
+</nav>
 <button
 id="toggle-theme-btn"
-class="theme-switch"
+class="theme-star"
 type="button"
 aria-label="Cambiar entre modo claro y oscuro"
+aria-pressed="false"
 >
-<span class="theme-light">light</span>
-<span class="theme-dark">dark</span>
+<svg viewBox="0 0 100 100" aria-hidden="true">
+<polygon points="32.37,1.92 49.04,30.45 66.03,1.92 59.94,35.26 92.95,23.72 66.35,45.51 98.08,57.37 64.74,57.69 80.77,86.54 55.13,65.06 49.04,98.08 43.27,65.06 17.63,86.54 33.33,57.69 1.92,57.05 32.37,45.83 8.01,23.72 38.46,35.26"/>
+</svg>
 </button>
-<div class="crosshair" aria-hidden="true">
-<span></span>
 </div>
-<a href="./" class="brand-logo" aria-label="Casa 48">
+<a href="#top" class="brand-logo" aria-label="Casa 48 — inicio">
 <svg
 xmlns="http://www.w3.org/2000/svg"
 viewBox="219 309 271 90"
@@ -282,6 +291,10 @@ d="M475.85,353.53s9.82-5.4,9.82-16.95c0-13.72-11.22-25.16-60.98-25.16-45.79,0-61
 />
 </svg>
 </a>
+</div>
+<div class="crosshair" aria-hidden="true">
+<span></span>
+</div>
 </header>
 
 <main>
@@ -358,7 +371,7 @@ aria-hidden="true"
 <!-- =====================================
 02 — ABOUT
 ====================================== -->
-<section class="about-section">
+<section class="about-section" id="about">
 <div class="about-inner">
 <p class="about-description about-description-desktop">
 <span class="about-copy-line">
@@ -635,8 +648,113 @@ CASA 48 — LIGHT / DARK MODE
 const toggle = document.getElementById('toggle-theme-btn');
 if (toggle) {
 toggle.addEventListener('click', () => {
-document.body.classList.toggle('dark-theme');
+const dark = document.body.classList.toggle('dark-theme');
+toggle.setAttribute('aria-pressed', String(dark));
 });
+}
+})();
+
+/* =========================================
+CASA 48 — HEADER: NORMAL AL BAJAR,
+STICKY (DESDE ABAJO) AL SUBIR
+========================================= */
+(() => {
+const bar = document.getElementById('masthead-bar');
+if (!bar) return;
+
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+let lastY = window.scrollY;
+let sticky = false;
+let leaveTimer = 0;
+let ticking = false;
+
+const notifyCursor = () => window.dispatchEvent(new Event('scroll'));
+
+function stick() {
+if (sticky) return;
+sticky = true;
+clearTimeout(leaveTimer);
+bar.classList.remove('is-leaving');
+bar.classList.add('is-sticky');
+}
+
+function unstick(animate) {
+if (!sticky) return;
+sticky = false;
+if (animate && !reduce.matches) {
+bar.classList.add('is-leaving');
+leaveTimer = setTimeout(() => {
+bar.classList.remove('is-sticky', 'is-leaving');
+notifyCursor();
+}, 300);
+} else {
+bar.classList.remove('is-sticky', 'is-leaving');
+}
+}
+
+function update() {
+ticking = false;
+const y = Math.max(0, window.scrollY);
+const dy = y - lastY;
+// Punto a partir del cual la barra original ya no se ve.
+const naturalTop = bar.offsetTop;
+const naturalBottom = naturalTop + bar.offsetHeight;
+
+if (y <= naturalTop) {
+unstick(false);
+} else if (dy < -4 && y > naturalBottom) {
+stick();
+} else if (dy > 4) {
+unstick(y > naturalBottom);
+}
+
+if (Math.abs(dy) > 4 || y <= naturalTop) lastY = y;
+}
+
+window.addEventListener('scroll', () => {
+if (!ticking) {
+ticking = true;
+requestAnimationFrame(update);
+}
+}, { passive: true });
+
+bar.addEventListener('animationend', notifyCursor);
+
+/* Navegación suave + estado activo */
+const links = [...bar.querySelectorAll('.site-nav a, .brand-logo')];
+links.forEach(link => {
+link.addEventListener('click', event => {
+const id = link.getAttribute('href').slice(1);
+const target = document.getElementById(id);
+if (!target) return;
+event.preventDefault();
+const top = id === 'top'
+? 0
+: target.getBoundingClientRect().top + window.scrollY;
+window.scrollTo({ top, behavior: reduce.matches ? 'auto' : 'smooth' });
+history.replaceState(null, '', id === 'top' ? location.pathname : '#' + id);
+});
+});
+
+const navLinks = [...bar.querySelectorAll('.site-nav a')];
+const sections = navLinks
+.map(a => document.getElementById(a.getAttribute('href').slice(1)))
+.filter(Boolean);
+
+if ('IntersectionObserver' in window && sections.length) {
+const observer = new IntersectionObserver(entries => {
+entries.forEach(entry => {
+const link = navLinks.find(a => a.getAttribute('href') === '#' + entry.target.id);
+if (!link) return;
+if (entry.isIntersecting) {
+navLinks.forEach(a => a.removeAttribute('aria-current'));
+link.setAttribute('aria-current', 'true');
+} else if (link.getAttribute('aria-current')) {
+link.removeAttribute('aria-current');
+}
+});
+}, { rootMargin: '-45% 0px -50% 0px' });
+sections.forEach(section => observer.observe(section));
 }
 })();
 
@@ -859,7 +977,8 @@ portal.appendChild(fg);
 const foregroundSelectors = [
 '.hero-word',
 '.brand-logo svg',
-'.theme-switch',
+'.site-nav a',
+'.theme-star svg',
 '.cell-star svg',
 '.peace-symbol',
 '.about-description-desktop',
@@ -931,6 +1050,9 @@ clone.classList.add('c48-fg-item');
 
 if (source.matches('.brand-logo svg')) {
 clone.classList.add('c48-logo');
+}
+if (source.matches('.theme-star svg')) {
+clone.classList.add('c48-theme-star');
 }
 if (source.matches('.cell-star svg')) {
 clone.classList.add('c48-cover-star');
@@ -1414,7 +1536,7 @@ const lineElements = page.querySelectorAll(
 '.grid-cell + .grid-cell, .about-inner, .about-ellipse, ' +
 '.work-header, .work-sidebar, .work-details, ' +
 '.c48-footer, .c48-footer-grid, .c48-footer-peaces, ' +
-'.c48-footer-heading, .c48-footer-details, .theme-switch'
+'.c48-footer-heading, .c48-footer-details, .site-nav, .site-nav a + a'
 );
 
 function paint() {

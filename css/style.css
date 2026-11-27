@@ -119,9 +119,7 @@ body {
 
 .masthead {
     position: relative;
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: start;
+    display: block;
     width: 100%;
     height: max(
         115px,
@@ -157,42 +155,165 @@ body {
 }
 
 /* =========================================
-   LIGHT / DARK
+   BARRA DEL HEADER
+   Normal al bajar · sticky al subir
 ========================================= */
 
-.theme-switch {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    justify-self: start;
-    width: 12.9vw;
-    height: 3.2vw;
+.masthead-bar {
+    --bar-pad-y: calc(var(--frame) + 10px);
+    --bar-pad-x: 0.55vw;
+    --nav-h: 3.2vw;
+    --nav-font: 1.25vw;
+    --nav-pad: 1.15vw;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: var(--bar-pad-y) var(--bar-pad-x) 0;
+}
+
+.masthead-bar.is-sticky {
+    position: fixed;
+    top: 0;
+    left: var(--frame);
+    right: var(--frame);
+    z-index: 9000;
+    align-items: center;
+    padding: 10px var(--bar-pad-x);
+    background: var(--background-color);
+    border-bottom: 1px solid var(--grid-color);
+    animation: c48-bar-in .45s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.masthead-bar.is-sticky .brand-logo {
+    width: clamp(64px, 7vw, 130px);
+}
+
+.masthead-bar.is-leaving {
+    animation: c48-bar-out .3s ease-in both;
+}
+
+@keyframes c48-bar-in {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes c48-bar-out {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .masthead-bar.is-sticky,
+    .masthead-bar.is-leaving {
+        animation: none;
+    }
+}
+
+.masthead-left {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--nav-h) * 0.3);
+}
+
+/* =========================================
+   NAV — MISMO ESTILO QUE EL ANTIGUO LIGHT / DARK
+========================================= */
+
+.site-nav {
+    display: flex;
+    height: var(--nav-h);
+    border: 1px solid var(--grid-color);
+}
+
+.site-nav a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 0 var(--nav-pad);
+    background: var(--background-color);
+    color: var(--text-color);
+    font-family: var(--font);
+    font-size: var(--nav-font);
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color .2s ease, color .2s ease;
+}
+
+.site-nav a + a {
+    border-left: 1px solid var(--grid-color);
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible,
+.site-nav a[aria-current] {
+    background: var(--text-color);
+    color: var(--background-color);
+    outline: none;
+}
+
+/* =========================================
+   ESTRELLA — TOGGLE LIGHT / DARK
+========================================= */
+
+.theme-star {
+    display: block;
+    flex: none;
+    width: var(--nav-h);
+    height: var(--nav-h);
     margin: 0;
     padding: 0;
-    border: 1px solid var(--grid-color);
-    border-radius: 0;
+    border: 0;
     background: transparent;
-    font-family: var(--font);
-    font-size: 1.25vw;
-    font-weight: 700;
+    color: var(--text-color);
     cursor: pointer;
 }
 
-.theme-switch span {
-    display: flex;
-    min-width: 0;
+.theme-star svg {
+    display: block;
+    width: 100%;
     height: 100%;
-    align-items: center;
-    justify-content: center;
+    overflow: visible;
+    transition: transform .5s cubic-bezier(.2, .8, .2, 1);
 }
 
-.theme-light {
-    background: var(--background-color);
-    color: var(--text-color);
+.theme-star polygon {
+    fill: currentColor;
+    transition: fill .2s ease;
 }
 
-.theme-dark {
-    background: var(--text-color);
-    color: var(--background-color);
+.theme-star:hover polygon,
+.theme-star:focus-visible polygon {
+    fill: var(--green);
+}
+
+.theme-star:focus-visible {
+    outline: 1px solid var(--grid-color);
+    outline-offset: 3px;
+}
+
+body.dark-theme .theme-star svg {
+    transform: rotate(180deg);
 }
 
 /* =========================================
@@ -246,10 +367,8 @@ body {
    LOGO 48 VECTORIAL
 ========================================= */
 
-.masthead > .brand-logo {
-    grid-column: 3;
-    justify-self: end;
-    align-self: start;
+.masthead-bar > .brand-logo {
+    flex: none;
     display: block;
     width: clamp(82px, 12.6vw, 235px);
     height: auto;
@@ -257,6 +376,7 @@ body {
     line-height: 0;
     text-decoration: none;
     transform: none;
+    transition: width .3s ease, color .2s ease;
 }
 
 .brand-logo svg {
@@ -549,10 +669,10 @@ body {
 
 @media (max-width: 900px) {
 
-    .theme-switch {
-        width: clamp(160px, 24vw, 230px);
-        height: clamp(48px, 6vw, 65px);
-        font-size: clamp(14px, 2vw, 21px);
+    .masthead-bar {
+        --nav-h: clamp(40px, 6vw, 65px);
+        --nav-font: clamp(12px, 1.8vw, 19px);
+        --nav-pad: clamp(10px, 1.6vw, 18px);
     }
 
     .masthead > .crosshair {
@@ -628,10 +748,21 @@ body {
         padding: calc(var(--frame) + 10px) 10px 0;
     }
 
-    .theme-switch {
-        width: 140px;
-        height: 42px;
-        font-size: 13px;
+    .masthead-bar {
+        --bar-pad-x: 10px;
+        --nav-h: 34px;
+        --nav-font: 10px;
+        --nav-pad: 7px;
+        gap: 8px;
+    }
+
+    .masthead-left {
+        gap: 6px;
+    }
+
+    .masthead-bar > .brand-logo,
+    .masthead-bar.is-sticky .brand-logo {
+        width: 64px;
     }
 
     .masthead > .crosshair {
@@ -741,21 +872,6 @@ body.dark-theme .grid-row::after {
 
 body.dark-theme .grid-cell + .grid-cell {
     border-left-color: #ff5b00;
-}
-
-body.dark-theme .theme-switch {
-    border-color: #ff5b00;
-    background: #000000;
-}
-
-body.dark-theme .theme-light {
-    background-color: #ff5b00;
-    color: #000000;
-}
-
-body.dark-theme .theme-dark {
-    background-color: #000000;
-    color: #ff5b00;
 }
 
 body.dark-theme .about-section {
@@ -1764,4 +1880,43 @@ body * {
         -webkit-text-stroke: 1.2px #000000;
     }
 
+}
+
+
+/* =========================================
+   CASA 48 — SCROLLBAR
+   Fondo naranja · barra negra · hover verde
+========================================= */
+
+html {
+    scrollbar-color: #0a0a0a #ff5b00;
+}
+
+@supports selector(::-webkit-scrollbar) {
+    html {
+        scrollbar-color: auto;
+    }
+}
+
+::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: #ff5b00;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #0a0a0a;
+    border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active {
+    background: #1b5308;
+}
+
+::-webkit-scrollbar-corner {
+    background: #ff5b00;
 }
