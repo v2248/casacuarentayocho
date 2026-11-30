@@ -1920,3 +1920,34 @@ html {
 ::-webkit-scrollbar-corner {
     background: #ff5b00;
 }
+
+/* CASA 48 — WORK portfolio only */
+.work-track { position:relative; }
+.work-track > .work-section { top:0; position:relative; will-change:transform; }
+.work-track .work-grid { min-height:calc(100svh - 11.1vw); }
+.work-track .work-display { display:flex; align-items:center; justify-content:center; padding:2.5vw; min-height:0; }
+.work-track .work-player { width:100%; min-width:0; }
+.work-track .work-media { position:relative; width:100%; aspect-ratio:16/9; background:#0a0a0a; overflow:hidden; }
+.work-track .work-cover,.work-track .work-embed,.work-track .work-embed iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+.work-track .work-cover { object-fit:contain; }
+.work-track .work-start { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); background:#0a0a0a; color:#ff5b00; border:1px solid #ff5b00; border-radius:0; width:64px; height:52px; display:grid; place-items:center; }
+.work-track .work-start svg { width:26px; height:26px; }
+.work-track [hidden] { display:none!important; }
+.work-track .work-interact { position:absolute; inset:0; z-index:2; }
+.work-track .work-controls { position:absolute; bottom:0; left:0; right:0; z-index:3; background:linear-gradient(transparent,rgba(0,0,0,.9)); padding:24px 12px 10px; color:#fff; transition:opacity .25s; }
+.work-track .work-controls.is-idle { opacity:0; pointer-events:none; }
+.work-track .work-controls:focus-within { opacity:1; pointer-events:auto; }
+.work-track .work-seek { width:100%; height:18px; margin:0; accent-color:#ff5b00; }
+.work-track .work-control-row { display:flex; gap:12px; align-items:center; font:700 13px 'Fold Grotesque',sans-serif; font-variant-numeric:tabular-nums; }
+.work-track .work-control-row button { border:0; padding:6px; color:#ff5b00; background:transparent; font:inherit; }
+.work-track .work-toggle,.work-track .work-full { font-size:20px!important; }
+.work-track .work-sound { margin-left:auto; }
+.work-track .work-project-name { font-size:clamp(12px,1.45vw,27px); overflow-wrap:anywhere; }
+.work-track .work-project-description { font-size:clamp(13px,1.18vw,23px); }
+.work-track .work-category { font-size:clamp(10px,1.12vw,20px); }
+.work-track .work-error { font:14px 'Fold Grotesque',sans-serif; padding:8px 0; }
+.work-track .work-error a { color:inherit; }
+.work-track button:focus-visible,.work-track input:focus-visible { outline:2px solid #ff5b00; outline-offset:3px; }
+@media(max-width:900px) { .work-track .work-grid { min-height:calc(100svh - 15vw); } .work-track .work-category { font-size:clamp(10px,1.8vw,16px); } }
+@media(max-width:600px) { .work-track .work-grid { min-height:0; } .work-track .work-display { padding:15px; } .work-track .work-details { min-height:0; } .work-track .work-project-name { margin-top:10px; font-size:19px; } .work-track .work-project-description { margin-top:15px; font-size:15px; } .work-track .work-start { width:48px;height:42px; } .work-track .work-category { font-size:11px; } }
+@media(prefers-reduced-motion:reduce) { .work-track .work-controls { transition:none; } }

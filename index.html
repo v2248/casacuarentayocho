@@ -499,33 +499,29 @@ aria-hidden="true"
 <!-- =====================================
 03 — WORK
 ====================================== -->
-<section class="work-section" id="work">
-<header class="work-header">
-<h2>WORK</h2>
-</header>
+<div id="work" class="work-track">
+<section class="work-section" aria-label="Selected work">
+<header class="work-header"><h2>WORK</h2></header>
 <div class="work-grid">
-<aside class="work-sidebar">
-<nav class="work-categories" aria-label="Categorías de proyectos">
-<button type="button" class="work-category">SHORT FILMS</button>
-<button type="button" class="work-category">3D</button>
-<button type="button" class="work-category">MOTION<br>GRAPHICS</button>
-<button type="button" class="work-category">PHOTOGRAPHY</button>
-</nav>
-</aside>
+<aside class="work-sidebar"><nav class="work-categories" aria-label="Categorías de proyectos"><button type="button" class="work-category is-active" data-project="0" aria-current="true">SHORT FILM</button>
+<button type="button" class="work-category" data-project="1" aria-current="false">ANIMATION REEL</button>
+<button type="button" class="work-category" data-project="2" aria-current="false">3D ANIMATION</button>
+<button type="button" class="work-category" data-project="3" aria-current="false">2D ANIMATION</button></nav></aside>
 <div class="work-display">
-<!-- Aquí agregaremos proyectos después -->
+<div class="work-player">
+<div class="work-media">
+<img class="work-cover" src="./images/work/tfh.png" alt="THE FOUR HORSEMAN">
+<div class="work-embed"></div>
+<button class="work-start" type="button" aria-label="Play video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3L21 12 7 21Z" fill="currentColor"/></svg></button>
+<div class="work-interact" hidden></div>
+<div class="work-controls" hidden>
+<input class="work-seek" type="range" min="0" max="1" step="0.1" value="0" aria-label="Playback position">
+<div class="work-control-row"><button class="work-toggle" type="button" aria-label="Pause">Ⅱ</button><span class="work-time">00:00 / 00:00</span><button class="work-sound" type="button" aria-label="Mute">SOUND ON</button><button class="work-full" type="button" aria-label="Fullscreen">⛶</button></div>
 </div>
-<aside class="work-details">
-<div class="work-project-number">01</div>
-<div class="work-project-name">ONE</div>
-<p class="work-project-description">
-3d experimental<br>
-project made in<br>
-blender
-</p>
-</aside>
-</div>
-</section>
+</div><div class="work-error" hidden>Video unavailable. <a target="_blank" rel="noopener">Watch on Vimeo ↗</a></div>
+</div></div>
+<aside class="work-details" aria-live="polite"><div class="work-project-number">01</div><div class="work-project-name">THE FOUR HORSEMAN</div><p class="work-project-description">T F H is a short film produced in Sydney, Australia, in 2025. It reinterprets the four horsemen of the Apocalypse through a contemporary lens, exploring war, famine, pestilence and death as forces embedded in everyday life through symbolic imagery and visual storytelling.</p></aside>
+</div></section></div>
 
 <!-- =====================================
 04 — WELCOME / TU CASA
@@ -640,6 +636,7 @@ points="
 <div id="c48-cursor-portal" aria-hidden="true"></div>
 <div id="c48-cursor-edge" aria-hidden="true"></div>
 
+<script src="./js/work.js"></script>
 <script>
 /* =========================================
 CASA 48 — LIGHT / DARK MODE
@@ -1102,6 +1099,7 @@ updatePositions();
 
 function updatePositions() {
 for (const { source, clone } of items) {
+if (source.matches(".work-project-number, .work-project-name, .work-project-description") && clone.textContent !== source.textContent) clone.textContent = source.textContent;
 const rect = source.getBoundingClientRect();
 clone.style.setProperty('left', rect.left + 'px', 'important');
 clone.style.setProperty('top', rect.top + 'px', 'important');
