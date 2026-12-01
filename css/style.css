@@ -2455,3 +2455,21 @@ body:has(.work-media:hover) #c48-cursor-edge {
     }
 
 }
+
+/* =========================================
+   CASA 48 — WORK / BOTTOM LOCK MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    #work .work-detail-slide {
+        justify-content: flex-end !important;
+        padding-bottom: 15px !important;
+    }
+
+    #work .work-project-description {
+        margin-top: 15px !important;
+        margin-bottom: 0 !important;
+    }
+
+}
