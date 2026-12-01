@@ -2429,3 +2429,29 @@ body:has(.work-media:hover) #c48-cursor-edge {
 }
 #contact .c48-glass-ready > .c48-glass-canvas { display: block; }
 #contact .c48-glass-ready > svg { visibility: hidden; }
+
+/* CASA 48 — WORK: DESCRIPCIONES */
+#work .work-project-description {
+    font-size: calc(clamp(13px, 1.18vw, 23px) - 1px);
+}
+.work-project-description strong { font-weight: 700; }
+#work .work-project-description .work-highlight,
+#c48-foreground-copy .work-project-description .work-highlight {
+    background: #0000ff !important;
+    color: #eaeaea !important;
+    -webkit-text-fill-color: #eaeaea !important;
+    padding: 0 2px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+/* =========================================
+   CASA 48 — ALTURA PORTADA MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .masthead {
+        height: calc(clamp(155px, 36vw, 210px) + 45px) !important;
+    }
+
+}

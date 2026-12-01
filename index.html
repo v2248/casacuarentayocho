@@ -277,6 +277,12 @@ color: #0000ff !important;
 #work .work-gallery-controls button:focus-visible { background: #ff5b00; color: #0a0a0a; }
 #work .work-media.is-gallery .work-cover { height: calc(100% - 52px) !important; }
 
+/* CASA 48 — giro estable del selector de tema */
+.masthead-bar .theme-star svg {
+    transform-box: border-box;
+    transform-origin: 50% 50%;
+    transition: transform .7s cubic-bezier(.4, 0, .2, 1);
+}
 </style>
 </head>
 <body id="top">
@@ -1170,47 +1176,39 @@ items.push({ source, clone });
 updatePositions();
 }
 
-function updatePositions() {
-for (const { source, clone } of items) {
-if (source.matches(".work-project-number, .work-project-name, .work-project-description") && clone.textContent !== source.textContent) clone.textContent = source.textContent;
-const rect = source.getBoundingClientRect();
-clone.style.setProperty('left', rect.left + 'px', 'important');
-clone.style.setProperty('top', rect.top + 'px', 'important');
-clone.style.setProperty('width', rect.width + 'px', 'important');
-clone.style.setProperty('height', rect.height + 'px', 'important');
-}
+/* Sincronizar la geometría y la rotación real del SVG del menú. */
+function positionForegroundItem(source, clone) {
+    const rect = source.getBoundingClientRect();
+    let left = rect.left, top = rect.top;
+    let width = rect.width, height = rect.height;
+    if (source.matches('.theme-star svg')) {
+        const style = getComputedStyle(source);
+        width = parseFloat(style.width) || source.clientWidth;
+        height = parseFloat(style.height) || source.clientHeight;
+        // El rectángulo rotado cambia de tamaño; el SVG original no.
+        left = rect.left + (rect.width - width) / 2;
+        top = rect.top + (rect.height - height) / 2;
+        clone.style.setProperty('transform-origin', style.transformOrigin, 'important');
+        clone.style.setProperty('transform', style.transform, 'important');
+    }
+    clone.style.setProperty('left', left + 'px', 'important');
+    clone.style.setProperty('top', top + 'px', 'important');
+    clone.style.setProperty('width', width + 'px', 'important');
+    clone.style.setProperty('height', height + 'px', 'important');
 }
 
-/* =========================================
-   CASA 48 — SINCRONIZACIÓN DEL CURSOR / MENÚ
-========================================= */
+function updatePositions() {
+    for (const { source, clone } of items) {
+        if (source.matches('.work-project-number, .work-project-name, .work-project-description') && clone.textContent !== source.textContent) clone.textContent = source.textContent;
+        positionForegroundItem(source, clone);
+    }
+}
 
 function syncMenuIntersection() {
-
     for (const { source, clone } of items) {
-
         if (!source.closest('.masthead-bar')) continue;
-
-        const rect = source.getBoundingClientRect();
-
-        clone.style.setProperty(
-            'left', rect.left + 'px', 'important'
-        );
-
-        clone.style.setProperty(
-            'top', rect.top + 'px', 'important'
-        );
-
-        clone.style.setProperty(
-            'width', rect.width + 'px', 'important'
-        );
-
-        clone.style.setProperty(
-            'height', rect.height + 'px', 'important'
-        );
-
+        positionForegroundItem(source, clone);
     }
-
 }
 
 function syncMenuFrame() {

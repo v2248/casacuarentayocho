@@ -6,7 +6,7 @@ const workProjects = [
 
         "title": "THE FOUR HORSEMAN",
 
-        "description": "T F H is a short film produced in Sydney, Australia, in 2025. It reinterprets the four horsemen of the Apocalypse through a contemporary lens, exploring war, famine, pestilence and death as forces embedded in everyday life through symbolic imagery and visual storytelling.",
+        "description": "<strong>TFH</strong> is a short film produced in Sydney, Australia, in 2025.<br><br>It reinterprets <span class=\"work-highlight\">the four horsemen of the Apocalypse</span> through a contemporary lens, exploring war, famine, pestilence and death as forces embedded in everyday life through symbolic imagery and visual storytelling.",
 
         "id": "1233166026",
 
@@ -20,7 +20,7 @@ const workProjects = [
 
         "title": "ANIMATION REEL",
 
-        "description": "A collection of 2D and 3D animation projects exploring movement, composition, texture and visual experimentation. The reel brings together different techniques and aesthetics, highlighting the creative possibilities of animation.",
+        "description": "A collection of <strong>2D</strong> and <strong>3D</strong> animation projects exploring movement, composition, texture and visual experimentation.<br><br>The reel brings together different techniques and aesthetics, <span class=\"work-highlight\">highlighting the creative possibilities of animation.</span>",
 
         "id": "1249476386",
 
@@ -34,7 +34,7 @@ const workProjects = [
 
         "title": "ONE",
 
-        "description": "ONE is an experimental animation created in Blender, inspired by Try the Substance. The piece explores organic forms, textures and movement, creating an immersive and surreal visual experience.",
+        "description": "<strong>ONE</strong> is an experimental animation created in Blender, <span class=\"work-highlight\">inspired by The Substance.</span><br><br>The piece explores organic forms, textures and movement, creating an immersive and surreal visual experience.",
 
         "id": "1250490641",
 
@@ -48,7 +48,7 @@ const workProjects = [
 
         "title": "GRAVITY",
 
-        "description": "GRAVITY was born out of a curiosity about quantum physics and aims to explain the concept of gravity in the simplest way possible. Through animation, the project explores the curvature of spacetime, translating complex concepts of relativity into a more accessible visual experience.",
+        "description": "<strong>GRAVITY</strong> was born out of a curiosity about quantum physics and <span class=\"work-highlight\">aims to explain the concept of gravity in the simplest way possible.</span><br><br>Through animation, the project explores the curvature of spacetime, translating complex concepts of relativity into a more accessible visual experience.",
 
         "id": "1250490758",
 
@@ -58,7 +58,7 @@ const workProjects = [
     {
         category: "PHOTOGRAPHY",
         title: "AM I PRETTY NOW?",
-        description: "Am I Pretty Now? is a photographic series that questions beauty standards and the relationship between appearance and self-perception. Through six images, the project explores the pressure to conform to ideals of beauty.",
+        description: "<strong>Am I Pretty Now?</strong> is a photographic series that <span class=\"work-highlight\">questions beauty standards</span> and the relationship between appearance and self-perception.<br><br>Through six images, the project explores the pressure to conform to ideals of beauty.",
         cover: "./images/work/aipn-01.jpg",
         photos: Array.from({ length: 6 }, (_, i) => `./images/work/aipn-${String(i + 1).padStart(2, '0')}.jpg`)
     }
@@ -281,7 +281,7 @@ const description = document.createElement('p');
 
         title.textContent = project.title;
 
-        description.textContent = project.description;
+        description.innerHTML = project.description;
 
         [number, title, description].forEach((element, n) => {
 
