@@ -255,6 +255,28 @@ fill: none !important;
 color: #0000ff !important;
 -webkit-text-fill-color: #0000ff !important;
 }
+
+/* CASA 48 — PHOTOGRAPHY */
+#work .work-media.is-gallery { background: #0a0a0a; }
+#work .work-media.is-gallery .work-cover { object-fit: contain !important; }
+#work .work-gallery-controls {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    z-index: 4; display: flex; align-items: center;
+    justify-content: space-between; padding: 8px 12px;
+    background: #0a0a0a; color: #ff5b00;
+    font: 700 14px 'Druk Wide Bold', sans-serif;
+}
+#work .work-gallery-controls[hidden],
+#work .work-media.is-gallery .work-start { display: none !important; }
+#work .work-gallery-controls button {
+    color: #ff5b00; background: transparent; border: 1px solid #ff5b00;
+    width: 44px; height: 36px; font: 24px Arial, sans-serif;
+    cursor: pointer !important;
+}
+#work .work-gallery-controls button:hover,
+#work .work-gallery-controls button:focus-visible { background: #ff5b00; color: #0a0a0a; }
+#work .work-media.is-gallery .work-cover { height: calc(100% - 52px) !important; }
+
 </style>
 </head>
 <body id="top">
@@ -551,12 +573,18 @@ aria-hidden="true"
 <aside class="work-sidebar"><nav class="work-categories" aria-label="Categorías de proyectos"><button type="button" class="work-category is-active" data-project="0" aria-current="true">SHORT FILM</button>
 <button type="button" class="work-category" data-project="1" aria-current="false">ANIMATION REEL</button>
 <button type="button" class="work-category" data-project="2" aria-current="false">3D ANIMATION</button>
-<button type="button" class="work-category" data-project="3" aria-current="false">2D ANIMATION</button></nav></aside>
+<button type="button" class="work-category" data-project="3" aria-current="false">2D ANIMATION</button>
+<button type="button" class="work-category" data-project="4" aria-current="false">PHOTOGRAPHY</button></nav></aside>
 <div class="work-display">
 <div class="work-player">
 <div class="work-media">
 <img class="work-cover" src="./images/work/tfh.png" alt="THE FOUR HORSEMAN">
 <div class="work-embed"></div>
+<div class="work-gallery-controls" hidden aria-label="Photography gallery">
+<button type="button" class="work-photo-prev" aria-label="Previous photograph">&#8592;</button>
+<span class="work-photo-count" aria-live="polite">01/06</span>
+<button type="button" class="work-photo-next" aria-label="Next photograph">&#8594;</button>
+</div>
 <button class="work-start" type="button" aria-label="Play video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3L21 12 7 21Z" fill="currentColor"/></svg></button>
 <div class="work-interact" hidden></div>
 <div class="work-controls" hidden>
@@ -1035,7 +1063,6 @@ const foregroundSelectors = [
 '.work-project-description',
 '.welcome-layer--base .welcome-line',
 '.c48-footer-peaces svg',
-'.c48-footer-logo svg',
 '.c48-footer-heading h2',
 '.c48-footer-contact-line span',
 '.c48-footer-contact-line a'
@@ -1984,563 +2011,114 @@ window.addEventListener('blur', hide);
 })();
 </script>
 
-<!-- =========================================
-     CASA 48 — FOOTER PEACE & LOVE 3D
-========================================= -->
-
-<script>
-(() => {
-
-    const footer = document.querySelector(
-        '.c48-footer-peaces'
-    );
-
-    if (!footer || footer.dataset.peace3d) return;
-
-    const symbols = [...footer.querySelectorAll('svg')];
-
-    if (!symbols.length) return;
-
-    const renderer = document.createElement('canvas');
-
-    const gl = renderer.getContext('webgl', {
-        alpha: true,
-        antialias: true,
-        premultipliedAlpha: true
-    });
-
-    if (!gl) return;
-
-    /* =========================================
-       GEOMETRÍA ORIGINAL DEL FOOTER
-    ========================================= */
-
-    const circle = [];
-
-    for (let i = 0; i <= 160; i++) {
-
-        const t = i / 160 * Math.PI * 2;
-
-        circle.push([
-            Math.cos(t),
-            Math.sin(t),
-            0
-        ]);
-
-    }
-
-    const parts = [
-        circle,
-        [[0, 1, 0], [0, -1, 0]],
-        [[0, 0, 0], [-31 / 44, -32 / 44, 0]],
-        [[0, 0, 0], [31 / 44, -32 / 44, 0]]
-    ];
-
-    /* =========================================
-       VOLUMEN 3D — MISMO SISTEMA DEL HOME
-    ========================================= */
-
-    function tubeMesh(points) {
-
-        const vertices = [];
-        const normals = [];
-
-        const radius = 3 / 44;
-        const sides = 12;
-
-        for (let i = 0; i < points.length - 1; i++) {
-
-            const a = points[i];
-            const b = points[i + 1];
-
-            const dx = b[0] - a[0];
-            const dy = b[1] - a[1];
-
-            const len = Math.hypot(dx, dy) || 1;
-
-            const nx = -dy / len;
-            const ny = dx / len;
-
-            for (let j = 0; j < sides; j++) {
-
-                const q0 = j * Math.PI * 2 / sides;
-                const q1 = (j + 1) * Math.PI * 2 / sides;
-
-                function vertex(p, t) {
-
-                    const c = Math.cos(t);
-                    const si = Math.sin(t);
-
-                    return {
-                        pos: [
-                            p[0] + radius * nx * c,
-                            p[1] + radius * ny * c,
-                            radius * si
-                        ],
-                        norm: [
-                            nx * c,
-                            ny * c,
-                            si
-                        ]
-                    };
-
-                }
-
-                const v0 = vertex(a, q0);
-                const v1 = vertex(b, q0);
-                const v2 = vertex(a, q1);
-                const v3 = vertex(b, q1);
-
-                for (const v of [
-                    v0, v1, v2,
-                    v2, v1, v3
-                ]) {
-
-                    vertices.push(...v.pos);
-                    normals.push(...v.norm);
-
-                }
-
-            }
-
-        }
-
-        return { vertices, normals };
-
-    }
-
-    const mesh = parts.map(tubeMesh);
-
-    const allPos = new Float32Array(
-        mesh.flatMap(m => m.vertices)
-    );
-
-    const allNormals = new Float32Array(
-        mesh.flatMap(m => m.normals)
-    );
-
-    /* =========================================
-       ROTACIÓN E ILUMINACIÓN DEL HOME
-    ========================================= */
-
-    const vert = `
-        attribute vec3 a_position;
-        attribute vec3 a_normal;
-
-        uniform float u_angle;
-
-        varying vec3 v_normal;
-
-        void main() {
-
-            float c = cos(u_angle);
-            float s = sin(u_angle);
-
-            mat3 rot = mat3(
-                c, 0., -s,
-                0., 1., 0.,
-                s, 0., c
-            );
-
-            vec3 p = rot * a_position;
-
-            v_normal = normalize(
-                rot * a_normal
-            );
-
-            gl_Position = vec4(
-                p.x / 1.1363636,
-                p.y / 1.1363636,
-                -p.z / 10.,
-                1.
-            );
-
-        }
-    `;
-
-    const frag = `
-        precision mediump float;
-        varying vec3 v_normal;
-
-        void main() {
-            vec3 n = normalize(v_normal);
-            vec3 view = vec3(0., 0., 1.);
-            vec3 light = normalize(vec3(-0.45, 0.65, 1.));
-            vec3 r = reflect(-view, n);
-            vec3 pink = vec3(1., 0., 0.643137);
-
-            float diffuse = max(dot(n, light), 0.);
-            vec3 base = pink * (0.32 + 0.68 * diffuse);
-            float fresnel = 0.04 + 0.96 * pow(1. - max(dot(n, view), 0.), 5.);
-            float spec = pow(max(dot(n, normalize(light + view)), 0.), 64.);
-
-            // Reflejos de ventanas simulados en el entorno.
-            float windowX = smoothstep(-0.85, -0.78, r.x) *
-                            (1. - smoothstep(-0.36, -0.29, r.x));
-            float windowY = smoothstep(0.03, 0.10, r.y) *
-                            (1. - smoothstep(0.82, 0.89, r.y));
-            float mullion = smoothstep(0.025, 0.045, abs(r.x + 0.57));
-            float windowLight = windowX * windowY * mullion * step(0., r.z);
-            float softbox = pow(max(dot(r, normalize(vec3(0.65, 0.8, 0.55))), 0.), 24.);
-            float reflection = clamp(0.68 * windowLight + 0.42 * spec +
-                                     0.28 * softbox + 0.19 * fresnel, 0., 0.95);
-            gl_FragColor = vec4(mix(base, vec3(1., 0.96, 0.99), reflection), 1.);
-        }
-    `;
-
-    function shader(type, source) {
-
-        const sh = gl.createShader(type);
-
-        gl.shaderSource(sh, source);
-        gl.compileShader(sh);
-
-        if (
-            !gl.getShaderParameter(
-                sh,
-                gl.COMPILE_STATUS
-            )
-        ) {
-
-            throw new Error(
-                gl.getShaderInfoLog(sh)
-            );
-
-        }
-
-        return sh;
-
-    }
-
-    let program;
-
+<!-- CASA 48 — FOOTER: CRISTAL 3D -->
+<script type="module">
+(async () => {
+    const host = document.querySelector('#contact .c48-footer-logo');
+    const original = host?.querySelector('svg');
+    if (!original) return;
+    let renderer;
     try {
-
-        program = gl.createProgram();
-
-        gl.attachShader(
-            program,
-            shader(gl.VERTEX_SHADER, vert)
-        );
-
-        gl.attachShader(
-            program,
-            shader(gl.FRAGMENT_SHADER, frag)
-        );
-
-        gl.linkProgram(program);
-
-        if (
-            !gl.getProgramParameter(
-                program,
-                gl.LINK_STATUS
-            )
-        ) {
-
-            throw new Error(
-                gl.getProgramInfoLog(program)
-            );
-
-        }
-
-        gl.useProgram(program);
-
-    } catch (error) {
-
-        console.warn(
-            'Casa 48 Footer Peace:',
-            error
-        );
-
-        return;
-
-    }
-
-    function attrib(name, data) {
-
-        const buffer = gl.createBuffer();
-
-        gl.bindBuffer(
-            gl.ARRAY_BUFFER,
-            buffer
-        );
-
-        gl.bufferData(
-            gl.ARRAY_BUFFER,
-            data,
-            gl.STATIC_DRAW
-        );
-
-        const loc = gl.getAttribLocation(
-            program,
-            name
-        );
-
-        gl.enableVertexAttribArray(loc);
-
-        gl.vertexAttribPointer(
-            loc,
-            3,
-            gl.FLOAT,
-            false,
-            0,
-            0
-        );
-
-    }
-
-    attrib('a_position', allPos);
-    attrib('a_normal', allNormals);
-
-    const angleLocation = gl.getUniformLocation(
-        program,
-        'u_angle'
-    );
-
-    gl.enable(gl.DEPTH_TEST);
-    gl.depthFunc(gl.LEQUAL);
-    gl.disable(gl.CULL_FACE);
-
-    /* =========================================
-       CONSERVAR RETÍCULA Y CURSOR ORIGINAL
-    ========================================= */
-
-    const style = document.createElement('style');
-
-    style.textContent = `
-
-        .c48-footer-peace-3d {
-            position: relative;
-            display: block;
-            width: min(100%, 8.7vw);
-            aspect-ratio: 1;
-            min-width: 0;
-        }
-
-        .c48-footer-peace-3d > svg {
-            display: block;
-            width: 100% !important;
-            height: 100%;
-            opacity: 0;
-        }
-
-        .c48-footer-peace-3d > canvas {
-            position: absolute;
-            inset: 0;
-            display: block;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-        }
-
-        #c48-foreground-copy
-        .c48-footer-peace-copy {
-            opacity: 1 !important;
-        }
-
-        #c48-foreground-copy
-        .c48-footer-peace-copy use {
-            transform-origin: center;
-            transform-box: view-box;
-            transform: scaleX(
-                var(--c48-peace-rotation, 1)
-            );
-        }
-
-        @media (max-width: 650px) {
-
-            .c48-footer-peace-3d {
-                width: min(100%, 8.8vw);
+        const [THREE, { SVGLoader }, { RoomEnvironment }] = await Promise.all([
+            import('https://esm.sh/three@0.170.0'),
+            import('https://esm.sh/three@0.170.0/examples/jsm/loaders/SVGLoader.js'),
+            import('https://esm.sh/three@0.170.0/examples/jsm/environments/RoomEnvironment.js')
+        ]);
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+        renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.15;
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color('#1b5308');
+        // Preserve the exact CSS background rather than tone-map the footer green.
+        scene.backgroundIntensity = 1;
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        const room = new RoomEnvironment();
+        const env = pmrem.fromScene(room, 0.04);
+        scene.environment = env.texture;
+        room.dispose();
+        pmrem.dispose();
+        const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 2000);
+        camera.position.set(0, 0, 600);
+        const material = new THREE.MeshPhysicalMaterial({
+            color: 0xffffff, metalness: 0, roughness: 0.055,
+            transmission: 1, thickness: 18, ior: 1.48,
+            attenuationColor: 0xffffff, attenuationDistance: 1000,
+            clearcoat: 1, clearcoatRoughness: 0.045, envMapIntensity: 1.5
+        });
+        const data = new SVGLoader().parse(new XMLSerializer().serializeToString(original));
+        const model = new THREE.Group();
+        for (const path of data.paths) {
+            for (const shape of SVGLoader.createShapes(path)) {
+                const geo = new THREE.ExtrudeGeometry(shape, {
+                    depth: 16, bevelEnabled: true, bevelThickness: 1.5,
+                    bevelSize: 1.1, bevelSegments: 4, curveSegments: 32, steps: 1
+                });
+                model.add(new THREE.Mesh(geo, material));
             }
-
         }
-
-    `;
-
-    document.head.appendChild(style);
-
-    const outputs = symbols.map(svg => {
-
-        const wrapper = document.createElement('div');
-
-        wrapper.className = 'c48-footer-peace-3d';
-
-        svg.parentNode.insertBefore(wrapper, svg);
-
-        wrapper.appendChild(svg);
-
-        const canvas = document.createElement('canvas');
-
+        if (!model.children.length) throw new Error('No logo shapes');
+        const bounds = new THREE.Box3().setFromObject(model);
+        const center = bounds.getCenter(new THREE.Vector3());
+        const size = bounds.getSize(new THREE.Vector3());
+        for (const mesh of model.children) mesh.position.sub(center);
+        model.scale.y = -1;
+        const pivot = new THREE.Group();
+        pivot.add(model);
+        scene.add(pivot);
+        // A matching, unlit backdrop is visible through the glass.
+        const backdrop = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000),
+            new THREE.MeshBasicMaterial({ color: '#1b5308', toneMapped: false }));
+        backdrop.position.z = -350;
+        scene.add(backdrop);
+        const canvas = renderer.domElement;
+        canvas.className = 'c48-glass-canvas';
         canvas.setAttribute('aria-hidden', 'true');
-
-        wrapper.appendChild(canvas);
-
-        return {
-            wrapper,
-            canvas,
-            ctx: canvas.getContext('2d')
-        };
-
-    });
-
-    footer.dataset.peace3d = 'true';
-
-    /* =========================================
-       RESOLUCIÓN RESPONSIVE
-    ========================================= */
-
-    function resize() {
-
-        const ratio = Math.min(
-            window.devicePixelRatio || 1,
-            2
-        );
-
-        let maxSize = 1;
-
-        outputs.forEach(({ wrapper, canvas }) => {
-
-            const rect = wrapper.getBoundingClientRect();
-
-            const size = Math.max(
-                1,
-                Math.round(rect.width * ratio)
-            );
-
-            if (
-                canvas.width !== size ||
-                canvas.height !== size
-            ) {
-
-                canvas.width = size;
-                canvas.height = size;
-
-            }
-
-            maxSize = Math.max(maxSize, size);
-
-        });
-
-        if (
-            renderer.width !== maxSize ||
-            renderer.height !== maxSize
-        ) {
-
-            renderer.width = maxSize;
-            renderer.height = maxSize;
-
+        host.appendChild(canvas);
+        const motion = matchMedia('(prefers-reduced-motion: reduce)');
+        let visible = true, lost = false, last = 0, angle = 0.2;
+        function resize() {
+            const w = host.clientWidth, h = host.clientHeight;
+            if (!w || !h) return;
+            renderer.setSize(w, h, false);
+            const aspect = w / h;
+            const span = Math.max(size.y / 0.78, Math.hypot(size.x, size.z) / (aspect * 0.80));
+            camera.left = -span * aspect / 2; camera.right = span * aspect / 2;
+            camera.top = span / 2; camera.bottom = -span / 2;
+            camera.updateProjectionMatrix();
+            renderer.render(scene, camera);
         }
-
-    }
-
-    resize();
-
-    if (window.ResizeObserver) {
-
-        new ResizeObserver(resize).observe(footer);
-
-    }
-
-    window.addEventListener(
-        'resize',
-        resize,
-        { passive: true }
-    );
-
-    /* =========================================
-       OPTIMIZACIÓN — UN SOLO RENDER WEBGL
-    ========================================= */
-
-    let visible = true;
-
-    if (window.IntersectionObserver) {
-
-        new IntersectionObserver(entries => {
-
+        pivot.rotation.y = angle;
+        resize();
+        host.classList.add('c48-glass-ready');
+        new ResizeObserver(resize).observe(host);
+        if ('IntersectionObserver' in window) new IntersectionObserver(entries => {
             visible = entries[0].isIntersecting;
-
-        }).observe(footer);
-
-    }
-
-    const reducedMotion = window.matchMedia(
-        '(prefers-reduced-motion: reduce)'
-    );
-
-    const start = performance.now();
-
-    function frame(now) {
-
-        requestAnimationFrame(frame);
-
-        if (!visible || document.hidden) return;
-
-        const angle = reducedMotion.matches
-            ? 0
-            : -((now - start) / 5000) * Math.PI * 2;
-
-        gl.viewport(
-            0,
-            0,
-            renderer.width,
-            renderer.height
-        );
-
-        gl.clearColor(0, 0, 0, 0);
-
-        gl.clear(
-            gl.COLOR_BUFFER_BIT |
-            gl.DEPTH_BUFFER_BIT
-        );
-
-        const copies = document.querySelectorAll(
-            '#c48-foreground-copy .c48-footer-peace-copy'
-        );
-
-        outputs.forEach(({ canvas, ctx }, index) => {
-            if (!ctx) return;
-
-            // El de la derecha va por delante del de la izquierda.
-            const individualAngle = reducedMotion.matches
-                ? 0
-                : angle - index * Math.PI / 6;
-
-            gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-            gl.uniform1f(angleLocation, individualAngle);
-            gl.drawArrays(gl.TRIANGLES, 0, allPos.length / 3);
-
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            ctx.drawImage(renderer, 0, 0, canvas.width, canvas.height);
-
-            copies[index]?.style.setProperty(
-                '--c48-peace-rotation', Math.cos(individualAngle)
-            );
+        }).observe(host);
+        canvas.addEventListener('webglcontextlost', event => {
+            event.preventDefault(); lost = true; host.classList.remove('c48-glass-ready');
         });
-
-    }
-
-    renderer.addEventListener(
-        'webglcontextlost',
-        () => {
-
-            outputs.forEach(({ wrapper, canvas }) => {
-
-                canvas.style.display = 'none';
-
-                wrapper.querySelector('svg')
-                    .style.opacity = '1';
-
-            });
-
-            document.querySelectorAll('#c48-foreground-copy .c48-footer-peace-copy')
-                .forEach(copy => copy.style.setProperty('--c48-peace-rotation', '1'));
-            visible = false;
-
+        canvas.addEventListener('webglcontextrestored', () => {
+            lost = false; resize(); host.classList.add('c48-glass-ready');
+        });
+        function frame(now) {
+            const dt = last ? Math.min((now - last) / 1000, 0.05) : 0;
+            last = now;
+            if (!lost && visible && !document.hidden) {
+                if (!motion.matches) angle += dt * Math.PI * 2 / 10;
+                pivot.rotation.y = motion.matches ? 0.2 : angle;
+                renderer.render(scene, camera);
+            }
+            requestAnimationFrame(frame);
         }
-    );
-
-    requestAnimationFrame(frame);
-
+        requestAnimationFrame(frame);
+    } catch (err) {
+        host.classList.remove('c48-glass-ready');
+        renderer?.domElement.remove();
+        renderer?.dispose();
+        console.warn('Casa 48 glass footer:', err);
+    }
 })();
 </script>
 
