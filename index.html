@@ -286,7 +286,14 @@ color: #0000ff !important;
 /* CASA 48 — SWIPE TO REVEAL / MOBILE ONLY */
 #welcome-c48 .welcome-swipe-hint { display: none; }
 @media (max-width: 600px) {
-    #welcome-c48 { touch-action: pan-y pinch-zoom; }
+    /* El swipe revela la foto sin mover la pantalla (se permite pinch). */
+    #welcome-c48 {
+        touch-action: pinch-zoom;
+        overscroll-behavior: contain;
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+    }
     #welcome-c48 .welcome-swipe-hint {
         display: block;
         position: absolute;
@@ -1062,6 +1069,14 @@ function endTouch(event) {
     lastPointer = null;
     drawBlocks();
 }
+// Mobile: un dedo dentro de WELCOME solo revela, no hace scroll
+// (respaldo de touch-action para Safari iOS). Dos dedos = zoom libre.
+function blockSwipeScroll(event) {
+    if (!mobile.matches || event.touches.length !== 1 || !event.cancelable) return;
+    event.preventDefault();
+}
+section.addEventListener('touchstart', blockSwipeScroll, { passive: false });
+section.addEventListener('touchmove', blockSwipeScroll, { passive: false });
 section.addEventListener('pointerup', endTouch);
 section.addEventListener('pointercancel', endTouch);
 section.addEventListener('lostpointercapture', endTouch);
@@ -2097,7 +2112,7 @@ window.addEventListener('blur', hide);
         camera.position.set(0, 0, 600);
         const material = new THREE.MeshPhysicalMaterial({
             color: 0xffffff, metalness: 0, roughness: 0.055,
-            transmission: 1, thickness: 18, ior: 1.48,
+            transmission: 1, thickness: 42, ior: 1.5, dispersion: 0.9,
             attenuationColor: 0xffffff, attenuationDistance: 1000,
             clearcoat: 1, clearcoatRoughness: 0.045, envMapIntensity: 1.5
         });
@@ -2126,6 +2141,55 @@ window.addEventListener('blur', hide);
             new THREE.MeshBasicMaterial({ color: '#1b5308', toneMapped: false }));
         backdrop.position.z = -350;
         scene.add(backdrop);
+
+        // Cursor como parte de la escena: la estrella pasa a ser una malla
+        // detrás del 48 y el cristal la refracta.
+        const STAR_BOX = 84;                     // tamaño del cursor DOM (px)
+        const STAR_PX = STAR_BOX * 300 / 312;    // polígono dentro del viewBox -6 -6 312 312
+        const starPoints = [
+            [95,0],[147,89],[200,0],[181,104],[284,68],[201,136],
+            [300,173],[196,174],[246,264],[166,197],[147,300],
+            [129,197],[49,264],[98,174],[0,172],[95,137],[19,68],[114,104]
+        ].map(([x, y]) => new THREE.Vector2(x - 150, 150 - y));
+        const star = new THREE.Mesh(
+            new THREE.ShapeGeometry(new THREE.Shape(starPoints)),
+            new THREE.MeshBasicMaterial({ color: '#eaeaea', toneMapped: false })
+        );
+        star.position.z = -200;
+        star.visible = false;
+        scene.add(star);
+        let pointer = null;
+        function trackPointer(event) {
+            pointer = event.pointerType === 'touch'
+                ? null
+                : { x: event.clientX, y: event.clientY };
+        }
+        window.addEventListener('pointermove', trackPointer, { passive: true });
+        window.addEventListener('pointerdown', trackPointer, { passive: true });
+        document.addEventListener('pointerout', event => {
+            if (!event.relatedTarget) pointer = null;
+        });
+        window.addEventListener('blur', () => { pointer = null; });
+        function updateStar() {
+            let inside = false;
+            if (pointer) {
+                const r = host.getBoundingClientRect();
+                const half = STAR_BOX / 2;
+                // Solo cuando la estrella cabe completa en el logo: así el
+                // relevo con el cursor DOM no corta la estrella en el borde.
+                inside = r.width > 0 &&
+                    pointer.x - half >= r.left && pointer.x + half <= r.right &&
+                    pointer.y - half >= r.top && pointer.y + half <= r.bottom;
+                if (inside) {
+                    const unit = (camera.right - camera.left) / r.width;
+                    star.position.x = camera.left + (pointer.x - r.left) * unit;
+                    star.position.y = camera.top - (pointer.y - r.top) * unit;
+                    star.scale.setScalar(STAR_PX * unit / 300);
+                }
+            }
+            star.visible = inside;
+            document.body.classList.toggle('c48-cursor-in-glass', inside);
+        }
         const canvas = renderer.domElement;
         canvas.className = 'c48-glass-canvas';
         canvas.setAttribute('aria-hidden', 'true');
@@ -2160,15 +2224,20 @@ window.addEventListener('blur', hide);
             const dt = last ? Math.min((now - last) / 1000, 0.05) : 0;
             last = now;
             if (!lost && visible && !document.hidden) {
+                updateStar();
                 if (!motion.matches) angle += dt * Math.PI * 2 / 10;
                 pivot.rotation.y = motion.matches ? 0.2 : angle;
                 renderer.render(scene, camera);
+            } else {
+                star.visible = false;
+                document.body.classList.remove('c48-cursor-in-glass');
             }
             requestAnimationFrame(frame);
         }
         requestAnimationFrame(frame);
     } catch (err) {
         host.classList.remove('c48-glass-ready');
+        document.body.classList.remove('c48-cursor-in-glass');
         renderer?.domElement.remove();
         renderer?.dispose();
         console.warn('Casa 48 glass footer:', err);

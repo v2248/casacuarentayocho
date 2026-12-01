@@ -2473,6 +2473,14 @@ footer a[href^="mailto:"]:focus-visible {
 #contact .c48-glass-ready > .c48-glass-canvas { display: block; }
 #contact .c48-glass-ready > svg { visibility: hidden; }
 
+/* Cursor dentro del 48: la estrella vive en la escena 3D, detrás del cristal */
+body.c48-cursor-in-glass #c48-cursor-core,
+body.c48-cursor-in-glass #c48-cursor-portal,
+body.c48-cursor-in-glass #c48-cursor-edge,
+body.c48-cursor-in-glass #c48-reticle-through-star {
+    visibility: hidden !important;
+}
+
 /* CASA 48 — WORK: DESCRIPCIONES */
 #work .work-project-description {
     font-size: calc(clamp(13px, 1.18vw, 23px) - 1px);
