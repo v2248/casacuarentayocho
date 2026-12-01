@@ -2046,25 +2046,53 @@ footer a[href^="mailto:"]:focus-visible {
    CASA 48 — CURSOR Y CONTROLES DE VIDEO
 ========================================= */
 
-/* Cursor normal dentro del reproductor */
+/* Estrella también dentro del reproductor */
 
 .work-media,
 .work-media * {
-    cursor: auto !important;
+    cursor: none !important;
 }
 
-/* Cursor sobre los botones */
+/* El iframe de Vimeo no captura el puntero:
+   así la estrella sigue al mouse sobre el video */
 
-.work-media button,
-.work-media button *,
-.work-controls button,
-.work-interact,
-.work-start {
-    cursor: pointer !important;
+.work-embed iframe {
+    pointer-events: none !important;
 }
 
-.work-seek {
-    cursor: pointer !important;
+/* Hover: play inicial */
+
+.work-track .work-start {
+    transition: background-color .15s ease, color .15s ease;
+}
+
+.work-track .work-start:hover,
+.work-track .work-start:focus-visible {
+    background: #ff5b00;
+    color: #0a0a0a;
+}
+
+/* Hover: play/pause, sonido y pantalla completa */
+
+.work-track .work-control-row button {
+    transition: background-color .15s ease, color .15s ease;
+}
+
+.work-track .work-control-row button:hover,
+.work-track .work-control-row button:focus-visible {
+    background: #ff5b00;
+    color: #0a0a0a;
+}
+
+/* Hover: barra de progreso */
+
+.work-track .work-seek {
+    transition: accent-color .15s ease;
+}
+
+.work-track .work-seek:hover,
+.work-track .work-seek:focus-visible {
+    accent-color: #ff00a4;
 }
 
 /* Cursor en pantalla completa */
@@ -2085,14 +2113,6 @@ footer a[href^="mailto:"]:focus-visible {
 :-webkit-full-screen,
 :-webkit-full-screen * {
     cursor: auto !important;
-}
-
-/* Ocultar la estrella dentro del reproductor */
-
-body:has(.work-media:hover) #c48-cursor-core,
-body:has(.work-media:hover) #c48-cursor-portal,
-body:has(.work-media:hover) #c48-cursor-edge {
-    visibility: hidden !important;
 }
 
 /* Controles accesibles en pantalla completa */
@@ -2155,6 +2175,29 @@ body:has(.work-media:hover) #c48-cursor-edge {
 
 #work .work-detail-slide > * {
     flex-shrink: 0;
+}
+
+/* Carrete del reproductor: avanza en sentido inverso a los textos. */
+#work .work-display--reel {
+    overflow: hidden;
+    overflow-anchor: none;
+}
+
+#work .work-reel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+}
+
+#work .work-reel-slot {
+    grid-area: 1 / 1;
+    min-width: 0;
+    transition: none !important;
+    will-change: transform;
+}
+
+#work .work-reel-preview .work-start {
+    pointer-events: none;
 }
 
 /* Evitar que la copia del cursor aparezca fuera de la columna. */

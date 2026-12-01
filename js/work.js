@@ -301,6 +301,59 @@ const description = document.createElement('p');
 
     details.classList.add('work-details--scrub');
 
+// Carrete del reproductor: una ranura por proyecto que avanza
+// en sentido inverso a los textos de .work-details.
+const display = q('.work-display');
+const playerEl = q('.work-player');
+const reel = document.createElement('div');
+    reel.className = 'work-reel';
+const reelSlots = workProjects.map((project, index) => {
+const slot = document.createElement('div');
+        slot.className = 'work-reel-slot';
+const preview = document.createElement('div');
+        preview.className = 'work-player work-reel-preview';
+        preview.setAttribute('aria-hidden', 'true');
+const frame = document.createElement('div');
+        frame.className = 'work-media' + (project.photos ? ' is-gallery' : '');
+const img = document.createElement('img');
+        img.className = 'work-cover';
+        img.src = project.cover;
+        img.alt = '';
+        img.loading = 'lazy';
+        frame.appendChild(img);
+        if (project.photos) {
+const bar = gallery.cloneNode(true);
+            bar.hidden = false;
+            bar.removeAttribute('aria-label');
+            bar.querySelector('.work-photo-count').textContent =
+                `01/${String(project.photos.length).padStart(2, '0')}`;
+            bar.querySelectorAll('button').forEach(b => { b.tabIndex = -1; });
+            frame.appendChild(bar);
+        } else {
+const play = document.createElement('span');
+            play.className = 'work-start';
+            play.innerHTML = start.innerHTML;
+            frame.appendChild(play);
+        }
+        preview.appendChild(frame);
+        slot.appendChild(preview);
+        slot.inert = true;
+        reel.appendChild(slot);
+        return slot;
+    });
+    display.replaceChildren(reel);
+    display.classList.add('work-display--reel');
+function placePlayer(i) {
+        reelSlots.forEach((slot, n) => {
+            slot.inert = n !== i;
+            slot.querySelector('.work-reel-preview').hidden = n === i;
+        });
+        reelSlots[i].appendChild(playerEl);
+    }
+    placePlayer(0);
+let reelHeight = 0;
+
+
 
 
 const textNodes = [...details.querySelectorAll('[data-work-text]')];
@@ -377,6 +430,7 @@ const p = workProjects[i];
         start.hidden = Boolean(p.photos);
         if (p.photos) showPhoto(0);
 
+        placePlayer(i);
         slides.forEach((slide, n) => {
 
             slide.setAttribute('aria-hidden', String(n !== i));
@@ -402,6 +456,7 @@ function measure() {
         travel = step * (workProjects.length - 1 + 0.35);
 
         slideHeight = details.clientHeight;
+        reelHeight = display.clientHeight;
 
         stickyTop = Math.min(0, window.innerHeight - panel.offsetHeight);
 
@@ -457,6 +512,9 @@ const progress = reduce.matches
 
             });
 
+            reelSlots.forEach((slot, i) => {
+                slot.style.transform = `translate3d(0, ${(progress - i) * reelHeight}px, 0)`;
+            });
             lastProgress = progress;
 
         }
@@ -508,6 +566,7 @@ const y = window.scrollY + track.getBoundingClientRect().top - stickyTop + i * s
 
 
     window.addEventListener('scroll', onScroll, { passive: true });
+
 
     window.addEventListener('resize', measure, { passive: true });
 
