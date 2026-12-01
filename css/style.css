@@ -1866,6 +1866,8 @@ body * {
         -webkit-text-stroke: 1.2px #ff5b00;
     }
 
+}
+
 /* DARK MODE — HOVER DE LA Y */
 
 @media (hover: hover) and (pointer: fine) {
@@ -1951,3 +1953,223 @@ html {
 @media(max-width:900px) { .work-track .work-grid { min-height:calc(100svh - 15vw); } .work-track .work-category { font-size:clamp(10px,1.8vw,16px); } }
 @media(max-width:600px) { .work-track .work-grid { min-height:0; } .work-track .work-display { padding:15px; } .work-track .work-details { min-height:0; } .work-track .work-project-name { margin-top:10px; font-size:19px; } .work-track .work-project-description { margin-top:15px; font-size:15px; } .work-track .work-start { width:48px;height:42px; } .work-track .work-category { font-size:11px; } }
 @media(prefers-reduced-motion:reduce) { .work-track .work-controls { transition:none; } }
+
+/* =========================================
+   CASA 48 — MENÚ STICKY DE BORDE A BORDE
+========================================= */
+
+.masthead-bar.is-sticky {
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    padding-left: calc(var(--frame) + var(--bar-pad-x));
+    padding-right: calc(var(--frame) + var(--bar-pad-x));
+}
+
+/* =========================================
+   CASA 48 — HOVER ROSA EN EL MENÚ
+========================================= */
+
+/* Estrella del menú */
+.theme-star:hover polygon,
+.theme-star:focus-visible polygon {
+    fill: #ff00a4 !important;
+}
+
+/* =========================================
+   CASA 48 — INTERSECCIÓN ROSA DEL MENÚ
+========================================= */
+
+#c48-foreground-copy a.c48-fg-item[href="#about"],
+#c48-foreground-copy a.c48-fg-item[href="#work"],
+#c48-foreground-copy a.c48-fg-item[href="#contact"] {
+    color: #ff00a4 !important;
+    -webkit-text-fill-color: #ff00a4 !important;
+    -webkit-text-stroke: 0 transparent !important;
+    mix-blend-mode: normal !important;
+    filter: none !important;
+    opacity: 1 !important;
+}
+
+/* =========================================
+   CASA 48 — WORK SMOOTH SCROLL
+========================================= */
+
+html,
+body {
+    overflow-x: clip;
+}
+
+.work-track {
+    position: relative;
+    width: 100vw;
+    margin-left: calc(-1 * var(--frame));
+    overflow: visible;
+    overflow-anchor: none;
+}
+
+.work-track > .work-section {
+    position: sticky !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    transform: none !important;
+    will-change: auto !important;
+    margin: 0 !important;
+}
+
+/* Transición de categorías */
+
+.work-category {
+    transition: color 0.25s ease;
+}
+
+/* =========================================
+   CASA 48 — FOOTER CONTACT HOVER
+========================================= */
+
+footer a[href*="instagram.com"],
+footer a[href^="mailto:"] {
+    transition: color 0.2s ease;
+}
+
+footer a[href*="instagram.com"]:hover,
+footer a[href^="mailto:"]:hover,
+footer a[href*="instagram.com"]:focus-visible,
+footer a[href^="mailto:"]:focus-visible {
+    color: #ff00a4 !important;
+    text-decoration-line: underline !important;
+    text-decoration-color: #ffffff !important;
+}
+
+/* =========================================
+   CASA 48 — CURSOR Y CONTROLES DE VIDEO
+========================================= */
+
+/* Cursor normal dentro del reproductor */
+
+.work-media,
+.work-media * {
+    cursor: auto !important;
+}
+
+/* Cursor sobre los botones */
+
+.work-media button,
+.work-media button *,
+.work-controls button,
+.work-interact,
+.work-start {
+    cursor: pointer !important;
+}
+
+.work-seek {
+    cursor: pointer !important;
+}
+
+/* Cursor en pantalla completa */
+
+:fullscreen,
+:fullscreen * {
+    cursor: auto !important;
+}
+
+:fullscreen button,
+:fullscreen button *,
+:fullscreen input {
+    cursor: pointer !important;
+}
+
+/* Compatibilidad con Safari */
+
+:-webkit-full-screen,
+:-webkit-full-screen * {
+    cursor: auto !important;
+}
+
+/* Ocultar la estrella dentro del reproductor */
+
+body:has(.work-media:hover) #c48-cursor-core,
+body:has(.work-media:hover) #c48-cursor-portal,
+body:has(.work-media:hover) #c48-cursor-edge {
+    visibility: hidden !important;
+}
+
+/* Controles accesibles en pantalla completa */
+
+.work-media:fullscreen .work-controls,
+.work-media:-webkit-full-screen .work-controls {
+    z-index: 100 !important;
+    pointer-events: auto !important;
+}
+
+.work-controls.is-idle {
+    pointer-events: none !important;
+}
+
+.work-controls:not(.is-idle) {
+    pointer-events: auto !important;
+}
+
+/* =========================================
+   CASA 48 — WORK COVERS FULL BLEED
+========================================= */
+
+.work-cover {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+    display: block !important;
+}
+
+
+/* =========================================
+   CASA 48 — WORK / SCROLL SCRUBBING
+========================================= */
+
+#work > .work-section {
+    top: var(--work-sticky-top, 0px) !important;
+}
+
+#work .work-details--scrub {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(auto, 1fr);
+    align-items: stretch;
+    padding: 0;
+    overflow: hidden;
+    overflow-anchor: none;
+}
+
+#work .work-detail-slide {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    padding: 1.4vw 1.65vw 0.7vw;
+    transition: none !important;
+    will-change: transform;
+}
+
+#work .work-detail-slide > * {
+    flex-shrink: 0;
+}
+
+/* Evitar que la copia del cursor aparezca fuera de la columna. */
+#c48-foreground-copy [data-work-text]:not([data-work-clipped]) {
+    visibility: hidden !important;
+}
+
+@media (max-width: 900px) {
+    #work .work-detail-slide {
+        padding: 20px 12px;
+    }
+}
+
+@media (max-width: 600px) {
+    #work .work-detail-slide {
+        padding: 15px;
+    }
+}
