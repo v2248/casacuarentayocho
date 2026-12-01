@@ -192,22 +192,30 @@ color: #f9ff00 !important;
 -webkit-text-stroke: 0 transparent !important;
 }
 /* =========================================
-WELCOME — CUADRADOS GRIS / AZUL
+   WELCOME — PHOTO REVEAL
 ========================================= */
-#welcome-c48 .welcome-layer--reveal {
-background: #eaeaea !important;
-color: #ff5b00 !important;
+
+html body #welcome-c48 .welcome-layer--reveal,
+html body.dark-theme #welcome-c48 .welcome-layer--reveal {
+    background: url('./images/work/welcome.jpg')
+        center center / cover no-repeat !important;
 }
-#welcome-c48 .welcome-layer--reveal .welcome-line,
-#welcome-c48 .welcome-layer--reveal .welcome-line span {
-color: #ff5b00 !important;
+
+/* Letras naranjas sobre la fotografía */
+
+html body #welcome-c48 .welcome-layer--reveal .welcome-line,
+html body #welcome-c48 .welcome-layer--reveal .welcome-line span {
+    visibility: visible !important;
+    color: #ff5b00 !important;
+    -webkit-text-fill-color: #ff5b00 !important;
 }
-#welcome-c48 .welcome-layer--reveal .welcome-line--last,
-#welcome-c48 .welcome-layer--reveal .welcome-line--last span {
-color: #000000 !important;
-}
-body.dark-theme #welcome-c48 .welcome-layer--reveal {
-background: #ffffff !important;
+
+/* TU CASA en negro */
+
+html body #welcome-c48 .welcome-layer--reveal .welcome-line--last,
+html body #welcome-c48 .welcome-layer--reveal .welcome-line--last span {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
 }
 /* =========================================
 CASA 48 — AJUSTES DE INTERSECCIÓN
@@ -309,34 +317,71 @@ Casa Cuarenta y Ocho
 <div class="grid-cell cell-casa">
 <span class="hero-word">CASA</span>
 </div>
+
 <div class="grid-cell cell-star">
-<svg
-viewBox="0 0 100 100"
-preserveAspectRatio="none"
-aria-hidden="true"
-style="
-position:absolute;
-inset:0;
-width:100%;
-height:100%;
-display:block;
-overflow:hidden;
-pointer-events:none;
-"
->
-<polygon
-fill="#0000ff"
-points="
-18.7,0
-50,36
-81.3,0
-70,61
-100,100
-0,100
-30,61
-"
-/>
-</svg>
+
+    <!-- RAYAS DE LA ESTRELLA -->
+
+    <div class="home-star-waves" aria-hidden="true">
+
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+
+            <defs>
+                <polygon
+                    id="c48-star-wave-shape"
+                    points="
+                        18.7,0
+                        50,36
+                        81.3,0
+                        70,61
+                        100,100
+                        0,100
+                        30,61
+                    "
+                />
+            </defs>
+
+            <use href="#c48-star-wave-shape" class="star-wave wave-1"/>
+            <use href="#c48-star-wave-shape" class="star-wave wave-2"/>
+            <use href="#c48-star-wave-shape" class="star-wave wave-3"/>
+            <use href="#c48-star-wave-shape" class="star-wave wave-4"/>
+            <use href="#c48-star-wave-shape" class="star-wave wave-5"/>
+            <use href="#c48-star-wave-shape" class="star-wave wave-6"/>
+            <use href="#c48-star-wave-shape" class="star-wave wave-7"/>
+            <use href="#c48-star-wave-shape" class="star-wave wave-8"/>
+
+        </svg>
+
+    </div>
+
+    <!-- ESTRELLA ORIGINAL ESTÁTICA -->
+
+    <svg
+        class="home-star-original"
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+    >
+        <polygon
+            fill="#0000ff"
+            points="
+                18.7,0
+                50,36
+                81.3,0
+                70,61
+                100,100
+                0,100
+                30,61
+            "
+        />
+    </svg>
+
+    <!-- SCROLL DOWN -->
+
+    <span class="home-star-scroll">
+        SCROLL DOWN
+    </span>
+
 </div>
 </div>
 <div class="grid-row row-two">
@@ -972,11 +1017,12 @@ fg.id = 'c48-foreground-copy';
 portal.appendChild(fg);
 
 const foregroundSelectors = [
+'.home-star-scroll',
 '.hero-word',
 '.brand-logo svg',
 '.site-nav a',
 '.theme-star svg',
-'.cell-star svg',
+'.cell-star > .home-star-original',
 '.peace-symbol',
 '.about-description-desktop',
 '.about-description-mobile',
@@ -1051,7 +1097,7 @@ clone.classList.add('c48-logo');
 if (source.matches('.theme-star svg')) {
 clone.classList.add('c48-theme-star');
 }
-if (source.matches('.cell-star svg')) {
+if (source.matches('.cell-star > .home-star-original')) {
 clone.classList.add('c48-cover-star');
 }
 if (source.matches('.peace-symbol')) {
@@ -1108,6 +1154,66 @@ clone.style.setProperty('height', rect.height + 'px', 'important');
 }
 }
 
+/* =========================================
+   CASA 48 — SINCRONIZACIÓN DEL CURSOR / MENÚ
+========================================= */
+
+function syncMenuIntersection() {
+
+    for (const { source, clone } of items) {
+
+        if (!source.closest('.masthead-bar')) continue;
+
+        const rect = source.getBoundingClientRect();
+
+        clone.style.setProperty(
+            'left', rect.left + 'px', 'important'
+        );
+
+        clone.style.setProperty(
+            'top', rect.top + 'px', 'important'
+        );
+
+        clone.style.setProperty(
+            'width', rect.width + 'px', 'important'
+        );
+
+        clone.style.setProperty(
+            'height', rect.height + 'px', 'important'
+        );
+
+    }
+
+}
+
+function syncMenuFrame() {
+
+    if (
+        !document.hidden &&
+        core.style.visibility === 'visible'
+    ) {
+        syncMenuIntersection();
+    }
+
+    requestAnimationFrame(syncMenuFrame);
+
+}
+
+requestAnimationFrame(syncMenuFrame);
+
+window.addEventListener('load', () => {
+
+    addForeground();
+    positionOverlay();
+
+});
+
+document.fonts?.addEventListener('loadingdone', () => {
+
+    addForeground();
+    positionOverlay();
+
+});
 let x = -9999;
 let y = -9999;
 
