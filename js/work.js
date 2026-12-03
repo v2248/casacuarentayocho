@@ -10,7 +10,7 @@ const workProjects = [
 
         "id": "1233166026",
 
-        "cover": "./images/work/tfh.png"
+        "cover": "./images/work/tfh.jpg"
 
     },
 
