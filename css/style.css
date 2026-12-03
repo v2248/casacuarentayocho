@@ -2524,3 +2524,31 @@ body.c48-cursor-in-glass #c48-reticle-through-star {
     }
 
 }
+
+/* =========================================
+   CASA 48 — ESTRELLA JUNTO AL LOGO / MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .masthead-bar .masthead-left {
+        display: contents !important;
+    }
+
+    .masthead-bar .site-nav {
+        margin-right: auto !important;
+    }
+
+    .masthead-bar {
+        justify-content: flex-start !important;
+        gap: 8px !important;
+    }
+
+    .masthead-bar .theme-star {
+        width: 20px !important;
+        height: 20px !important;
+        flex-shrink: 0 !important;
+        margin: 0 !important;
+    }
+
+}
